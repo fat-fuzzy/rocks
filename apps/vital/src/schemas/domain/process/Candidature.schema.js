@@ -11,9 +11,9 @@ import DocPathSchema from '../../primitives/DocPath.schema.js'
 import ProseSchema from '../../primitives/Prose.schema.js'
 import TagSchema from '../../primitives/Tag.schema.js'
 
-import HumanSchema from '../../identity/Human.schema.js'
-import RoleSchema from '../../identity/Role.schema.js'
-import GroupSchema from '../../identity/Group.schema.js'
+import HumanSchema from '../../iam/Human.schema.js'
+import RoleSchema from '../../iam/Role.schema.js'
+import GroupSchema from '../../iam/Group.schema.js'
 
 import BlockSchema from '../document/Block.schema.js'
 import SectionSchema from '../document/Section.schema.js'
