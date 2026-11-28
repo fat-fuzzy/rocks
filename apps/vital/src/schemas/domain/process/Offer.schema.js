@@ -2,9 +2,9 @@ import {SCHEMA_VERSION} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
-import HumanSchema from '../../identity/Human.schema.js'
-import RoleSchema from '../../identity/Role.schema.js'
-import GroupSchema from '../../identity/Group.schema.js'
+import HumanSchema from '../../iam/Human.schema.js'
+import RoleSchema from '../../iam/Role.schema.js'
+import GroupSchema from '../../iam/Group.schema.js'
 import ProseSchema from '../../primitives/Prose.schema.js'
 
 const OfferSchema = defineSchema({

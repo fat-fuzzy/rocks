@@ -23,9 +23,9 @@ import CandidatureSchema from './domain/process/Candidature.schema.js'
 import OfferSchema from './domain/process/Offer.schema.js'
 import SealSchema from './domain/process/Seal.schema.js'
 
-import HumanSchema from './identity/Human.schema.js'
-import RoleSchema from './identity/Role.schema.js'
-import GroupSchema from './identity/Group.schema.js'
+import HumanSchema from './iam/Human.schema.js'
+import RoleSchema from './iam/Role.schema.js'
+import GroupSchema from './iam/Group.schema.js'
 
 import FormBlockSchema from './forms/FormBlock.schema.js'
 import FormSectionSchema from './forms/FormSection.schema.js'
