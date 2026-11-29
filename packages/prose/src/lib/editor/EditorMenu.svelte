@@ -13,7 +13,7 @@
 	import FlowControl from '#lib/editor/menus/FlowControl.svelte'
 	import Table from '#lib/editor/menus/Table.svelte'
 
-	import {defaultOverlayProps} from '#lib/editor/editor-settings.ts'
+	import {defaultOverlayProps} from '#lib/editor/editor-settings.js'
 
 	let {
 		id,
