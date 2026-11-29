@@ -7,12 +7,14 @@
 	import {defaultOverlayProps} from '#lib/editor/editor-settings.ts'
 
 	let {
+		id,
 		editor,
 		commands,
 		size = 'xs',
 		color = 'primary',
 		variant = 'outline',
 	}: {
+		id: string
 		editor: Editor
 		commands: {[key: string]: boolean}
 		size?: UiSize
@@ -21,7 +23,7 @@
 	} = $props()
 </script>
 
-<Popover id="table-menu" label="Table" {...defaultOverlayProps}>
+<Popover id={`${id}-table-menu`} label="Table" {...defaultOverlayProps}>
 	<div class="l:burrito:2xl freeze scroll:container contain:sm">
 		<div class={`l:stack:${size} ravioli:3xs scroll:y`}>
 			<div class="l:stack:xs">
