@@ -30,8 +30,8 @@
 	coords="top-right"
 >
 	<div class="l:burrito:2xl freeze scroll:container contain:sm">
-		<div class={`l:stack:${size} ravioli:3xs scroll:y maki:block size:xl`}>
-			<div class="l:stack:xs">
+		<div class="scroll:y ravioli:3xs">
+			<div class="l:stack:xs maki:block:sm">
 				<p class="h4 font:xs maki:block size:2xs">Insert</p>
 				<div class="l:flex button-group nowrap">
 					<button
