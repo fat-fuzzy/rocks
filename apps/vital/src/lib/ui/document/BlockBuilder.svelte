@@ -45,15 +45,9 @@
 				class="l:flex justify:between align:center w:full raviolink variant:bare surface:1:neutral font:heading font:semibold size:xs font:xs shape:mellow"
 			>
 				<span>{group ?? 'Default'} > {name}</span>
-<<<<<<< HEAD
 				<div class="l:flex:xs grow justify:end">
 					{#if tags?.length}
 						<ul class="tags unstyled l:flex:xs l:burrito:3xl justify:end">
-=======
-				<div class="grow">
-					{#if tags?.length}
-						<ul class="tags unstyled l:flex:xs justify:end">
->>>>>>> c09bfc7d4 (🌈 [style+vital] Visualize block tags, improve nested content)
 							{#each tags as tag, i (i)}
 								<li class={`surface:1:${color} shape:pill`}>
 									<span class="maki:inline font:xs"> {tag}</span>
