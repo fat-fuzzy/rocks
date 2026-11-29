@@ -4,7 +4,7 @@
 	import {Editor} from '@tiptap/core'
 	import {Popover} from '@fat-fuzzy/ui'
 
-	import {defaultOverlayProps} from '#lib/editor/editor-settings.ts'
+	import {defaultOverlayProps} from '#lib/editor/editor-settings.js'
 
 	let {
 		id,
