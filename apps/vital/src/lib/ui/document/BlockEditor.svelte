@@ -48,7 +48,7 @@
 		tagsFound?: string[]
 	} & Block = $props()
 
-	let editorId = $derived(`editor-${name}`)
+	let editorId = $derived(`editor-${name}-${id}`)
 
 	let displayBlock = $state(false)
 	let isSkillSet = $derived(tags.find((t) => t === 'skills'))
