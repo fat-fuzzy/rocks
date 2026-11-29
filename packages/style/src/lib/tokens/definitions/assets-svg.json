@@ -19,6 +19,7 @@
 				"magic",
 				"moon-stars",
 				"plus",
+				"redo",
 				"rss",
 				"star",
 				"star-fill",
@@ -37,6 +38,7 @@
 				"type-italic",
 				"type-strikethrough",
 				"type-underline",
+				"undo",
 				"water"
 			]
 		}
