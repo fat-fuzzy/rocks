@@ -27,7 +27,7 @@
 .prose-editor {
 	inline-size: 100%;
 	overflow: auto;
-	max-inline-size: unset;
+	max-inline-size: 100%;
 }
 
 .prose-editor.h\:xs {
@@ -49,4 +49,10 @@
 .editor-menu button.anchor,
 .editor-menu button.anchor {
 	line-height: 1.65;
+}
+
+.tableWrapper {
+	inline-size: fit-content;
+	max-inline-size: 100%;
+	overflow: auto;
 }
