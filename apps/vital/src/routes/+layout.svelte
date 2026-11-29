@@ -46,7 +46,7 @@
 	let pathname = $derived(page.url.pathname)
 	let cta = $derived(
 		page.params.cta ??
-			(pathname === '/' ? pathname : getRouteNameFromRouteId(pathname)),
+			(pathname === '/' ? pathname : getRouteNameFromRouteId(pathname)), // FIXME: throws 500 when it should be 404
 	)
 
 	/**
@@ -76,7 +76,7 @@
 	})
 
 	let base = $derived(page.data.base)
-	let structures = $derived(page.data.structures)
+	let structures = $derived(page.data.structure)
 
 	/**
 	 * Setup App context (user controlled UI)

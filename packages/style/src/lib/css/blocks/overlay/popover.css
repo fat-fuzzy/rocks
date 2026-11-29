@@ -24,15 +24,20 @@ ff-popover,
 
 /* The [popover] element, in its open state */
 [popover]:popover-open {
+	--shade: oklch(
+		var(--lightness-base) var(--chroma) var(--color-theme-neutral)
+	);
+
 	display: block;
 	margin: 0;
 	inset: auto;
-	inline-size: fit-content;
+	inline-size: max-content;
 	block-size: fit-content;
 	overflow: auto;
 	border-radius: var(--border-radius-md);
 	pointer-events: auto;
 	opacity: 1;
+	background-color: var(--shade);
 
 	/* To transition discrete property */
 	@starting-style {
@@ -40,14 +45,10 @@ ff-popover,
 	}
 }
 
-/* The [popover] element, in its open state */
-[popover]:popover-open {
-	display: block;
-	inline-size: fit-content;
-	block-size: fit-content;
-	overflow: auto;
-	border-radius: var(--border-radius-md);
-	pointer-events: auto;
+/* Match background color to current contrast settings */
+[class*=':blend'] [popover]:popover-open {
+	--shade: oklch(var(--lightness) var(--chroma, var(--chroma-base)) var(--hue));
+	background-color: var(--shade);
 }
 
 /* The popover's trigger button icon */
@@ -82,19 +83,6 @@ ff-popover,
 [popover].size\:xl:popover-open {
 	inline-size: 100%;
 	max-inline-size: var(--layout-sidebar-xl);
-}
-
-/* Match background color to current contrast settings */
-[popover]:popover-open {
-	--shade: oklch(
-		var(--lightness-base) var(--chroma) var(--color-theme-neutral)
-	);
-	background-color: var(--shade);
-}
-
-[class*=':blend'] [popover]:popover-open {
-	--shade: oklch(var(--lightness) var(--chroma, var(--chroma-base)) var(--hue));
-	background-color: var(--shade);
 }
 
 /* Anchor positioning */

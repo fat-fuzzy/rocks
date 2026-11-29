@@ -28,9 +28,9 @@
 		label = 'Delete Block',
 		color = 'highlight',
 		variant = 'outline',
-		shape = 'mellow',
-		asset,
-		assetType,
+		shape = 'square',
+		asset = 'trash',
+		assetType = 'svg',
 		coordDocs,
 		coordMetadata,
 	}: Props = $props()
@@ -67,8 +67,8 @@
 	{id}
 	type="button"
 	name={id}
-	size="2xs"
-	font="2xs font:heading"
+	size="md"
+	font="sm"
 	align="center"
 	{label}
 	{color}

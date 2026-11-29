@@ -177,6 +177,7 @@ export const defaultOverlayProps: UiBlockProps = {
 	size: '3xs',
 	font: 'xs',
 	variant: 'outline',
+	shape: 'mellow',
 	layer: '1',
 	layout: 'switcher',
 	position: 'anchored',
