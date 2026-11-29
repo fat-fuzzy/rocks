@@ -23,18 +23,18 @@
 		type="button"
 		onclick={() => editor.chain().focus().undo().run()}
 		disabled={!commands.undo}
-		class={`toggle color:${color} variant:${variant} size:${size} text`}
+		class={`toggle color:${color} variant:${variant} size:${size} text svg:undo`}
 	>
-		Undo
+		<span class="sr-only">Undo</span>
 	</button>
 	{#key editor.can().chain().focus().redo().run()}
 		<button
 			type="button"
 			onclick={() => editor.chain().focus().redo().run()}
 			disabled={!commands.redo}
-			class={`toggle color:${color} variant:${variant} size:${size} text`}
+			class={`toggle color:${color} variant:${variant} size:${size} text svg:redo`}
 		>
-			Redo
+			<span class="sr-only">Redo</span>
 		</button>
 	{/key}
 </div>
