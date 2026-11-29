@@ -79,17 +79,23 @@
 	{/if}
 
 	{#if menus}
-		{#each menus as { options, menu }, i (i)}
-			{@const popoverProps = {
-				...defaultOverlayProps,
-				...options,
-				id: `toggle-options-${options.id}`,
-			}}
-			<Popover {...popoverProps}>
-				<div class="ravioli:3xs l:stack:3xs">
-					{@render menu()}
-				</div>
-			</Popover>
-		{/each}
+		{#if menus.length > 1}
+			{#each menus as { options, menu }, i (i)}
+				{@const popoverProps = {
+					...overlayProps,
+					...options,
+					id: `toggle-options-${options.id}`,
+				}}
+				<Popover {...popoverProps}>
+					<div class="ravioli:3xs l:stack:3xs">
+						{@render menu()}
+					</div>
+				</Popover>
+			{/each}
+		{:else if menus[0]}
+			<div class="ravioli:3xs l:stack:3xs">
+				{@render menus[0].menu()}
+			</div>
+		{/if}
 	{/if}
 </menu>
