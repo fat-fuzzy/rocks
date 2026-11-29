@@ -42,6 +42,10 @@
 	overflow: auto hidden;
 }
 
+.scroll\:container:has(.scroll\:x .scroll\:x) {
+	overflow: auto auto;
+}
+
 .scroll\:container.contain\:sm:has(.scroll\:y) {
 	max-block-size: var(--overlay-block-sm);
 }
@@ -56,10 +60,6 @@
 
 .scroll\:container.contain\:xl:has(.scroll\:y) {
 	max-block-size: var(--overlay-block-xl);
-}
-
-.scroll\:container:has(.scroll\:x) {
-	overflow: auto hidden;
 }
 
 .scroll\:y.snap {

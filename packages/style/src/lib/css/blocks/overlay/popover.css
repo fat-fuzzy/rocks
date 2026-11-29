@@ -32,7 +32,6 @@
 	pointer-events: auto;
 	opacity: 1;
 	background-color: var(--shade);
-	scrollbar-gutter: stable;
 	scrollbar-width: thin;
 
 	/* To transition discrete property */
