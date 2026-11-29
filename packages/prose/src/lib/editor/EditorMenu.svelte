@@ -20,7 +20,6 @@
 		skipTo,
 		editor,
 		commands,
-		preset,
 		size = 'xs',
 		color,
 		variant,
@@ -31,7 +30,6 @@
 		skipTo: string
 		editor: Editor
 		commands: {[key: string]: boolean}
-		preset?: string
 		size?: UiSize
 		color: UiColor
 		variant?: UiVariant
@@ -73,10 +71,8 @@
 		</div>
 	{/if}
 
-	{#if preset === 'full'}
-		<Clear {editor} {commands} {size} {color} {variant} layout="flex" />
-		<Table {editor} {commands} {size} {color} {variant} />
-	{/if}
+	<Clear {editor} {commands} {size} {color} {variant} layout="flex" />
+	<Table {editor} {commands} {size} {color} {variant} />
 
 	{#if menus}
 		{#if menus.length > 1}

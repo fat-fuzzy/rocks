@@ -2,6 +2,9 @@
 	import type {UiColor, UiLayout, UiSize, UiVariant} from '@fat-fuzzy/ui'
 
 	import {Editor} from '@tiptap/core'
+	import {Popover} from '@fat-fuzzy/ui'
+
+	import {defaultOverlayProps} from '#lib/editor/editor-settings.ts'
 
 	let {
 		editor,
@@ -20,7 +23,7 @@
 	} = $props()
 </script>
 
-<div>
+<Popover id="table-menu" label="Clear" {...defaultOverlayProps}>
 	<div class={`l:${layout}:${size} button-group`}>
 		<button
 			type="button"
@@ -28,7 +31,7 @@
 			aria-pressed={commands.marks ? 'true' : undefined}
 			class={`toggle color:${color} variant:${variant} size:${size} text`}
 		>
-			Clear Marks
+			Marks
 		</button>
 		<button
 			type="button"
@@ -36,7 +39,7 @@
 			aria-pressed={commands.nodes ? 'true' : undefined}
 			class={`toggle color:${color} variant:${variant} size:${size} text`}
 		>
-			Clear Nodes
+			Nodes
 		</button>
 	</div>
-</div>
+</Popover>
