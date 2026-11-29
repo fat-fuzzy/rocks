@@ -133,3 +133,11 @@ ff-prose .prose-editor:has(.ProseMirror:focus) {
 .ProseMirror:focus {
 	outline: none;
 }
+
+[class*='l:text']:has(.tableWrapper) {
+	max-inline-size: var(--text-inline-size, 100%);
+}
+
+[class*='l:text']:has(table) {
+	max-inline-size: var(--text-inline-size, 100%);
+}
