@@ -186,6 +186,7 @@
 		<Editor
 			id={editorId}
 			type="html"
+			preset="full"
 			{content}
 			color="neutral"
 			{height}
