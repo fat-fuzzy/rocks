@@ -11,6 +11,9 @@
 	import Format from '#lib/editor/menus/Format.svelte'
 	import Clear from '#lib/editor/menus/Clear.svelte'
 	import FlowControl from '#lib/editor/menus/FlowControl.svelte'
+	import Table from '#lib/editor/menus/Table.svelte'
+
+	import {defaultOverlayProps} from '#lib/editor/editor-settings.ts'
 
 	let {
 		id,
@@ -36,21 +39,11 @@
 		onExport?: () => void
 	} = $props()
 
-	const defaultOverlayProps: OverlayProps = $derived({
+	const overlayProps: OverlayProps = $derived({
 		id,
 		label: 'More',
-		asset: 'chevron-down',
-		assetType: 'svg',
 		color,
-		size: '3xs',
-		font: 'xs',
-		variant: 'outline',
-		layer: '1',
-		layout: 'switcher',
-		position: 'anchored',
-		coords: 'bottom-right',
-		align: 'center',
-		justify: 'end',
+		...defaultOverlayProps,
 	})
 </script>
 
@@ -82,6 +75,7 @@
 
 	{#if preset === 'full'}
 		<Clear {editor} {commands} {size} {color} {variant} layout="flex" />
+		<Table {editor} {commands} {size} {color} {variant} />
 	{/if}
 
 	{#if menus}

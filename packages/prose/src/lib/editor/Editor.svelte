@@ -62,6 +62,23 @@
 		strike: false,
 		marks: false,
 		nodes: false,
+		insertTable: false,
+		addColumnBefore: false,
+		addColumnAfter: false,
+		deleteColumn: false,
+		addRowBefore: false,
+		addRowAfter: false,
+		deleteRow: false,
+		deleteTable: false,
+		updateAttributes: false,
+		mergeCells: false,
+		splitCell: false,
+		toggleHeaderColumn: false,
+		toggleHeaderRow: false,
+		toggleHeaderCell: false,
+		mergeOrSplit: false,
+		setCellAttribute: false,
+		fixTables: false,
 		h1: false,
 		h2: false,
 		h3: false,
@@ -85,6 +102,23 @@
 		commands.strike = editor.isActive('strike')
 		commands.marks = editor.isActive('marks')
 		commands.nodes = editor.isActive('nodes')
+		commands.insertTable = editor.isActive('insertTable')
+		commands.addColumnBefore = editor.isActive('addColumnBefore')
+		commands.addColumnAfter = editor.isActive('addColumnAfter')
+		commands.deleteColumn = editor.isActive('deleteColumn')
+		commands.addRowBefore = editor.isActive('addRowBefore')
+		commands.addRowAfter = editor.isActive('addRowAfter')
+		commands.deleteRow = editor.isActive('deleteRow')
+		commands.deleteTable = editor.isActive('deleteTable')
+		commands.updateAttributes = editor.isActive('updateAttributes')
+		commands.mergeCells = editor.isActive('mergeCells')
+		commands.splitCell = editor.isActive('splitCell')
+		commands.toggleHeaderColumn = editor.isActive('toggleHeaderColumn')
+		commands.toggleHeaderRow = editor.isActive('toggleHeaderRow')
+		commands.toggleHeaderCell = editor.isActive('toggleHeaderCell')
+		commands.mergeOrSplit = editor.isActive('mergeOrSplit')
+		commands.setCellAttribute = editor.isActive('setCellAttribute')
+		commands.fixTables = editor.isActive('fixTables')
 		commands.h1 = editor.isActive('heading', {level: 1})
 		commands.h2 = editor.isActive('heading', {level: 2})
 		commands.h3 = editor.isActive('heading', {level: 3})
