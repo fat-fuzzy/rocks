@@ -15,7 +15,7 @@
 	import {applyTags} from '#lib/common/tags.js'
 	import DialogDeleteBlock from '#lib/ui/overlays/dialog/DialogDeleteBlock.svelte'
 	import SelectTags from '#lib/ui/controls/SelectTags.svelte'
-	import type {UiColor, UiShape, UiSize} from '@fat-fuzzy/ui'
+	import type {UiColor, UiCoords, UiSize} from '@fat-fuzzy/ui'
 
 	const {Editor} = prose.editor
 
@@ -75,14 +75,18 @@
 	let menus = $derived.by(() => {
 		const _menus = [
 			{
-				options: {id: `tags-${id}`, label: 'Tags', shape: 'mellow' as UiShape},
+				options: {
+					id: `tags-${id}`,
+					label: 'Tags',
+					popover: true,
+					coords: 'top-right' as UiCoords,
+				},
 				menu: blockTags,
 			},
 			{
 				options: {
 					id: `delete-block-${id}`,
 					label: 'Delete',
-					shape: 'mellow' as UiShape,
 				},
 				menu: deleteBlock,
 			},
