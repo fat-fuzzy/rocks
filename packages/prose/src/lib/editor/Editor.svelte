@@ -1,7 +1,13 @@
 <script lang="ts">
 	import type {Snippet} from 'svelte'
 	import type {JSONContent} from '@tiptap/core'
-	import type {OverlayProps, UiColor, UiSize, UiVariant} from '@fat-fuzzy/ui'
+	import type {
+		OverlayProps,
+		UiColor,
+		UiCoords,
+		UiSize,
+		UiVariant,
+	} from '@fat-fuzzy/ui'
 
 	import '#lib/styles/css/editor.css'
 	import DOMPurify from 'dompurify'
@@ -29,7 +35,10 @@
 		content: {html: string; json: JSONContent}
 		id?: string
 		type?: string
-		menus?: {options: OverlayProps; menu: Snippet}[]
+		menus?: {
+			options: OverlayProps & {popover?: boolean; coords?: UiCoords}
+			menu: Snippet
+		}[]
 		preset?: string
 		color?: UiColor
 		variant?: UiVariant
@@ -126,6 +135,7 @@
 		commands.h5 = editor.isActive('heading', {level: 5})
 		commands.p = editor.isActive('paragraph')
 		commands.link = editor.isActive('link')
+		commands.isLink = editor.isActive('isLink')
 		commands.ol = editor.isActive('orderedList')
 		commands.ul = editor.isActive('bulletList')
 		commands.hr = editor.isActive('horizontalRule')

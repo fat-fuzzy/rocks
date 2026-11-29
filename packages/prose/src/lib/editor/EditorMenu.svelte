@@ -1,5 +1,11 @@
 <script lang="ts">
-	import type {OverlayProps, UiColor, UiSize, UiVariant} from '@fat-fuzzy/ui'
+	import type {
+		OverlayProps,
+		UiColor,
+		UiCoords,
+		UiSize,
+		UiVariant,
+	} from '@fat-fuzzy/ui'
 	import type {Snippet} from 'svelte'
 
 	import {Editor} from '@tiptap/core'
@@ -35,7 +41,10 @@
 		size?: UiSize
 		color: UiColor
 		variant?: UiVariant
-		menus?: {options: OverlayProps; menu: Snippet}[]
+		menus?: {
+			options: OverlayProps & {popover?: boolean; coords?: UiCoords}
+			menu: Snippet
+		}[]
 		onExport?: () => void
 	} = $props()
 
@@ -78,11 +87,12 @@
 		<Table {id} {editor} {commands} {size} {color} {variant} />
 	{/if}
 	{#if menus}
-		{#if menus.length > 1}
-			{#each menus as { options, menu }, i (i)}
+		{#each menus as { options, menu }, i (i)}
+			{#if options.popover}
 				{@const popoverProps = {
 					...overlayProps,
-					...options,
+					label: options.label,
+					coords: options.coords ?? overlayProps.coords,
 					id: `toggle-options-${options.id}`,
 				}}
 				<Popover {...popoverProps}>
@@ -90,9 +100,9 @@
 						{@render menu()}
 					</div>
 				</Popover>
-			{/each}
-		{:else if menus[0]}
-			{@render menus[0].menu()}
-		{/if}
+			{:else}
+				{@render menu()}
+			{/if}
+		{/each}
 	{/if}
 </menu>

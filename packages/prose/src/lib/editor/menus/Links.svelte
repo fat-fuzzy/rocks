@@ -36,22 +36,23 @@
 		// update link
 		editor.chain().focus().extendMarkRange('link').setLink({href: url}).run()
 	}
+	/** FIXME: commands.isLink not disabling unlink button **/
 </script>
 
 <div class="l:flex button-group">
 	<button
 		onclick={setLink}
 		aria-pressed={commands.link ? 'true' : undefined}
-		class={`toggle color:${color} variant:${variant} size:${size} justify:center text`}
+		class={`toggle color:${color} variant:${variant} size:${size} justify:center svg:link`}
 	>
-		Link
+		<span class="sr-only">Link</span>
 	</button>
 	<button
 		type="button"
 		onclick={() => editor.chain().focus().unsetLink().run()}
 		disabled={!commands.isLink ? true : undefined}
-		class={`toggle color:${color} variant:${variant} size:${size} text`}
+		class={`toggle color:${color} variant:${variant} size:${size} svg:cross`}
 	>
-		Unlink
+		<span class="sr-only">Unlink</span>
 	</button>
 </div>
