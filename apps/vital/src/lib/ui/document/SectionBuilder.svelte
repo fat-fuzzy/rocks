@@ -42,7 +42,6 @@
 
 	let observerRoot: HTMLElement | undefined = $state()
 	let observer: IntersectionObserver | undefined = $state()
-	let missingIcon = 'emoji:idea justify:end'
 	let loading = $derived(coordDocs.isLoading())
 	let name = $derived(section.name)
 	let localized = $derived(LOCALIZATIONS[language])
@@ -135,6 +134,7 @@
 						{content}
 						{selectedTags}
 						tags={section.tags ?? []}
+						{color}
 					/>
 				{/if}
 			{/if}
@@ -150,19 +150,6 @@
 
 					{#snippet subsectionBody()}
 						{#if tagsFound.length}
-							{@const subsectionIcon =
-								tagsFound.length === 0 ? missingIcon : ''}
-
-							{#if cta !== 'preview' && subsections.length > 1}
-								<h3
-									class={`raviolink shape:mellow maki:block surface:0:${color}`}
-								>
-									<span class={`${subsectionIcon} maki:inline:md font:heading`}>
-										{subsection.name}
-									</span>
-								</h3>
-							{/if}
-
 							{#each blocks as block, i (i)}
 								{@const blockTagsFound = checkTags(block.tags, selectedTags)}
 								{@const hiddenTag = isHidden(block.tags, selectedTags)}
@@ -181,6 +168,7 @@
 										group={subsectionName}
 										content={block.content}
 										{selectedTags}
+										{color}
 									/>
 								{/if}
 							{/each}
@@ -205,7 +193,7 @@
 							open
 						>
 							<summary
-								class="w:full raviolink variant:bare surface:1:neutral font:heading font:semibold size:xs font:sm shape:mellow"
+								class={`w:full ravioli:3xs surface:1:${color} font:heading font:semibold size:xs font:sm shape:mellow`}
 							>
 								{subsectionName}
 							</summary>
@@ -228,7 +216,7 @@
 				open
 			>
 				<summary
-					class="w:full ravioli:3xs variant:bare color:neutral font:heading font:semibold size:xs font:md shape:mellow"
+					class="w:full ravioli:3xs font:heading font:semibold size:xs surface:1:neutral font:md shape:mellow"
 				>
 					{section.rank}.
 					{section.name}

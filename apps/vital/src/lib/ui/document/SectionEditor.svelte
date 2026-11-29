@@ -109,7 +109,7 @@
 			open
 		>
 			<summary
-				class="w:full ravioli:3xs variant:bare color:neutral font:heading font:semibold size:xs font:md shape:mellow"
+				class="w:full ravioli:3xs font:heading font:semibold size:xs surface:1:neutral font:md shape:mellow"
 			>
 				{section.rank}.
 				{section.name}
@@ -239,7 +239,7 @@
 								open
 							>
 								<summary
-									class="w:full raviolink variant:bare surface:1:neutral font:heading font:semibold size:xs font:sm shape:mellow"
+									class={`w:full ravioli:3xs surface:1:${color} font:heading font:semibold size:xs font:sm shape:mellow`}
 								>
 									{section.name} > {subsectionName}
 								</summary>

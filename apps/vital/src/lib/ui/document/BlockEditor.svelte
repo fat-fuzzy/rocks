@@ -194,9 +194,20 @@
 			open
 		>
 			<summary
-				class="w:full raviolink variant:bare surface:1:neutral font:heading font:semibold size:xs font:xs shape:mellow"
+				class="l:flex justify:between align:center w:full raviolink variant:bare surface:1:neutral font:heading font:semibold size:xs font:xs shape:mellow"
 			>
-				{group ?? 'Default'} > {block.name}
+				<span>{group ?? 'Default'} > {block.name}</span>
+				<div class="l:flex:xs grow justify:end">
+					{#if tags?.length}
+						<ul class="tags unstyled l:flex:xs l:burrito:3xl justify:end">
+							{#each tags as tag, i (i)}
+								<li class={`surface:1:${color} shape:pill`}>
+									<span class="maki:inline font:xs"> {tag}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</div>
 			</summary>
 			<Editor
 				id={editorId}
