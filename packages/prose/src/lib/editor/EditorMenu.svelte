@@ -20,6 +20,7 @@
 		skipTo,
 		editor,
 		commands,
+		preset,
 		size = 'xs',
 		color,
 		variant,
@@ -30,6 +31,7 @@
 		skipTo: string
 		editor: Editor
 		commands: {[key: string]: boolean}
+		preset?: string
 		size?: UiSize
 		color: UiColor
 		variant?: UiVariant
@@ -71,9 +73,10 @@
 		</div>
 	{/if}
 
-	<Clear {editor} {commands} {size} {color} {variant} layout="flex" />
-	<Table {editor} {commands} {size} {color} {variant} />
-
+	<Clear {id} {editor} {commands} {size} {color} {variant} layout="flex" />
+	{#if preset === 'full'}
+		<Table {id} {editor} {commands} {size} {color} {variant} />
+	{/if}
 	{#if menus}
 		{#if menus.length > 1}
 			{#each menus as { options, menu }, i (i)}
@@ -89,9 +92,7 @@
 				</Popover>
 			{/each}
 		{:else if menus[0]}
-			<div class="ravioli:3xs l:stack:3xs">
-				{@render menus[0].menu()}
-			</div>
+			{@render menus[0].menu()}
 		{/if}
 	{/if}
 </menu>

@@ -38,7 +38,7 @@
 {#snippet actions()}
 	<button
 		onclick={changeOutputColor}
-		class="variant:outline color:primary size:sm"
+		class="variant:outline color:primary size:xs font:xs"
 	>
 		Update color
 	</button>
