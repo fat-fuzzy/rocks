@@ -7,6 +7,7 @@
 	import {defaultOverlayProps} from '#lib/editor/editor-settings.ts'
 
 	let {
+		id,
 		editor,
 		commands,
 		size = 'xs',
@@ -14,6 +15,7 @@
 		variant = 'outline',
 		layout = 'stack',
 	}: {
+		id: string
 		editor: Editor
 		commands: {[key: string]: boolean}
 		size?: UiSize
@@ -23,7 +25,7 @@
 	} = $props()
 </script>
 
-<Popover id="table-menu" label="Clear" {...defaultOverlayProps}>
+<Popover id={`${id}-clear-menu`} label="Clear" {...defaultOverlayProps}>
 	<div class={`l:${layout}:${size} button-group`}>
 		<button
 			type="button"
