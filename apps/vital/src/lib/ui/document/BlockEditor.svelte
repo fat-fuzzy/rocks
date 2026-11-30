@@ -191,7 +191,6 @@
 			id={`block-${block.name}`}
 			data-block={block.name}
 			class="l:stack:xs shape:soft"
-			open
 		>
 			<summary
 				class="l:flex justify:between align:center w:full raviolink variant:bare surface:1:neutral font:heading font:semibold size:xs font:xs shape:mellow"
