@@ -190,7 +190,6 @@
 							id={`group-${subsectionName}`}
 							data-group={subsectionName}
 							class="l:stack:xs shape:soft"
-							open
 						>
 							<summary
 								class={`w:full ravioli:3xs surface:1:${color} font:heading font:semibold size:xs font:sm shape:mellow`}
@@ -213,7 +212,6 @@
 				id={`section-${name}`}
 				data-section={name}
 				class="l:stack:xs shape:soft"
-				open
 			>
 				<summary
 					class="w:full ravioli:3xs font:heading font:semibold size:xs surface:1:neutral font:md shape:mellow"
