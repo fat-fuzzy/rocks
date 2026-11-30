@@ -143,7 +143,7 @@
 		handleChange(event)
 
 		const target = event.target as HTMLInputElement
-
+		const name = toUpdate.name
 		if (target.value) {
 			const blockFound = checkBlockExists(target.value, toUpdate.name)
 
@@ -162,6 +162,7 @@
 		}
 
 		toUpdate.group = target.value
+		toUpdate.name = name // TODO: Figure ou why the name is being reset
 	}
 
 	function updateRank(event: Event) {
