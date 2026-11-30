@@ -26,6 +26,7 @@ import SealSchema from './domain/process/Seal.schema.js'
 import HumanSchema from './iam/Human.schema.js'
 import RoleSchema from './iam/Role.schema.js'
 import GroupSchema from './iam/Group.schema.js'
+import SessionSchema from './iam/Session.schema.js'
 
 import FormBlockSchema from './forms/FormBlock.schema.js'
 import FormSectionSchema from './forms/FormSection.schema.js'
@@ -186,13 +187,22 @@ export const schemas = {
 	identity: {
 		Human: {
 			schema: HumanSchema,
-			version: getVersion(HumanSchema),
+			version: getVersion(SessionSchema),
 			isRoot: true,
 		},
-		Role: {schema: RoleSchema, version: getVersion(HumanSchema), isRoot: false},
+		Role: {
+			schema: RoleSchema,
+			version: getVersion(SessionSchema),
+			isRoot: false,
+		},
 		Group: {
 			schema: GroupSchema,
-			version: getVersion(HumanSchema),
+			version: getVersion(SessionSchema),
+			isRoot: false,
+		},
+		Session: {
+			schema: SessionSchema,
+			version: getVersion(SessionSchema),
 			isRoot: false,
 		},
 	},

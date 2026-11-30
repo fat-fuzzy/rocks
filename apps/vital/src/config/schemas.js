@@ -133,6 +133,12 @@ const SCHEMAS_CONFIG = {
 		$id: '#/definitions/Group',
 		mode: 'replace',
 	},
+	Session: {
+		file: 'Session.schema.json',
+		exportName: 'SessionValidationFunction',
+		$id: '#/definitions/Session',
+		mode: 'replace',
+	},
 	FormBlock: {
 		file: 'FormBlock.schema.json',
 		exportName: 'FormBlockValidationFunction',
