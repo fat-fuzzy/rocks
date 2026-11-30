@@ -7,6 +7,7 @@ const {
 	PATH_PATTERN,
 	DATE_STRING_PATTERN,
 	QUERY_STRING_PATTERN,
+	BASE64_PATTERN,
 } = patterns
 
 import EnumsSchema from './Enums.schema.js'
@@ -66,6 +67,11 @@ const BaseSchema = defineDefinitions({
 		pattern: DATE_STRING_PATTERN,
 		minLength: 0,
 		maxLength: 10,
+	},
+	hashValue: {
+		type: 'string',
+		contentEncoding: 'base64url', // metadata for tools/humans
+		pattern: BASE64_PATTERN,
 	},
 })
 

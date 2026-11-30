@@ -7,7 +7,7 @@ const FingerprintSchema = defineSchema({
 			$ref: '#/definitions/hashAlgorithm',
 		},
 		value: {
-			type: 'string',
+			$ref: '#/definitions/hashValue',
 		},
 	},
 	required: ['algorithm', 'value'],
