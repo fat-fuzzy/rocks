@@ -1,4 +1,3 @@
-import {SCHEMA_VERSION} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
 import BaseSchema from '../primitives/Base.schema.js'
@@ -10,10 +9,6 @@ const HumanSchema = defineSchema({
 	$id: 'Human',
 	type: 'object',
 	properties: {
-		schema_version: {
-			$ref: '#/definitions/schemaVersion',
-			const: SCHEMA_VERSION,
-		},
 		visibility: {
 			$ref: '#/definitions/docVisibility',
 			const: 'restricted',
