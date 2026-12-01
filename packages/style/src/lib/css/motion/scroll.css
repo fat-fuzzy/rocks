@@ -104,8 +104,3 @@
 		scroll-behavior: smooth;
 	}
 }
-
-/* Overrides */
-ff-reveal:has(.scroll\:container .scroll\:y) {
-	overflow: auto hidden;
-}

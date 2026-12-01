@@ -28,7 +28,7 @@
 
 <dialog
 	bind:this={dialog}
-	class={`size:${size} l:stack:${size} coords:${position} shape:${shape}`}
+	class={`size:${size} l:stack:md coords:${position} shape:${shape}`}
 >
 	<div
 		class="dialog-header l:flex w:full align:center justify:between raviolink"

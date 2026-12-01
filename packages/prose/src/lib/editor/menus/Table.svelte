@@ -29,9 +29,9 @@
 	{...defaultOverlayProps}
 	coords="top-right"
 >
-	<div class="scroll:container contain:sm">
+	<div class="scroll:container contain:xs">
 		<div class="scroll:y ravioli:3xs">
-			<div class="l:stack:xs maki:block:sm">
+			<div class="l:stack:xs">
 				<p class="h4 font:xs maki:block size:2xs">Insert</p>
 				<div class="l:flex button-group nowrap">
 					<button
