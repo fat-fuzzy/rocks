@@ -244,7 +244,7 @@
 	})
 </script>
 
-<form class="form:wide raviolink l:stack:lg" bind:this={form}>
+<form class="form:wide raviolink l:stack" bind:this={form}>
 	{#if cta === 'delete'}
 		<SelectTags
 			{cta}

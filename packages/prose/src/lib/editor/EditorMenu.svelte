@@ -86,6 +86,7 @@
 	{#if preset === 'full'}
 		<Table {id} {editor} {commands} {size} {color} {variant} />
 	{/if}
+
 	{#if menus}
 		{#each menus as { options, menu }, i (i)}
 			{#if options.popover}
@@ -96,9 +97,8 @@
 					id: `toggle-options-${options.id}`,
 				}}
 				<Popover {...popoverProps}>
-					<div class="ravioli:3xs l:stack:3xs">
-						{@render menu()}
-					</div>
+					<!-- FIXME: not responsive + need popover auto-placement -->
+					{@render menu()}
 				</Popover>
 			{:else}
 				{@render menu()}

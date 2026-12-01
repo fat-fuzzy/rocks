@@ -159,20 +159,24 @@
 </script>
 
 {#snippet blockTags()}
-	<SelectTags
-		cta="save"
-		{id}
-		{color}
-		size="sm"
-		oninput={updateTags}
-		value={block.tags}
-		tagGroups={coordMetadata.getTagGroups().filter((tg) => {
-			if (block.content_type === 'section') {
-				return tg.type !== 'radio'
-			}
-			return tg
-		})}
-	/>
+	<div
+		class="l:burrito:4xl scroll:container contain:xs ravioli:3xs l:stack:3xs"
+	>
+		<SelectTags
+			cta="save"
+			{id}
+			{color}
+			size="sm"
+			oninput={updateTags}
+			value={block.tags}
+			tagGroups={coordMetadata.getTagGroups().filter((tg) => {
+				if (block.content_type === 'section') {
+					return tg.type !== 'radio'
+				}
+				return tg
+			})}
+		/>
+	</div>
 {/snippet}
 
 {#snippet deleteBlock()}
