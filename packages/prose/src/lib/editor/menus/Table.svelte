@@ -29,7 +29,7 @@
 	{...defaultOverlayProps}
 	coords="top-right"
 >
-	<div class="l:burrito:2xl freeze scroll:container contain:sm">
+	<div class="scroll:container contain:sm">
 		<div class="scroll:y ravioli:3xs">
 			<div class="l:stack:xs maki:block:sm">
 				<p class="h4 font:xs maki:block size:2xs">Insert</p>
