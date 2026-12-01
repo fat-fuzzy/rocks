@@ -86,7 +86,7 @@
 	})
 </script>
 
-<div class="l:burrito:2xl freeze scroll:container contain:xs">
+<div class="scroll:container contain:xs">
 	<div class={layoutClasses}>
 		{#if cta === 'delete' && groups.length === 0}
 			<div class="ravioli:xs font:sm shape:mellow surface:1:neutral">
