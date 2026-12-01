@@ -83,3 +83,10 @@
 	}
 	--sidebar-width: var(--layout-sidebar-3xl);
 }
+
+.l\:burrito\:4xl {
+	&.contain {
+		container-name: burrito-4xl;
+	}
+	--sidebar-width: var(--layout-sidebar-4xl);
+}

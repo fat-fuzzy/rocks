@@ -62,3 +62,8 @@
 	/* Base size */
 	--ui-size: var(--size-base-2xl);
 }
+
+[class*='cannelloni:'].size\:3xl {
+	/* Base size */
+	--ui-size: var(--size-base-3xl);
+}
