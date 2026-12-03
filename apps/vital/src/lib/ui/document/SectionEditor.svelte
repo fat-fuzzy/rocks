@@ -217,16 +217,6 @@
 										{/if}
 									{/if}
 								{/each}
-							{:else}
-								{@const contentName =
-									subsection.name !== section.name
-										? subsection.name
-										: section.name}
-								<FeedbackContent
-									name={contentName}
-									content_type="block"
-									tags={Array.from(tagSet)}
-								/>
 							{/if}
 						{/snippet}
 

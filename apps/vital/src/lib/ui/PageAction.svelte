@@ -279,7 +279,7 @@
 							class={`scroll:container contain:xl ${contentClass} raviolink`}
 						>
 							<div
-								class={`scroll:y ravioli:lg layer:1 shape:mellow surface:0:${theme} chroma:1`}
+								class={`scroll:y ravioli:lg l:stack::md justify:start layer:1 shape:mellow surface:0:${theme} chroma:1`}
 							>
 								{#each sourceSections as section, i (i)}
 									<SectionBuilder
