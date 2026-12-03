@@ -91,7 +91,7 @@
 	})
 </script>
 
-<section class="l:stack:md">
+<section>
 	{#if loading}
 		<div class="maki:block:xl">
 			<Loading message={`Loading ${name}`} />
