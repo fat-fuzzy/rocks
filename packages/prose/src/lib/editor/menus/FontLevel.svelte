@@ -9,12 +9,14 @@
 		size = 'xs',
 		color = 'primary',
 		variant = 'outline',
+		preset,
 	}: {
 		editor: Editor
 		commands: {[key: string]: boolean}
 		size?: UiSize
 		color?: UiColor
 		variant?: UiVariant
+		preset?: string
 	} = $props()
 </script>
 
@@ -52,14 +54,18 @@
 	>
 		<span class="sr-only">Heading Level 4</span>
 	</button>
-	<button
-		type="button"
-		onclick={() => editor.chain().focus().toggleHeading({level: 5}).run()}
-		aria-pressed={commands.h5 ? 'true' : undefined}
-		class={`toggle color:${color} variant:${variant} size:${size} svg:type-h5`}
-	>
-		<span class="sr-only">Heading Level 5</span>
-	</button>
+
+	{#if preset === 'full'}
+		<button
+			type="button"
+			onclick={() => editor.chain().focus().toggleHeading({level: 5}).run()}
+			aria-pressed={commands.h5 ? 'true' : undefined}
+			class={`toggle color:${color} variant:${variant} size:${size} svg:type-h5`}
+		>
+			<span class="sr-only">Heading Level 5</span>
+		</button>
+	{/if}
+
 	<button
 		type="button"
 		onclick={() => editor.chain().focus().setParagraph().run()}
