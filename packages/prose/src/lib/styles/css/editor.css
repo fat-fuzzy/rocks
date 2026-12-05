@@ -28,6 +28,7 @@
 	inline-size: 100%;
 	overflow: auto;
 	max-inline-size: 100%;
+	padding-block-start: var(--ui-size);
 }
 
 .prose-editor.h\:xs {
@@ -48,11 +49,35 @@
 
 .editor-menu button.anchor,
 .editor-menu button.anchor {
-	line-height: 1.65;
+	line-height: 1.75;
 }
 
 .tableWrapper {
 	inline-size: fit-content;
 	max-inline-size: 100%;
 	overflow: auto;
+}
+
+ul[data-type='taskList'] {
+	list-style: none;
+	padding-inline-start: 0;
+}
+
+ul[data-type='taskList'] li {
+	display: flex;
+}
+
+li[data-checked] > div {
+	padding-inline-start: var(--outline-offset-lg);
+}
+
+li[data-checked] > div > ul[data-type='taskList'] {
+	margin-block: var(--outline-offset-lg);
+	padding-inline-start: var(--outline-offset-lg);
+}
+
+.bubble {
+	position: absolute;
+	visibility: hidden;
+	opacity: 0;
 }

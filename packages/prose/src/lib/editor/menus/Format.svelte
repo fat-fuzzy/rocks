@@ -36,6 +36,38 @@
 	>
 		<span class="sr-only">Numbered List</span>
 	</button>
+	<button
+		type="button"
+		onclick={() => editor.chain().focus().toggleTaskList().run()}
+		aria-pressed={commands.taskList ? 'true' : undefined}
+		class={`toggle color:${color} variant:${variant} size:${size} svg:todo`}
+	>
+		<span class="sr-only">Task List</span>
+	</button>
+	<button
+		type="button"
+		onclick={() => editor.chain().focus().splitListItem('taskItem').run()}
+		disabled={!commands.splitListItem}
+		class={`toggle color:${color} variant:${variant} size:${size} svg:add-todo`}
+	>
+		<span class="sr-only">Add todo</span>
+	</button>
+	<button
+		type="button"
+		onclick={() => editor.chain().focus().sinkListItem('taskItem').run()}
+		disabled={!commands.sinkListItem}
+		class={`toggle color:${color} variant:${variant} size:${size} svg:indent-right`}
+	>
+		<span class="sr-only">Increase indent</span>
+	</button>
+	<button
+		type="button"
+		onclick={() => editor.chain().focus().liftListItem('taskItem').run()}
+		disabled={!commands.liftListItem}
+		class={`toggle color:${color} variant:${variant} size:${size} svg:indent-left`}
+	>
+		<span class="sr-only">Decrease indent</span>
+	</button>
 
 	<button
 		type="button"
