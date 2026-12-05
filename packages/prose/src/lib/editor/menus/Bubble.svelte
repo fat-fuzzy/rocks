@@ -62,7 +62,7 @@
 			type="button"
 			onclick={() => editor.chain().focus().unsetAllMarks().run()}
 			aria-pressed={commands.marks ? 'true' : undefined}
-			class={`toggle color:${color} variant:${variant} size:${size} text`}
+			class={`toggle color:${color} variant:${variant} size:${size} text shape:mellow`}
 		>
 			Clear Marks
 		</button>
