@@ -60,9 +60,24 @@
 	class={`editor-menu l:flex:3xs ravioli:3xs surface:1:${color} align:start relative`}
 >
 	<SkipLinks id={`skip-links-${id}`} text="Skip to content" href={skipTo} />
-	<FontLevel {editor} {commands} {size} {color} {variant} />
 
-	<FontStyle {editor} {commands} {size} {color} {variant} />
+	<Popover
+		{...overlayProps}
+		label="Text"
+		coords="top-left"
+		id={`toggle-text-menu-${id}`}
+	>
+		<FontLevel {editor} {commands} {size} {color} {variant} preset="full" />
+	</Popover>
+
+	<Popover
+		{...overlayProps}
+		label="Style"
+		coords="top-left"
+		id={`toggle-style-menu-${id}`}
+	>
+		<FontStyle {editor} {commands} {size} {color} {variant} preset="full" />
+	</Popover>
 
 	<Format {editor} {commands} {size} {color} {variant} preset="full" />
 
@@ -94,7 +109,7 @@
 					...overlayProps,
 					label: options.label,
 					coords: options.coords ?? overlayProps.coords,
-					id: `toggle-options-${options.id}`,
+					id: `toggle-${options.id}`,
 				}}
 				<Popover {...popoverProps}>
 					<!-- FIXME: not responsive + need popover auto-placement -->
