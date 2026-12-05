@@ -4,6 +4,7 @@ import {Mark, mergeAttributes} from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import {TextStyleKit} from '@tiptap/extension-text-style'
 import {Table, TableKit} from '@tiptap/extension-table'
+import {TaskItem, TaskList} from '@tiptap/extension-list'
 import Link from '@tiptap/extension-link'
 import Bold from '@tiptap/extension-bold'
 
@@ -159,7 +160,7 @@ const CustomTable = Table.extend({
 	},
 })
 
-const extensions = [
+const EXTENSIONS = [
 	StarterKit,
 	TextStyleKit,
 	SemiBold,
@@ -168,6 +169,17 @@ const extensions = [
 	CustomTable.configure({resizable: true}),
 	TableKit.configure({
 		table: false,
+	}),
+	TaskList,
+	TaskItem.configure({
+		nested: true,
+		taskListTypeName: 'taskList',
+		a11y: {
+			// the aria-label for the checkbox
+			checkboxLabel: (node, checked) => {
+				return checked ? 'Checked' : 'Not checked'
+			},
+		},
 	}),
 ]
 
@@ -186,6 +198,10 @@ export const defaultOverlayProps: UiBlockProps = {
 	justify: 'end',
 }
 
+function getExtensions() {
+	return [...EXTENSIONS]
+}
+
 export default {
-	extensions,
+	getExtensions,
 }
