@@ -13,13 +13,13 @@
 [class*='variant:']:has([disabled]),
 [class*='variant:']:has([disabled]:checked) {
 	--chroma: var(--color-chroma-neutral);
-	--lightness: var(--color-lightness-surface-1);
+	--lightness: var(--lightness-surface-1);
 	--chroma-contrast: var(--color-chroma-neutral);
 	--chroma-accent: var(--color-chroma-neutral);
 	cursor: not-allowed;
 }
 
 :visited {
-	--lightness: var(--color-lightness-surface-2);
-	--lightness-contrast: var(--color-lightness-surface-5);
+	--lightness: var(--lightness-surface-2);
+	--lightness-contrast: var(--lightness-surface-5);
 }
