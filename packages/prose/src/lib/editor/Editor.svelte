@@ -16,6 +16,7 @@
 	import {Editor} from '@tiptap/core'
 	import settings from '#lib/editor/editor-settings.js'
 	import EditorMenu from '#lib/editor/EditorMenu.svelte'
+	import Bubble from '#lib/editor/menus/Bubble.svelte'
 
 	let {
 		content,
@@ -65,12 +66,34 @@
 	let editor: Editor = $state()
 	let heighClass = $derived(height ? `h:${height}` : '')
 	let commands = $state({
+		// Typography
 		bold: false,
 		semibold: false,
 		italic: false,
 		strike: false,
+		h1: false,
+		h2: false,
+		h3: false,
+		h4: false,
+		h5: false,
+		p: false,
+
+		// Lists
+		ol: false,
+		ul: false,
+		taskList: false,
+		taskItem: false,
+		splitListItem: false,
+		sinkListItem: false,
+		liftListItem: false,
+
+		// Flow control
 		marks: false,
 		nodes: false,
+		undo: false,
+		redo: false,
+
+		// Tables
 		insertTable: false,
 		addColumnBefore: false,
 		addColumnAfter: false,
@@ -88,29 +111,41 @@
 		mergeOrSplit: false,
 		setCellAttribute: false,
 		fixTables: false,
-		h1: false,
-		h2: false,
-		h3: false,
-		h4: false,
-		h5: false,
-		p: false,
-		ol: false,
-		ul: false,
+
+		// Extras
 		hr: false,
 		hb: false,
 		link: false,
 		isLink: false,
-		undo: false,
-		redo: false,
 	})
 
 	function setActiveElement() {
+		// Typography
 		commands.bold = editor.isActive('customBold')
 		commands.semibold = editor.isActive('semibold')
 		commands.italic = editor.isActive('italic')
 		commands.strike = editor.isActive('strike')
+		commands.h1 = editor.isActive('heading', {level: 1})
+		commands.h2 = editor.isActive('heading', {level: 2})
+		commands.h3 = editor.isActive('heading', {level: 3})
+		commands.h4 = editor.isActive('heading', {level: 4})
+		commands.h5 = editor.isActive('heading', {level: 5})
+		commands.p = editor.isActive('paragraph')
+
+		// Lists
+		commands.ol = editor.isActive('orderedList')
+		commands.ul = editor.isActive('bulletList')
+		commands.taskList = editor.isActive('taskList')
+		commands.taskItem = editor.isActive('taskItem')
+		commands.splitListItem = editor.can().splitListItem('taskItem')
+		commands.sinkListItem = editor.can().sinkListItem('taskItem')
+		commands.liftListItem = editor.can().liftListItem('taskItem')
+
+		// Flow control
 		commands.marks = editor.isActive('marks')
 		commands.nodes = editor.isActive('nodes')
+
+		// Tables
 		commands.insertTable = editor.isActive('insertTable')
 		commands.addColumnBefore = editor.isActive('addColumnBefore')
 		commands.addColumnAfter = editor.isActive('addColumnAfter')
@@ -128,16 +163,10 @@
 		commands.mergeOrSplit = editor.isActive('mergeOrSplit')
 		commands.setCellAttribute = editor.isActive('setCellAttribute')
 		commands.fixTables = editor.isActive('fixTables')
-		commands.h1 = editor.isActive('heading', {level: 1})
-		commands.h2 = editor.isActive('heading', {level: 2})
-		commands.h3 = editor.isActive('heading', {level: 3})
-		commands.h4 = editor.isActive('heading', {level: 4})
-		commands.h5 = editor.isActive('heading', {level: 5})
-		commands.p = editor.isActive('paragraph')
+
+		// Extras
 		commands.link = editor.isActive('link')
 		commands.isLink = editor.isActive('isLink')
-		commands.ol = editor.isActive('orderedList')
-		commands.ul = editor.isActive('bulletList')
 		commands.hr = editor.isActive('horizontalRule')
 		commands.hb = editor.isActive('hardBreak')
 	}
@@ -195,7 +224,7 @@
 
 		editor = new Editor({
 			element: element,
-			extensions: settings.extensions,
+			extensions: settings.getExtensions(),
 			content: type === 'html' ? escaped : content.json,
 			onTransaction: () => {
 				// force re-render so `editor.isActive` works as expected
@@ -232,6 +261,12 @@
 			{preset}
 			{menus}
 			onExport={onExport ? handleExport : undefined}
+		/>
+		<Bubble
+			id={id ? `bubble-${id}` : `bubble-${id}-${preset}`}
+			{editor}
+			{commands}
+			{color}
 		/>
 	{/if}
 	<div class={`prose-editor ${heighClass} variant:bare dotted`}>
