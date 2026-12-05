@@ -37,7 +37,7 @@
 				editor,
 				element: bubble,
 				updateDelay: 125,
-				options: {placement: 'top-start'},
+				options: {autoPlacement: true},
 				shouldShow: ({editor, from, to}) => {
 					return editor.isEditable && from !== to
 				},
@@ -52,7 +52,10 @@
 	})
 </script>
 
-<div bind:this={bubble} class="bubble surface:0:neutral">
+<div
+	bind:this={bubble}
+	class="bubble surface:0:neutral ravioli:3xs shape:mellow layer:1"
+>
 	<menu class="l:flex:4xs">
 		<FontLevel {editor} {commands} {size} {color} {variant} />
 		<FontStyle {editor} {commands} {size} {color} {variant} />
