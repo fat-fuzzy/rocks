@@ -3,10 +3,15 @@
  * Contains main content page context
  */
 .railway.zone\:2 {
-	grid-template-rows: subgrid;
 	grid-template-columns: subgrid;
 
 	> .page-context {
 		max-block-size: unset;
+	}
+}
+
+@media screen and (min-width: 38.75rem) {
+	.railway.zone\:2 {
+		grid-template-rows: subgrid;
 	}
 }

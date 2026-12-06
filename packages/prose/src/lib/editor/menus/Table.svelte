@@ -27,7 +27,7 @@
 	id={`${id}-table-menu`}
 	label="Table"
 	{...defaultOverlayProps}
-	coords="top-right"
+	coords="top-left"
 >
 	<div class="scroll:container contain:xs">
 		<div class="scroll:y ravioli:3xs">

@@ -26,9 +26,8 @@ dialog[open] {
 	z-index: var(--layout-z-index-overlay);
 	padding-block: var(--dialog-padding);
 	padding-inline: var(--dialog-padding);
-	inline-size: var(--max-dialog-block);
-	block-size: var(--max-dialog-inline);
-	overflow: auto;
+	inline-size: var(--max-dialog-inline);
+	block-size: var(--max-dialog-block);
 
 	> form {
 		position: absolute;

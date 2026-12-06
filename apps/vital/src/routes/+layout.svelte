@@ -3,6 +3,7 @@
 	import type {AreaProps, UiLayout} from '@fat-fuzzy/ui'
 
 	import {setContext, onMount, onDestroy} from 'svelte'
+
 	import {
 		ToggleTree,
 		ToggleReveal,
@@ -18,7 +19,6 @@
 	import '#lib/styles/css/main.css'
 
 	import {buildNav} from '#data/nav.js'
-	import {getRouteNameFromRouteId} from '#lib/common/routing.js'
 	import {initBridge, destroyBridge} from '#lib/aggregates/bridge.js'
 	import {createAggregates} from '#lib/aggregates/container.js'
 	import {
@@ -44,10 +44,7 @@
 	setContext('coordCompare', coordCompare)
 
 	let pathname = $derived(page.url.pathname)
-	let cta = $derived(
-		page.params.cta ??
-			(pathname === '/' ? pathname : getRouteNameFromRouteId(pathname)), // FIXME: throws 500 when it should be 404
-	)
+	let cta = $derived(page.data.cta)
 
 	/**
 	 * Setup page data (loaded / generated)
@@ -76,7 +73,7 @@
 	})
 
 	let base = $derived(page.data.base)
-	let structures = $derived(page.data.structure)
+	let structure = $derived(page.data.structure)
 
 	/**
 	 * Setup App context (user controlled UI)
@@ -120,14 +117,14 @@
 		initBridge()
 
 		// Init Chlorophyll
-		await coordinators.chlorophyll.coordImports.init({base, structures})
+		await coordinators.chlorophyll.coordImports.init({base, structure})
 		await aggregates.chlorophyll.aggMetadata.init()
 		await aggregates.chlorophyll.aggDocs.init()
 		await coordinators.chlorophyll.coordMetadata.init()
 		await aggregates.chlorophyll.aggPresets.init()
 
 		// Init Pollen
-		await coordinators.pollen.coordImports.init({base, structures})
+		await coordinators.pollen.coordImports.init({base, structure})
 		await aggregates.pollen.aggMetadata.init()
 		await aggregates.pollen.aggDocs.init()
 		await coordinators.pollen.coordMetadata.init()
