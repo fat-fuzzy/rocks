@@ -15,6 +15,7 @@
 	import FontStyle from '#lib/editor/menus/FontStyle.svelte'
 	import Links from '#lib/editor/menus/Links.svelte'
 	import Format from '#lib/editor/menus/Format.svelte'
+	import Lists from '#lib/editor/menus/Lists.svelte'
 	import Clear from '#lib/editor/menus/Clear.svelte'
 	import FlowControl from '#lib/editor/menus/FlowControl.svelte'
 	import Table from '#lib/editor/menus/Table.svelte'
@@ -57,67 +58,81 @@
 </script>
 
 <menu
-	class={`editor-menu l:flex:3xs ravioli:3xs surface:1:${color} align:start relative`}
+	class={`editor-menu l:flex:4xs wrap:reverse ravioli:3xs surface:1:${color} align:start justify:between relative`}
 >
-	<SkipLinks id={`skip-links-${id}`} text="Skip to content" href={skipTo} />
+	<div class="l:flex:4xs wrap:reverse">
+		<SkipLinks id={`skip-links-${id}`} text="Skip to content" href={skipTo} />
+		<Popover
+			{...overlayProps}
+			label="Paragraph"
+			coords="top-left"
+			id={`toggle-text-menu-${id}`}
+		>
+			<BlockType {editor} {commands} {size} {color} {variant} preset="full" />
+		</Popover>
 
-	<Popover
-		{...overlayProps}
-		label="Paragraph"
-		coords="top-left"
-		id={`toggle-text-menu-${id}`}
-	>
-		<BlockType {editor} {commands} {size} {color} {variant} preset="full" />
-	</Popover>
+		<Popover
+			{...overlayProps}
+			label="Style"
+			coords="top-left"
+			id={`toggle-style-menu-${id}`}
+		>
+			<FontStyle {editor} {commands} {size} {color} {variant} preset="full" />
+		</Popover>
 
-	<Popover
-		{...overlayProps}
-		label="Style"
-		coords="top-left"
-		id={`toggle-style-menu-${id}`}
-	>
-		<FontStyle {editor} {commands} {size} {color} {variant} preset="full" />
-	</Popover>
+		<Popover
+			{...overlayProps}
+			label="Lists"
+			coords="top-left"
+			id={`toggle-lists-menu-${id}`}
+		>
+			<Lists {editor} {commands} {size} {color} {variant} />
+		</Popover>
 
-	<Format {editor} {commands} {size} {color} {variant} preset="full" />
+		<Format {editor} {size} {color} {variant} preset="full" />
 
-	<Links {editor} {commands} {size} {color} {variant} />
+		<Links {editor} {commands} {size} {color} {variant} />
 
-	<FlowControl {editor} {commands} {size} {color} {variant} />
+		{#if preset === 'full'}
+			<Table {id} {editor} {commands} {size} {color} {variant} />
+		{/if}
 
-	{#if onExport}
-		<div class="button-group">
-			<button
-				type="button"
-				onclick={onExport}
-				class={`l:switcher:2xs align:center toggle color:${color} variant:${variant} size:${size} text`}
-			>
-				Export
-			</button>
+		<div class="l:flex:4xs">
+			<Clear {id} {editor} {commands} {size} {color} {variant} layout="flex" />
+			<FlowControl {editor} {commands} {size} {color} {variant} />
 		</div>
-	{/if}
+	</div>
 
-	<Clear {id} {editor} {commands} {size} {color} {variant} layout="flex" />
-	{#if preset === 'full'}
-		<Table {id} {editor} {commands} {size} {color} {variant} />
-	{/if}
+	<div class="l:flex:4xs">
+		{#if onExport}
+			<div class="button-group">
+				<button
+					type="button"
+					onclick={onExport}
+					class={`l:switcher:2xs align:center toggle color:${color} variant:${variant} size:${size} text`}
+				>
+					Export
+				</button>
+			</div>
+		{/if}
 
-	{#if menus}
-		{#each menus as { options, menu }, i (i)}
-			{#if options.popover}
-				{@const popoverProps = {
-					...overlayProps,
-					label: options.label,
-					coords: options.coords ?? overlayProps.coords,
-					id: `toggle-${options.id}`,
-				}}
-				<Popover {...popoverProps}>
-					<!-- FIXME: not responsive + need popover auto-placement -->
+		{#if menus}
+			{#each menus as { options, menu }, i (i)}
+				{#if options.popover}
+					{@const popoverProps = {
+						...overlayProps,
+						label: options.label,
+						coords: options.coords ?? overlayProps.coords,
+						id: `toggle-${options.id}`,
+					}}
+					<Popover {...popoverProps}>
+						<!-- FIXME: not responsive + need popover auto-placement -->
+						{@render menu()}
+					</Popover>
+				{:else}
 					{@render menu()}
-				</Popover>
-			{:else}
-				{@render menu()}
-			{/if}
-		{/each}
-	{/if}
+				{/if}
+			{/each}
+		{/if}
+	</div>
 </menu>
