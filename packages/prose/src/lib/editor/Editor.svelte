@@ -15,8 +15,8 @@
 	import {onMount, onDestroy} from 'svelte'
 	import {Editor} from '@tiptap/core'
 	import settings from '#lib/editor/editor-settings.js'
-	import EditorMenu from '#lib/editor/EditorMenu.svelte'
-	import Bubble from '#lib/editor/menus/Bubble.svelte'
+	import MenuMain from '#lib/editor/EditorMenuMain.svelte'
+	import MenuBubble from '#lib/editor/EditorMenuBubble.svelte'
 
 	let {
 		content,
@@ -251,7 +251,7 @@
 	data-type={type}
 >
 	{#if editor}
-		<EditorMenu
+		<MenuMain
 			id={id ? `menu-${id}` : `menu-${id}-${preset}`}
 			skipTo={`#content-${id}`}
 			{editor}
@@ -262,7 +262,7 @@
 			{menus}
 			onExport={onExport ? handleExport : undefined}
 		/>
-		<Bubble
+		<MenuBubble
 			id={id ? `bubble-${id}` : `bubble-${id}-${preset}`}
 			{editor}
 			{commands}
