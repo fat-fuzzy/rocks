@@ -53,7 +53,7 @@
 			/>
 		</form>
 	</div>
-	<div class="dialog-content">
+	<div class="dialog-content scroll:container contain:lg">
 		{#if children}
 			{@render children()}
 		{/if}

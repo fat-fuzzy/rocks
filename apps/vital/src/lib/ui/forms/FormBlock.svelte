@@ -259,7 +259,7 @@
 	})
 </script>
 
-<form class="form:wide raviolink l:stack:lg" bind:this={form}>
+<form class="form:wide l:stack:lg" bind:this={form}>
 	{#if block && cta === 'delete'}
 		<label class="l:stack:xs font:sm variant:bare">
 			Block Name
@@ -275,7 +275,7 @@
 		</label>
 	{:else if cta === 'save' || cta === 'update' || cta === 'copy'}
 		<div class="l:sidebar size:lg">
-			<div class="l:main l:stack maki:block:sm">
+			<div class="l:main l:stack">
 				<div class="l:flex align:end">
 					<label class="l:stack:xs font:sm variant:bare">
 						Add to Section
