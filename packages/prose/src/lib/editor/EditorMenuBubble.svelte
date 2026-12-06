@@ -36,7 +36,7 @@
 				pluginKey: id,
 				editor,
 				element: bubble,
-				updateDelay: 125,
+				updateDelay: 175,
 				options: {autoPlacement: true},
 				shouldShow: ({editor, from, to}) => {
 					return editor.isEditable && from !== to
