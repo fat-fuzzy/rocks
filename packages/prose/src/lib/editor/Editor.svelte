@@ -252,7 +252,7 @@
 >
 	{#if editor}
 		<MenuMain
-			id={id ? `menu-${id}` : `menu-${id}-${preset}`}
+			id={preset ? `menu-${id}-${preset}` : `menu-${id}`}
 			skipTo={`#content-${id}`}
 			{editor}
 			{commands}
@@ -263,7 +263,7 @@
 			onExport={onExport ? handleExport : undefined}
 		/>
 		<MenuBubble
-			id={id ? `bubble-${id}` : `bubble-${id}-${preset}`}
+			id={preset ? `bubble-${id}-${preset}` : `bubble-${id}`}
 			{editor}
 			{commands}
 			{color}
