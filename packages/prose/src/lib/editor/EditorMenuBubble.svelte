@@ -4,7 +4,7 @@
 
 	import {Editor} from '@tiptap/core'
 
-	import FontLevel from '#lib/editor/menus/FontLevel.svelte'
+	import BlockType from '#lib/editor/menus/BlockType.svelte'
 	import FontStyle from '#lib/editor/menus/FontStyle.svelte'
 	import Links from '#lib/editor/menus/Links.svelte'
 
@@ -57,7 +57,7 @@
 	class="bubble surface:0:neutral ravioli:3xs shape:mellow layer:1"
 >
 	<menu class="l:flex:4xs">
-		<FontLevel {editor} {commands} {size} {color} {variant} />
+		<BlockType {editor} {commands} {size} {color} {variant} />
 		<FontStyle {editor} {commands} {size} {color} {variant} />
 		<Links {editor} {commands} {size} {color} {variant} />
 

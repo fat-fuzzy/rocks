@@ -11,7 +11,7 @@
 	import {Editor} from '@tiptap/core'
 	import {Popover, SkipLinks} from '@fat-fuzzy/ui'
 
-	import FontLevel from '#lib/editor/menus/FontLevel.svelte'
+	import BlockType from '#lib/editor/menus/BlockType.svelte'
 	import FontStyle from '#lib/editor/menus/FontStyle.svelte'
 	import Links from '#lib/editor/menus/Links.svelte'
 	import Format from '#lib/editor/menus/Format.svelte'
@@ -63,11 +63,11 @@
 
 	<Popover
 		{...overlayProps}
-		label="Text"
+		label="Paragraph"
 		coords="top-left"
 		id={`toggle-text-menu-${id}`}
 	>
-		<FontLevel {editor} {commands} {size} {color} {variant} preset="full" />
+		<BlockType {editor} {commands} {size} {color} {variant} preset="full" />
 	</Popover>
 
 	<Popover
