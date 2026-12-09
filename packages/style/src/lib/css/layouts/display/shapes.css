@@ -44,8 +44,12 @@
 	border-radius: var(--border-radius);
 }
 
+.shape\:square {
+	--border-radius: var(--border-radius-base);
+}
+
 .shape\:square > * {
-	border-radius: var(--border-radius-base);
+	border-radius: var(--border-radius);
 }
 
 button[class*='shape:'] {

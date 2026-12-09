@@ -1,7 +1,13 @@
 <script lang="ts">
 	import type {Snippet} from 'svelte'
 	import type {JSONContent} from '@tiptap/core'
-	import type {OverlayProps, UiColor, UiSize, UiVariant} from '@fat-fuzzy/ui'
+	import type {
+		OverlayProps,
+		UiColor,
+		UiCoords,
+		UiSize,
+		UiVariant,
+	} from '@fat-fuzzy/ui'
 
 	import '#lib/styles/css/editor.css'
 	import DOMPurify from 'dompurify'
@@ -9,7 +15,8 @@
 	import {onMount, onDestroy} from 'svelte'
 	import {Editor} from '@tiptap/core'
 	import settings from '#lib/editor/editor-settings.js'
-	import EditorMenu from '#lib/editor/EditorMenu.svelte'
+	import MenuMain from '#lib/editor/EditorMenuMain.svelte'
+	import MenuBubble from '#lib/editor/EditorMenuBubble.svelte'
 
 	let {
 		content,
@@ -29,7 +36,10 @@
 		content: {html: string; json: JSONContent}
 		id?: string
 		type?: string
-		menus?: {options: OverlayProps; menu: Snippet}[]
+		menus?: {
+			options: OverlayProps & {popover?: boolean; coords?: UiCoords}
+			menu: Snippet
+		}[]
 		preset?: string
 		color?: UiColor
 		variant?: UiVariant
@@ -56,44 +66,107 @@
 	let editor: Editor = $state()
 	let heighClass = $derived(height ? `h:${height}` : '')
 	let commands = $state({
+		// Typography
 		bold: false,
 		semibold: false,
 		italic: false,
 		strike: false,
-		marks: false,
-		nodes: false,
 		h1: false,
 		h2: false,
 		h3: false,
 		h4: false,
 		h5: false,
 		p: false,
+
+		// Lists
 		ol: false,
 		ul: false,
+		taskList: false,
+		taskItem: false,
+		splitListItem: false,
+		sinkListItem: false,
+		liftListItem: false,
+
+		// Flow control
+		marks: false,
+		nodes: false,
+		undo: false,
+		redo: false,
+
+		// Tables
+		insertTable: false,
+		addColumnBefore: false,
+		addColumnAfter: false,
+		deleteColumn: false,
+		addRowBefore: false,
+		addRowAfter: false,
+		deleteRow: false,
+		deleteTable: false,
+		updateAttributes: false,
+		mergeCells: false,
+		splitCell: false,
+		toggleHeaderColumn: false,
+		toggleHeaderRow: false,
+		toggleHeaderCell: false,
+		mergeOrSplit: false,
+		setCellAttribute: false,
+		fixTables: false,
+
+		// Extras
 		hr: false,
 		hb: false,
 		link: false,
 		isLink: false,
-		undo: false,
-		redo: false,
 	})
 
 	function setActiveElement() {
+		// Typography
 		commands.bold = editor.isActive('customBold')
 		commands.semibold = editor.isActive('semibold')
 		commands.italic = editor.isActive('italic')
 		commands.strike = editor.isActive('strike')
-		commands.marks = editor.isActive('marks')
-		commands.nodes = editor.isActive('nodes')
 		commands.h1 = editor.isActive('heading', {level: 1})
 		commands.h2 = editor.isActive('heading', {level: 2})
 		commands.h3 = editor.isActive('heading', {level: 3})
 		commands.h4 = editor.isActive('heading', {level: 4})
 		commands.h5 = editor.isActive('heading', {level: 5})
 		commands.p = editor.isActive('paragraph')
-		commands.link = editor.isActive('link')
+
+		// Lists
 		commands.ol = editor.isActive('orderedList')
 		commands.ul = editor.isActive('bulletList')
+		commands.taskList = editor.isActive('taskList')
+		commands.taskItem = editor.isActive('taskItem')
+		commands.splitListItem = editor.can().splitListItem('taskItem')
+		commands.sinkListItem = editor.can().sinkListItem('taskItem')
+		commands.liftListItem = editor.can().liftListItem('taskItem')
+
+		// Flow control
+		commands.marks = editor.isActive('marks')
+		commands.nodes = editor.isActive('nodes')
+
+		// Tables
+		commands.insertTable = editor.isActive('insertTable')
+		commands.addColumnBefore = editor.isActive('addColumnBefore')
+		commands.addColumnAfter = editor.isActive('addColumnAfter')
+		commands.deleteColumn = editor.isActive('deleteColumn')
+		commands.addRowBefore = editor.isActive('addRowBefore')
+		commands.addRowAfter = editor.isActive('addRowAfter')
+		commands.deleteRow = editor.isActive('deleteRow')
+		commands.deleteTable = editor.isActive('deleteTable')
+		commands.updateAttributes = editor.isActive('updateAttributes')
+		commands.mergeCells = editor.isActive('mergeCells')
+		commands.splitCell = editor.isActive('splitCell')
+		commands.toggleHeaderColumn = editor.isActive('toggleHeaderColumn')
+		commands.toggleHeaderRow = editor.isActive('toggleHeaderRow')
+		commands.toggleHeaderCell = editor.isActive('toggleHeaderCell')
+		commands.mergeOrSplit = editor.isActive('mergeOrSplit')
+		commands.setCellAttribute = editor.isActive('setCellAttribute')
+		commands.fixTables = editor.isActive('fixTables')
+
+		// Extras
+		commands.link = editor.isActive('link')
+		commands.isLink = editor.isActive('isLink')
 		commands.hr = editor.isActive('horizontalRule')
 		commands.hb = editor.isActive('hardBreak')
 	}
@@ -151,7 +224,7 @@
 
 		editor = new Editor({
 			element: element,
-			extensions: settings.extensions,
+			extensions: settings.getExtensions(),
 			content: type === 'html' ? escaped : content.json,
 			onTransaction: () => {
 				// force re-render so `editor.isActive` works as expected
@@ -178,8 +251,8 @@
 	data-type={type}
 >
 	{#if editor}
-		<EditorMenu
-			id={id ? `menu-${id}` : `menu-${id}-${preset}`}
+		<MenuMain
+			id={preset ? `menu-${id}-${preset}` : `menu-${id}`}
 			skipTo={`#content-${id}`}
 			{editor}
 			{commands}
@@ -188,6 +261,12 @@
 			{preset}
 			{menus}
 			onExport={onExport ? handleExport : undefined}
+		/>
+		<MenuBubble
+			id={preset ? `bubble-${id}-${preset}` : `bubble-${id}`}
+			{editor}
+			{commands}
+			{color}
 		/>
 	{/if}
 	<div class={`prose-editor ${heighClass} variant:bare dotted`}>

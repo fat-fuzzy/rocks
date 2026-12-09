@@ -105,6 +105,12 @@
 					"value": 36,
 					"unit": "rem"
 				}
+			},
+			"4xl": {
+				"$value": {
+					"value": 42,
+					"unit": "rem"
+				}
 			}
 		},
 		"grid": {
@@ -296,10 +302,10 @@
 				"$value": 72
 			},
 			"xl": {
-				"$value": 84
+				"$value": 80
 			},
 			"2xl": {
-				"$value": 92
+				"$value": 88
 			}
 		}
 	}

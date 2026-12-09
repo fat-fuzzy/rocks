@@ -1,6 +1,10 @@
+import type {UiBlockProps} from '@fat-fuzzy/ui'
+
 import {Mark, mergeAttributes} from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import {TextStyleKit} from '@tiptap/extension-text-style'
+import {Table, TableKit} from '@tiptap/extension-table'
+import {TaskItem, TaskList} from '@tiptap/extension-list'
 import Link from '@tiptap/extension-link'
 import Bold from '@tiptap/extension-bold'
 
@@ -142,8 +146,62 @@ const CustomLink = Link.extend({name: 'customLink'}).configure({
 	},
 })
 
-const extensions = [StarterKit, TextStyleKit, SemiBold, CustomBold, CustomLink]
+const CustomTable = Table.extend({
+	addAttributes() {
+		return {
+			...this.parent?.(),
+			noBorder: {
+				default: false,
+				parseHTML: (element) => element.hasAttribute('data-no-border'),
+				renderHTML: (attributes) =>
+					attributes.noBorder ? {'data-no-border': 'true'} : {},
+			},
+		}
+	},
+})
+
+const EXTENSIONS = [
+	StarterKit,
+	TextStyleKit,
+	SemiBold,
+	CustomBold,
+	CustomLink,
+	CustomTable.configure({resizable: true}),
+	TableKit.configure({
+		table: false,
+	}),
+	TaskList,
+	TaskItem.configure({
+		nested: true,
+		taskListTypeName: 'taskList',
+		a11y: {
+			// the aria-label for the checkbox
+			checkboxLabel: (node, checked) => {
+				return checked ? 'Checked' : 'Not checked'
+			},
+		},
+	}),
+]
+
+export const defaultOverlayProps: UiBlockProps = {
+	asset: 'chevron-up',
+	assetType: 'svg',
+	size: '3xs',
+	font: 'xs',
+	variant: 'outline',
+	shape: 'mellow',
+	layer: '1',
+	layout: 'switcher',
+	position: 'anchored',
+	coords: 'top-right',
+	align: 'center',
+	justify: 'end',
+}
+
+function getExtensions() {
+	return [...EXTENSIONS]
+}
 
 export default {
-	extensions,
+	getExtensions,
 }

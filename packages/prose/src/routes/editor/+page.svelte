@@ -38,7 +38,7 @@
 {#snippet actions()}
 	<button
 		onclick={changeOutputColor}
-		class="variant:outline color:primary size:sm"
+		class="variant:outline color:primary size:xs font:xs"
 	>
 		Update color
 	</button>
@@ -51,7 +51,7 @@
 		<Editor
 			content={{html: '<p>Hello World!</p>', json: {}}}
 			preset="basic"
-			id="a-quick-message"
+			id="basic"
 			height="xs"
 			width="xl"
 		/>
@@ -86,10 +86,27 @@
 		<Editor
 			content={{html: '<p>An editor with custom actions!</p>', json: {}}}
 			preset="basic"
-			id="a-quick-message"
+			id="custom-actions"
 			height="xs"
 			width="2xl"
 			menus={[{options: {id: '123', label: 'More Actions'}, menu: actions}]}
+		/>
+
+		<Editor
+			content={{
+				html: '<p>An editor with popover custom actions!</p>',
+				json: {},
+			}}
+			preset="basic"
+			id="custom-actions"
+			height="xs"
+			width="2xl"
+			menus={[
+				{
+					options: {id: '123', label: 'More Actions', popover: true},
+					menu: actions,
+				},
+			]}
 		/>
 
 		<h2>Editor actions output</h2>

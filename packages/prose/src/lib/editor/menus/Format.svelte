@@ -4,14 +4,12 @@
 
 	let {
 		editor,
-		commands,
 		size = 'xs',
 		color = 'primary',
 		variant = 'outline',
 		preset = 'full',
 	}: {
 		editor: Editor
-		commands: {[key: string]: boolean}
 		size?: UiSize
 		color?: UiColor
 		variant?: UiVariant
@@ -20,23 +18,6 @@
 </script>
 
 <div class="l:flex button-group">
-	<button
-		type="button"
-		onclick={() => editor.chain().focus().toggleBulletList().run()}
-		aria-pressed={commands.ul ? 'true' : undefined}
-		class={`toggle color:${color} variant:${variant} size:${size} svg:list-ul`}
-	>
-		<span class="sr-only">Bullet List</span>
-	</button>
-	<button
-		type="button"
-		onclick={() => editor.chain().focus().toggleOrderedList().run()}
-		aria-pressed={commands.ol ? 'true' : undefined}
-		class={`toggle color:${color} variant:${variant} size:${size} svg:list-ol`}
-	>
-		<span class="sr-only">Numbered List</span>
-	</button>
-
 	<button
 		type="button"
 		onclick={() => editor.chain().focus().setHorizontalRule().run()}

@@ -1,5 +1,11 @@
 # @fat-fuzzy/ui
 
+## 0.1.117
+
+### Patch Changes
+
+- e423ed1: Update dependencies, ui improvements, bugfixes
+
 ## 0.1.116
 
 ### Patch Changes

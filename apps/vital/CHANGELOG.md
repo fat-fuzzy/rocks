@@ -1,5 +1,11 @@
 # @fat-fuzzy/chlorophyll
 
+## 0.1.9
+
+### Patch Changes
+
+- e423ed1: Update dependencies, ui improvements, bugfixes
+
 ## 0.1.8
 
 ### Patch Changes

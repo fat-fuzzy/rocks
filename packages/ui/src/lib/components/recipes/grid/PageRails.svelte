@@ -32,7 +32,7 @@
 	let mediaClass = $derived(dimensions ? `media:${dimensions}` : '')
 
 	const zoneMainClasses: {[key: string]: string} = {
-		metro: 'l:grid size:3xs scroll:y bg:inherit align:start',
+		metro: 'size:3xs scroll:y bg:inherit align:start',
 		railway: 'l:grid size:3xs scroll:y bg:inherit align:start',
 		steam: 'l:grid size:3xs scroll:y bg:inherit align:start align:start',
 		tgv: 'snap:center align:start',

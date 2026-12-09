@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type {Block} from '#types'
+	import type {UiColor} from '@fat-fuzzy/ui'
+	import type {Block, NamespaceId, RouteNameFor} from '#types'
 
 	import {EscapeHtml} from '@fat-fuzzy/ui'
 
@@ -7,11 +8,17 @@
 
 	let {
 		name,
+		group,
+		cta,
 		tags,
 		content,
 		selectedTags,
+		color,
 	}: {
 		selectedTags: string[]
+		cta: RouteNameFor<NamespaceId>
+		group?: string
+		color?: UiColor
 	} & Block = $props()
 
 	let tagsFound: string[] = $state([])
@@ -28,5 +35,32 @@
 </script>
 
 {#if tags.length === 0 || tagsFound.length}
-	<EscapeHtml id={builderId} {html} size="2xl" />
+	{#if cta !== 'preview'}
+		<details
+			id={`block-${name}`}
+			data-block={name}
+			class="l:stack:xs shape:soft"
+		>
+			<summary
+				class="l:flex justify:between align:center w:full raviolink variant:bare surface:1:neutral font:heading font:semibold size:xs font:xs shape:mellow"
+			>
+				<span>{group ?? 'Default'} > {name}</span>
+				<div class="l:flex:xs grow justify:end">
+					{#if tags?.length}
+						<ul class="tags unstyled l:flex:xs l:burrito:3xl justify:end">
+							{#each tags as tag, i (i)}
+								<li class={`surface:1:${color} shape:pill`}>
+									<span class="maki:inline font:xs"> {tag}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</div>
+			</summary>
+
+			<EscapeHtml id={builderId} {html} size="2xl" />
+		</details>
+	{:else}
+		<EscapeHtml id={builderId} {html} size="2xl" />
+	{/if}
 {/if}

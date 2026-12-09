@@ -2,6 +2,10 @@
 	--border-color: var(--shade);
 }
 
+ff-prose .prose-editor {
+	padding-block-start: calc(2 * var(--ui-size-lg));
+}
+
 .editor-menu {
 	--shade: var(--ink-light);
 	margin-block-start: var(--ui-size-sm);
@@ -48,6 +52,7 @@ ff-prose .prose-editor.h\:lg {
 
 ff-prose .prose-editor[class*='h:'] {
 	block-size: fit-content;
+	max-block-size: calc(var(--max-block-size) - 6 * var(--ui-header-height));
 }
 
 ff-prose .editor-menu,
@@ -131,4 +136,17 @@ ff-prose .prose-editor:has(.ProseMirror:focus) {
 
 .ProseMirror:focus {
 	outline: none;
+}
+
+[class*='l:text']:has(.tableWrapper) {
+	max-inline-size: var(--text-inline-size, 100%);
+}
+
+[class*='l:text']:has(table) {
+	max-inline-size: var(--text-inline-size, 100%);
+}
+
+/* FIXME : diff between Button and button */
+ff-prose .editor-menu [aria-label='Delete Block'] {
+	padding: var(--size-base-3xs);
 }

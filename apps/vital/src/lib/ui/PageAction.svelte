@@ -223,7 +223,7 @@
 </script>
 
 <PageRails
-	theme="neutral"
+	{theme}
 	{title}
 	{prefix}
 	{description}
@@ -276,10 +276,10 @@
 				<div class="l:switcher:md th:sm w:full justify:center">
 					{#if sourcePreset}
 						<div
-							class={`scroll:container contain:lg ${contentClass} raviolink`}
+							class={`scroll:container contain:xl ${contentClass} raviolink`}
 						>
 							<div
-								class={`scroll:y ravioli:lg layer:1 shape:mellow surface:0:${theme} chroma:1`}
+								class={`scroll:y ravioli:lg l:stack::md justify:start layer:1 shape:mellow surface:0:${theme} chroma:1`}
 							>
 								{#each sourceSections as section, i (i)}
 									<SectionBuilder
@@ -310,7 +310,7 @@
 					{/if}
 
 					{#if targetPreset}
-						<div class={`scroll:container contain:lg ${contentClass}`}>
+						<div class={`scroll:container contain:xl ${contentClass}`}>
 							<div
 								class={`l:center scroll:y l:stack justify:start color:${color}`}
 							>
@@ -337,7 +337,7 @@
 								font="md"
 							>
 								<p>
-									Select a <span class="font:semibold">Targe Preset</span> to edit
+									Select a <span class="font:semibold">Target Preset</span> to edit
 								</p>
 							</Feedback>
 						</div>

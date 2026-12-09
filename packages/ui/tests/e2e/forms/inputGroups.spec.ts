@@ -28,15 +28,12 @@ test('onclick event updates url search params', async ({page}) => {
 
 	expect(locatorSelectAll).toBeChecked()
 
-	const url = new URL(page.url())
+	const expected1 = (checkboxGroupSelectAll.items || [])
+		.map((i) => `${checkboxGroupSelectAll.name}=${i.value}`)
+		.join('&')
 
-	const params1 = url.searchParams.getAll(checkboxGroupSelectAll.name)
-	const params2 = url.searchParams.getAll(checkboxGroup.name)
-
-	const expected1 = checkboxGroupSelectAll.items?.map((i) => i.value)
-
-	expect(params1).toEqual(expected1)
-	expect(params2).toEqual([])
+	const urlPrefix = 'http://localhost:4173/tests/forms?'
+	await expect(page).toHaveURL(`${urlPrefix}${expected1}`)
 
 	await locatorInput1.click()
 	await locatorSelectAll.click()
