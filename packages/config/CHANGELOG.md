@@ -1,5 +1,11 @@
 # @fat-fuzzy/config
 
+## 0.1.30
+
+### Patch Changes
+
+- e423ed1: Update dependencies, ui improvements, bugfixes
+
 ## 0.1.29
 
 ### Patch Changes
