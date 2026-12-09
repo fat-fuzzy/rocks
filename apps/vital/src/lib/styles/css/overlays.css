@@ -23,6 +23,8 @@ body:has(dialog:modal[open]) {
 dialog[open] {
 	--dialog-inline-size: var(--overlay-inline-size);
 	--dialog-padding: var(--ui-size-sm);
+
+	position: relative;
 	inline-size: calc(100vw - 2 * var(--ui-size));
 	block-size: fit-content;
 	max-inline-size: var(--dialog-inline-size);
@@ -57,6 +59,8 @@ dialog[open].coords\:nord-est {
 dialog[open] > .dialog-content {
 	--y-axis: 0;
 
+	position: relative;
+	top: var(--y-axis);
 	overflow: auto;
 	block-size: fit-content;
 	overscroll-behavior-y: contain;
