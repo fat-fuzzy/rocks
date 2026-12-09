@@ -57,7 +57,7 @@
 		"@playwright/test": "1.65.1",
 		"@sveltejs/adapter-cloudflare": "8.0.2",
 		"@sveltejs/adapter-auto": "9.0.0",
-		"@sveltejs/kit": "3.4.1",
+		"@sveltejs/kit": "3.5.0",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
 		"@types/node": "26.6.4",
 		"@vitest/browser": "5.0.5",

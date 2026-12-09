@@ -64,7 +64,7 @@
 		"@tiptap/extension-typography": "3.35.0",
 		"@tiptap/pm": "3.35.0",
 		"@tiptap/starter-kit": "3.35.0",
-		"dompurify": "3.4.17"
+		"dompurify": "3.5.0"
 	},
 	"devDependencies": {
 		"@eslint/compat": "2.0.3",
@@ -73,7 +73,7 @@
 		"@fat-fuzzy/ui": "workspace:*",
 		"@playwright/test": "1.65.1",
 		"@sveltejs/adapter-auto": "9.0.0",
-		"@sveltejs/kit": "3.4.1",
+		"@sveltejs/kit": "3.5.0",
 		"@sveltejs/package": "3.0.3",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
 		"@vitest/coverage-v8": "5.0.5",
