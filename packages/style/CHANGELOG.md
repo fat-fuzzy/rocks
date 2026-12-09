@@ -1,5 +1,11 @@
 # @fat-fuzzy/style
 
+## 0.1.57
+
+### Patch Changes
+
+- e423ed1: Update dependencies, ui improvements, bugfixes
+
 ## 0.1.56
 
 ### Patch Changes
