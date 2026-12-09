@@ -259,7 +259,7 @@
 	})
 </script>
 
-<form class="form:wide l:stack:lg" bind:this={form}>
+<form class="form:wide l:stack:lg scroll:y" bind:this={form}>
 	{#if block && cta === 'delete'}
 		<label class="l:stack:xs font:sm variant:bare">
 			Block Name
@@ -275,7 +275,7 @@
 		</label>
 	{:else if cta === 'save' || cta === 'update' || cta === 'copy'}
 		<div class="l:sidebar size:lg">
-			<div class="l:main l:stack">
+			<div class="l:main l:stack justify:start">
 				<div class="l:flex align:end">
 					<label class="l:stack:xs font:sm variant:bare">
 						Add to Section
@@ -291,7 +291,7 @@
 						/>
 					</label>
 				</div>
-				<fieldset class="l:flex align:end">
+				<fieldset class="l:flex align:end hug">
 					<Input
 						id="name"
 						label="Name"
@@ -312,7 +312,7 @@
 						errors={validator.getFieldErrors('name')}
 					/>
 				</fieldset>
-				<fieldset class="l:flex align:end">
+				<fieldset class="l:flex align:end hug">
 					<Input
 						id="title"
 						label="Title"
@@ -332,7 +332,7 @@
 						errors={validator.getFieldErrors('title')}
 					/>
 				</fieldset>
-				<div class="l:flex align:end">
+				<div class="l:flex align:end hug">
 					{#if subsections?.length}
 						<label class="size:2xs font:sm">
 							Group
@@ -373,7 +373,7 @@
 						errors={validator.getFieldErrors('group')}
 					/>
 				</div>
-				<div class="l:flex align:end">
+				<div class="l:flex align:end hug">
 					<Input
 						id="rank"
 						label="Rank"
@@ -396,17 +396,13 @@
 
 			<div class="l:side">
 				<p class="font:sm font:heading font:bold ravioli:3xs">Add Tags</p>
-				<div class="l:flex scroll:container contain:sm">
-					<div class="scroll:y">
-						<SelectTags
-							id="tags"
-							cta="save"
-							oninput={updateTags}
-							value={[]}
-							tagGroups={coordMetadata.getTagGroups()}
-						/>
-					</div>
-				</div>
+				<SelectTags
+					id="tags"
+					cta="save"
+					oninput={updateTags}
+					value={[]}
+					tagGroups={coordMetadata.getTagGroups()}
+				/>
 			</div>
 		</div>
 	{/if}

@@ -28,6 +28,10 @@ fieldset {
 	}
 }
 
+fieldset.hug {
+	flex-grow: 0;
+}
+
 fieldset.radio,
 fieldset.checkbox {
 	--gap: var(--ui-size-sm);
