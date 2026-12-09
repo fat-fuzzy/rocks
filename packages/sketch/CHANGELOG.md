@@ -1,5 +1,11 @@
 # @fat-fuzzy/sketch
 
+## 0.1.50
+
+### Patch Changes
+
+- e423ed1: Update dependencies, ui improvements, bugfixes
+
 ## 0.1.49
 
 ### Patch Changes
