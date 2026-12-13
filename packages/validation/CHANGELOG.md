@@ -1,5 +1,11 @@
 # @fat-fuzzy/validation
 
+## 0.1.35
+
+### Patch Changes
+
+- 52740f1: Update dependencies: vite, vitest, sk, dompurify
+
 ## 0.1.34
 
 ### Patch Changes
