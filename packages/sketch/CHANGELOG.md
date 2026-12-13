@@ -1,5 +1,11 @@
 # @fat-fuzzy/sketch
 
+## 0.1.51
+
+### Patch Changes
+
+- 52740f1: Update dependencies: vite, vitest, sk, dompurify
+
 ## 0.1.50
 
 ### Patch Changes
