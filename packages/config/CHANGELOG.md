@@ -1,5 +1,11 @@
 # @fat-fuzzy/config
 
+## 0.1.31
+
+### Patch Changes
+
+- 52740f1: Update dependencies: vite, vitest, sk, dompurify
+
 ## 0.1.30
 
 ### Patch Changes
