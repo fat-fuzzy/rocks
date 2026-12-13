@@ -1,5 +1,12 @@
 # @fat-fuzzy/git-poule
 
+## 0.1.28
+
+### Patch Changes
+
+- Updated dependencies [52740f1]
+  - @fat-fuzzy/config@0.1.31
+
 ## 0.1.27
 
 ### Patch Changes
