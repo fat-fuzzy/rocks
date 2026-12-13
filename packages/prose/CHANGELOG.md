@@ -1,5 +1,11 @@
 # @fat-fuzzy/prose
 
+## 0.1.58
+
+### Patch Changes
+
+- 52740f1: Update dependencies: vite, vitest, sk, dompurify
+
 ## 0.1.57
 
 ### Patch Changes

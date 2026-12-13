@@ -1,5 +1,11 @@
 # @fat-fuzzy/ui
 
+## 0.1.118
+
+### Patch Changes
+
+- 52740f1: Update dependencies: vite, vitest, sk, dompurify
+
 ## 0.1.117
 
 ### Patch Changes
