@@ -36,7 +36,7 @@
 		"#types": "./src/lib/types/index.ts"
 	},
 	"dependencies": {
-		"dompurify": "3.4.17"
+		"dompurify": "3.5.1"
 	},
 	"peerDependencies": {
 		"@sveltejs/kit": "3.4.1",
