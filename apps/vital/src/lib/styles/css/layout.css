@@ -218,7 +218,7 @@ html:has(.l\:grid\:urbanist) {
 
 .scroll\:container {
 	scrollbar-gutter: unset;
-	padding-block: var(--ui-size);
+	padding-block: var(--outline-offset-lg);
 }
 
 .prose-editor {
