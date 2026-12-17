@@ -46,7 +46,6 @@
 		"#types": "./src/lib/types/index.ts"
 	},
 	"devDependencies": {
-		"@changesets/cli": "2.30.0",
 		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"@fat-fuzzy/intl": "workspace:*",
