@@ -55,7 +55,7 @@
 		"svelte": "5.60.0"
 	},
 	"devDependencies": {
-		"@eslint/compat": "2.0.3",
+		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"@fat-fuzzy/intl": "workspace:*",
 		"@fat-fuzzy/style": "workspace:*",
@@ -78,13 +78,13 @@
 		"typescript": "6.0.3",
 		"vite": "8.4.2",
 		"vitest": "5.1.2",
-		"vitest-browser-svelte": "2.2.1"
+		"vitest-browser-svelte": "3.1.0"
 	},
 	"main": "./dist/index.js",
 	"svelte": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"type": "module",
 	"engines": {
-		"node": "26.12.1"
+		"node": "26.15.1"
 	}
 }

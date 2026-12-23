@@ -20,7 +20,7 @@
 		"test": "echo \"@fat-fuzzy/intl: no tests specified\""
 	},
 	"devDependencies": {
-		"@eslint/compat": "2.0.3",
+		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"tslib": "2.8.1",
 		"typescript": "6.0.3",
@@ -31,6 +31,6 @@
 	"types": "./dist/index.d.ts",
 	"type": "module",
 	"engines": {
-		"node": "26.12.1"
+		"node": "26.15.1"
 	}
 }

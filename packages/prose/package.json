@@ -67,7 +67,7 @@
 		"dompurify": "3.5.1"
 	},
 	"devDependencies": {
-		"@eslint/compat": "2.0.3",
+		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"@fat-fuzzy/style": "workspace:*",
 		"@fat-fuzzy/ui": "workspace:*",

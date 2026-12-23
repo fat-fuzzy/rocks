@@ -17,13 +17,10 @@
 	},
 	"engineStrict": true,
 	"engines": {
-		"node": "26.12.1"
+		"node": "26.15.1"
 	},
 	"author": "Jim Cummins <jimthedev@gmail.com>",
 	"license": "MIT",
-	"peerDependencies": {
-		"@eslint/compat": "^1.0.0"
-	},
 	"dependencies": {
 		"chalk": "4.1.2",
 		"commitizen": "4.3.2",
@@ -32,7 +29,7 @@
 		"word-wrap": "1.2.5"
 	},
 	"devDependencies": {
-		"@eslint/compat": "2.0.3",
+		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"@types/chai": "5.2.3",
 		"@types/mocha": "10.0.10",
