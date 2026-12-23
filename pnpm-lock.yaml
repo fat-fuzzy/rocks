@@ -210,11 +210,11 @@ importers:
         specifier: 9.1.7
         version: 9.1.7
       prettier:
-        specifier: 3.9.9
-        version: 3.9.9
+        specifier: 3.10.3
+        version: 3.10.3
       prettier-plugin-svelte:
         specifier: 4.1.1
-        version: 4.1.1(prettier@3.9.9)(svelte@5.60.0(@typescript-eslint/types@8.71.0))
+        version: 4.1.1(prettier@3.10.3)(svelte@5.60.0(@typescript-eslint/types@8.71.0))
       turbo:
         specifier: 2.11.17
         version: 2.11.17
@@ -457,11 +457,11 @@ importers:
         specifier: 17.7.0
         version: 17.7.0
       prettier:
-        specifier: 3.9.9
-        version: 3.9.9
+        specifier: 3.10.3
+        version: 3.10.3
       prettier-plugin-svelte:
         specifier: 4.1.1
-        version: 4.1.1(prettier@3.9.9)(svelte@5.60.0(@typescript-eslint/types@8.71.0))
+        version: 4.1.1(prettier@3.10.3)(svelte@5.60.0(@typescript-eslint/types@8.71.0))
       publint:
         specifier: 0.3.18
         version: 0.3.18
@@ -5181,8 +5181,8 @@ packages:
       prettier: ^3.0.0
       svelte: ^5.0.0
 
-  prettier@3.9.9:
-    resolution: {integrity: sha512-Z/CJHIkdujO/OtN7nXUii0Rf3VT5SRuhjBA82Xvu2XhBUgX3nhP67T0LHceBdQLex7OOFGTox+Q5Yg8Jk2Qivg==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -9215,7 +9215,7 @@ snapshots:
       js-yaml: 5.6.0
       lodash: 4.18.1
       minimist: 1.2.8
-      prettier: 3.9.9
+      prettier: 3.10.3
       tinyglobby: 0.2.17
 
   json-schema-traverse@0.4.1: {}
@@ -10292,12 +10292,12 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-svelte@4.1.1(prettier@3.9.9)(svelte@5.60.0(@typescript-eslint/types@8.71.0)):
+  prettier-plugin-svelte@4.1.1(prettier@3.10.3)(svelte@5.60.0(@typescript-eslint/types@8.71.0)):
     dependencies:
-      prettier: 3.9.9
+      prettier: 3.10.3
       svelte: 5.60.0(@typescript-eslint/types@8.71.0)
 
-  prettier@3.9.9: {}
+  prettier@3.10.3: {}
 
   prism-svelte@0.4.7: {}
 
