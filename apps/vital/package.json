@@ -63,8 +63,6 @@
 		"@vitest/browser-playwright": "5.1.2",
 		"@vitest/coverage-v8": "5.1.2",
 		"@vitest/ui": "5.1.2",
-		"ajv-errors": "3.0.0",
-		"ajv-formats": "3.0.1",
 		"globals": "17.7.0",
 		"hast-util-from-html": "2.0.3",
 		"hast-util-to-html": "9.0.5",

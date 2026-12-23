@@ -354,12 +354,6 @@ importers:
       '@vitest/ui':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
-      ajv-errors:
-        specifier: 3.0.0
-        version: 3.0.0(ajv@8.18.0)
-      ajv-formats:
-        specifier: 3.0.1
-        version: 3.0.1
       globals:
         specifier: 17.7.0
         version: 17.7.0
@@ -990,7 +984,7 @@ importers:
         version: 3.0.0(ajv@8.18.0)
       ajv-formats:
         specifier: 3.0.1
-        version: 3.0.1
+        version: 3.0.1(ajv@8.18.0)
       fast-check:
         specifier: 4.10.2
         version: 4.10.2
@@ -7982,8 +7976,8 @@ snapshots:
     dependencies:
       ajv: 8.18.0
 
-  ajv-formats@3.0.1:
-    dependencies:
+  ajv-formats@3.0.1(ajv@8.18.0):
+    optionalDependencies:
       ajv: 8.18.0
 
   ajv@6.15.0:
