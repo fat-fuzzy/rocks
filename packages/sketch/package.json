@@ -49,7 +49,7 @@
 		"svelte": "5.60.0"
 	},
 	"devDependencies": {
-		"@eslint/compat": "2.0.3",
+		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"@fat-fuzzy/gfx": "workspace:*",
 		"@fat-fuzzy/intl": "workspace:*",
