@@ -22,15 +22,13 @@ body:has(dialog:modal[open]) {
 
 dialog[open] {
 	--dialog-inline-size: var(--overlay-inline-size);
-	--dialog-padding: var(--ui-size-sm);
+	--dialog-padding: var(--ui-size-lg);
 
-	position: relative;
 	inline-size: calc(100vw - 2 * var(--ui-size));
 	block-size: fit-content;
 	max-inline-size: var(--dialog-inline-size);
 	max-block-size: calc(100vh - 2 * var(--ui-size));
 	overflow: hidden;
-	border: none;
 	border: var(--border-width-md) dotted var(--accent);
 }
 
@@ -56,6 +54,14 @@ dialog[open].coords\:nord-est {
 	transition: opacity 300ms ease-in;
 }
 
+dialog[open] > .dialog-header > * {
+	margin: 0;
+}
+
+dialog[open] > .dialog-header {
+	padding-block: var(--outline-offset-lg) var(--ui-size);
+}
+
 dialog[open] > .dialog-content {
 	--y-axis: 0;
 
@@ -66,7 +72,6 @@ dialog[open] > .dialog-content {
 	overscroll-behavior-y: contain;
 	scrollbar-gutter: stable;
 	scrollbar-width: thin;
-	padding-inline-end: var(--ui-size-xs);
 	margin-block-start: 0;
 }
 

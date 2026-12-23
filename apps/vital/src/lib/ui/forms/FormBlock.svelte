@@ -395,7 +395,7 @@
 			</div>
 
 			<div class="l:side">
-				<p class="font:sm font:heading font:bold ravioli:3xs">Add Tags</p>
+				<p class="font:sm font:heading font:semibold ravioli:3xs">Add Tags</p>
 				<SelectTags
 					id="tags"
 					cta="save"

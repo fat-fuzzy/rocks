@@ -67,7 +67,7 @@
 		"dompurify": "3.5.1"
 	},
 	"devDependencies": {
-		"@eslint/compat": "2.0.3",
+		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"@fat-fuzzy/style": "workspace:*",
 		"@fat-fuzzy/ui": "workspace:*",
@@ -79,7 +79,7 @@
 		"@vitest/coverage-v8": "5.1.2",
 		"@vitest/ui": "5.1.2",
 		"mdsvex": "0.12.7",
-		"publint": "0.3.18",
+		"publint": "0.3.25",
 		"svelte": "5.60.0",
 		"svelte-check": "4.7.9",
 		"typescript": "6.0.3",

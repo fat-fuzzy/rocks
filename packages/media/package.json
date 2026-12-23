@@ -20,7 +20,7 @@
 	"author": "Patricia Boh",
 	"license": "MIT",
 	"devDependencies": {
-		"@eslint/compat": "2.0.3",
+		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"@rollup/plugin-json": "6.1.0",
 		"@rollup/plugin-terser": "1.0.0",
