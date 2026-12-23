@@ -30,9 +30,7 @@
 	bind:this={dialog}
 	class={`size:${size} l:stack:md coords:${position} shape:${shape}`}
 >
-	<div
-		class="dialog-header l:flex w:full align:center justify:between raviolink"
-	>
+	<div class="dialog-header l:flex w:full align:center justify:between">
 		{#if level && label}
 			<svelte:element this={`h${level}`} id={labelId}>
 				{label}
