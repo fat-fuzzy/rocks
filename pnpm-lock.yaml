@@ -451,8 +451,8 @@ importers:
         specifier: 2.9.14
         version: 2.9.14(eslint@10.11.0(jiti@2.6.1)(supports-color@10.2.2))(turbo@2.11.17)
       eslint-plugin-svelte:
-        specifier: 3.17.1
-        version: 3.17.1(eslint@10.11.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.60.0(@typescript-eslint/types@8.71.0))
+        specifier: 3.24.1
+        version: 3.24.1(eslint@10.11.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.60.0(@typescript-eslint/types@8.71.0))
       globals:
         specifier: 17.7.0
         version: 17.7.0
@@ -3624,8 +3624,8 @@ packages:
       eslint: '>6.6.0'
       turbo: '>2.0.0'
 
-  eslint-plugin-svelte@3.17.1:
-    resolution: {integrity: sha512-NyiXHtS3Ni7e532RBwS9OXlMKDIrENg3gY+/+ODjZzQx2xhU3NlJ+nIl1a93iUUQeiJL3lS8KLmY+W8hklzweQ==}
+  eslint-plugin-svelte@3.24.1:
+    resolution: {integrity: sha512-XYzp318u8UkDH4ZdRkdSomOYnwMTeJP2Zw9u6DuBj3mViFZD8zS+mhfTYq34plm3SH9eF7ZaiYJfQYq2xMhPHg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.1 || ^9.0.0 || ^10.0.0
@@ -8645,7 +8645,7 @@ snapshots:
       eslint-plugin-turbo: 2.9.14(eslint@10.11.0(jiti@2.6.1)(supports-color@10.2.2))(turbo@2.11.17)
       turbo: 2.11.17
 
-  eslint-plugin-svelte@3.17.1(eslint@10.11.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.60.0(@typescript-eslint/types@8.71.0)):
+  eslint-plugin-svelte@3.24.1(eslint@10.11.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.60.0(@typescript-eslint/types@8.71.0)):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.11.0(jiti@2.6.1)(supports-color@10.2.2))
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -8653,9 +8653,9 @@ snapshots:
       esutils: 2.0.3
       globals: 16.5.0
       known-css-properties: 0.37.0
-      postcss: 8.5.27
-      postcss-load-config: 3.1.4(postcss@8.5.27)
-      postcss-safe-parser: 7.1.0(postcss@8.5.27)
+      postcss: 8.5.35
+      postcss-load-config: 3.1.4(postcss@8.5.35)
+      postcss-safe-parser: 7.1.0(postcss@8.5.35)
       semver: 7.8.6
       svelte-eslint-parser: 1.13.0(svelte@5.60.0(@typescript-eslint/types@8.71.0))
     optionalDependencies:
@@ -9956,7 +9956,6 @@ snapshots:
       yaml: 1.10.3
     optionalDependencies:
       postcss: 8.5.35
-    optional: true
 
   postcss-logical@9.0.2(postcss@8.5.27):
     dependencies:
@@ -10317,17 +10316,9 @@ snapshots:
 
   postcss-resolve-nested-selector@0.1.7: {}
 
-  postcss-safe-parser@7.1.0(postcss@8.5.27):
-    dependencies:
-      postcss: 8.5.27
-
   postcss-safe-parser@7.1.0(postcss@8.5.35):
     dependencies:
       postcss: 8.5.35
-
-  postcss-scss@4.0.9(postcss@8.5.27):
-    dependencies:
-      postcss: 8.5.27
 
   postcss-scss@4.0.9(postcss@8.5.35):
     dependencies:
@@ -10870,8 +10861,8 @@ snapshots:
       eslint-scope: 8.4.0
       eslint-visitor-keys: 4.2.1
       espree: 10.4.0
-      postcss: 8.5.27
-      postcss-scss: 4.0.9(postcss@8.5.27)
+      postcss: 8.5.35
+      postcss-scss: 4.0.9(postcss@8.5.35)
       postcss-selector-parser: 7.2.1
       semver: 7.8.6
     optionalDependencies:

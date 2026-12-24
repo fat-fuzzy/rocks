@@ -47,7 +47,7 @@
 		"eslint": "10.11.0",
 		"eslint-config-prettier": "10.1.8",
 		"eslint-config-turbo": "2.9.14",
-		"eslint-plugin-svelte": "3.17.1",
+		"eslint-plugin-svelte": "3.24.1",
 		"globals": "17.7.0",
 		"prettier": "3.10.3",
 		"prettier-plugin-svelte": "4.1.1",
