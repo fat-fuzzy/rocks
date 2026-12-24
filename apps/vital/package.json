@@ -60,7 +60,7 @@
 		"@sveltejs/adapter-auto": "9.0.0",
 		"@sveltejs/kit": "3.4.1",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
-		"@types/node": "26.6.4",
+		"@types/node": "26.6.12",
 		"@vitest/browser": "5.1.2",
 		"@vitest/browser-playwright": "5.1.2",
 		"@vitest/coverage-v8": "5.1.2",

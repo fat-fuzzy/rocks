@@ -23,7 +23,7 @@
 		"@eslint/compat": "2.1.0",
 		"@fat-fuzzy/config": "workspace:*",
 		"@fat-fuzzy/cz-changelog": "workspace:*",
-		"@types/node": "26.6.4",
+		"@types/node": "26.6.12",
 		"commitizen": "6.1.0",
 		"eslint": "10.11.0",
 		"husky": "9.1.7",
