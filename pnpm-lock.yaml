@@ -549,8 +549,8 @@ importers:
         specifier: 6.1.0
         version: 6.1.0(rollup@4.62.0)
       '@rollup/plugin-terser':
-        specifier: 1.0.0
-        version: 1.0.0(rollup@4.62.0)
+        specifier: 1.1.0
+        version: 1.1.0(rollup@4.62.0)
       rollup:
         specifier: 4.62.0
         version: 4.62.0
@@ -606,8 +606,8 @@ importers:
         specifier: 6.1.0
         version: 6.1.0(rollup@4.62.0)
       '@rollup/plugin-terser':
-        specifier: 1.0.0
-        version: 1.0.0(rollup@4.62.0)
+        specifier: 1.1.0
+        version: 1.1.0(rollup@4.62.0)
       rollup:
         specifier: 4.62.0
         version: 4.62.0
@@ -841,8 +841,8 @@ importers:
         specifier: workspace:*
         version: link:../config
       '@rollup/plugin-terser':
-        specifier: 1.0.0
-        version: 1.0.0(rollup@4.62.0)
+        specifier: 1.1.0
+        version: 1.1.0(rollup@4.62.0)
       '@terrazzo/cli':
         specifier: 2.7.1
         version: 2.7.1(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.6.1)(sass@1.98.0)(terser@5.51.4)
@@ -974,8 +974,8 @@ importers:
         specifier: 29.0.2
         version: 29.0.2(rollup@4.62.0)
       '@rollup/plugin-terser':
-        specifier: 1.0.0
-        version: 1.0.0(rollup@4.62.0)
+        specifier: 1.1.0
+        version: 1.1.0(rollup@4.62.0)
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
@@ -2265,11 +2265,11 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/plugin-terser@1.0.0':
-    resolution: {integrity: sha512-FnCxhTBx6bMOYQrar6C8h3scPt8/JwIzw3+AJ2K++6guogH5fYaIFia+zZuhqv0eo1RN7W1Pz630SyvLbDjhtQ==}
+  '@rollup/plugin-terser@1.1.0':
+    resolution: {integrity: sha512-b6C6M5XyeKyMe+gmoquyRmrKEmaBfgHO1A/Z5NHDV060ECJEfmi4XV/7UuPm2UcT9IHmB65l0Hmi7ZZYSPRAtA==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
-      rollup: ^2.0.0||^3.0.0||^4.0.0
+      rollup: ^2.0.0||^3.0.0||^4.0.0||^5.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -7155,7 +7155,7 @@ snapshots:
     optionalDependencies:
       rollup: 4.62.0
 
-  '@rollup/plugin-terser@1.0.0(rollup@4.62.0)':
+  '@rollup/plugin-terser@1.1.0(rollup@4.62.0)':
     dependencies:
       serialize-javascript: 7.1.5
       smob: 1.6.2

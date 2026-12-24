@@ -42,7 +42,7 @@
 	},
 	"devDependencies": {
 		"@fat-fuzzy/config": "workspace:*",
-		"@rollup/plugin-terser": "1.0.0",
+		"@rollup/plugin-terser": "1.1.0",
 		"@terrazzo/cli": "2.7.1",
 		"@terrazzo/plugin-css": "2.7.1",
 		"@terrazzo/plugin-js": "2.7.1",
