@@ -177,21 +177,8 @@ describe('mergeSchemas', async () => {
 		)
 	})
 
-	it('substitutes the built-in schema object if new schema has the same $id', async () => {
-		const customForm = {
-			$schema: 'https://json-schema.org/draft/2020-12/schema',
-			$id: 'https://fat-fuzzy.rocks/schemas/Form',
-			$defs: {
-				FormSchema: {
-					type: 'object',
-					properties: {
-						email: {type: 'string', format: 'email'},
-						custom: {type: 'boolean'},
-					},
-					required: ['email'],
-				},
-			},
-		}
+	it('throws an Error if config $id collides with a built-in schema $id', async () => {
+		const customForm = {} // content not necessary here
 		const schemaFile = writeTmp('schemas/sign-up.json', customForm)
 
 		try {
