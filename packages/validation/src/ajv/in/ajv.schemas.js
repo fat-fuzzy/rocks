@@ -19,6 +19,9 @@ import {
 
 const {L10nFormatter} = fatFuzzyIntl
 const messages = new L10nFormatter('en')
+
+// eslint-disable-next-line
+const anonymous = ({$id, $schema, ...rest}) => rest
 /**
  * Common Schemas for form inputs.
  * Adjust as necessary for your form.
@@ -29,7 +32,6 @@ const messages = new L10nFormatter('en')
 // https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#file-upload-validation
 
 export const BaseSchema = {
-	additionalProperties: false,
 	text: {
 		allOf: [
 			{
@@ -196,16 +198,16 @@ export const BaseSchema = {
  * Validation schema for the form: TestForm
  */
 export const FormSchema = {
-	$id: '#/definitions/FormSchema',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/Form',
 	type: 'object',
 	additionalProperties: false,
 	properties: {
-		text: {$ref: '#/definitions/text'},
-		username: {$ref: '#/definitions/username'},
-		phone: {$ref: '#/definitions/phone'},
-		email: {$ref: '#/definitions/email'},
-		password: {$ref: '#/definitions/password'},
+		text: {$ref: '#/$defs/text'},
+		username: {$ref: '#/$defs/username'},
+		phone: {$ref: '#/$defs/phone'},
+		email: {$ref: '#/$defs/email'},
+		password: {$ref: '#/$defs/password'},
 		confirm_password: {
 			type: 'string',
 			const: {$data: '1/password'},
@@ -213,21 +215,21 @@ export const FormSchema = {
 				const: messages.getErrorMessage('MATCH_PASSWORD'),
 			},
 		},
-		postcode: {$ref: '#/definitions/postcode'},
-		textarea: {$ref: '#/definitions/textarea'},
-		checkbox: {$ref: '#/definitions/checkbox'},
-		radio: {$ref: '#/definitions/radio'},
-		select: {$ref: '#/definitions/select'},
-		disabled_field: {$ref: '#/definitions/disabled_field'},
-		radio_group: {$ref: '#/definitions/radio_group'},
-		checkbox_group: {$ref: '#/definitions/checkbox_group'},
+		postcode: {$ref: '#/$defs/postcode'},
+		textarea: {$ref: '#/$defs/textarea'},
+		checkbox: {$ref: '#/$defs/checkbox'},
+		radio: {$ref: '#/$defs/radio'},
+		select: {$ref: '#/$defs/select'},
+		disabled_field: {$ref: '#/$defs/disabled_field'},
+		radio_group: {$ref: '#/$defs/radio_group'},
+		checkbox_group: {$ref: '#/$defs/checkbox_group'},
 	},
-	definitions: BaseSchema,
+	$defs: BaseSchema,
 }
 
 export const RouteParamSchema = {
-	$id: '#/definitions/RouteParamSchema',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/RouteParam',
 	type: 'object',
 	additionalProperties: false,
 	required: ['name', 'type'],
@@ -253,8 +255,8 @@ export const RouteParamSchema = {
 }
 
 export const RouteSchema = {
-	$id: '#/definitions/RouteSchema',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/Route',
 	type: 'object',
 	description:
 		"Valid [top+N]-level route id, e.g. '/doc/edit', with N between 1 and 3 (keeping it small)",
@@ -278,18 +280,18 @@ export const RouteSchema = {
 		},
 		allowedParams: {
 			type: 'array',
-			items: {$ref: '#/definitions/RouteParamSchema'},
+			items: {$ref: '#/$defs/RouteParam'},
 			description: 'Defines parameters allowed in search query',
 		},
 	},
-	definitions: {
-		RouteParamSchema,
+	$defs: {
+		RouteParam: anonymous(RouteParamSchema),
 	},
 }
 
 export const NamespaceSchema = {
-	$id: '#/definitions/NamespaceSchema',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/Namespace',
 	type: 'object',
 	additionalProperties: false,
 	required: ['namespace', 'route', 'children'],
@@ -318,10 +320,11 @@ export const NamespaceSchema = {
 		children: {
 			type: 'array',
 			description: 'Per-route configuration keyed by route name.',
-			items: {$ref: '#/definitions/RouteSchema'},
+			items: {$ref: '#/$defs/Route'},
 		},
 	},
-	definitions: {
-		RouteSchema,
+	$defs: {
+		Route: anonymous(RouteSchema),
+		RouteParam: anonymous(RouteParamSchema),
 	},
 }

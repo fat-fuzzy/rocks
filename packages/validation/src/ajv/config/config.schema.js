@@ -1,18 +1,18 @@
 import {NamespaceSchema} from '../in/ajv.schemas.js'
 
 const FatFuzzyConfigSchema = {
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: '#/definitions/FatFuzzyConfigSchema',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/FatFuzzyConfig',
 	title: 'FatFuzzyConfigSchema',
 	description: 'Configuration schema for fat-fuzzy.config.js',
 	type: 'object',
 	additionalProperties: false,
 	properties: {
 		validation: {
-			$ref: '#/definitions/ValidationConfig',
+			$ref: '#/$defs/ValidationConfig',
 		},
 		routing: {
-			$ref: '#/definitions/RoutingConfig',
+			$ref: '#/$defs/RoutingConfig',
 		},
 		style: {
 			description:
@@ -20,7 +20,7 @@ const FatFuzzyConfigSchema = {
 			type: 'object',
 		},
 	},
-	definitions: {
+	$defs: {
 		ValidationConfig: {
 			type: 'object',
 			additionalProperties: false,
@@ -45,7 +45,7 @@ const FatFuzzyConfigSchema = {
 					description:
 						"Per-schema configuration keyed by schema name. Names matching built-ins (Form) may use mode 'extend' or 'replace'. New names are always additive.",
 					additionalProperties: {
-						$ref: '#/definitions/SchemaEntry',
+						$ref: '#/$defs/SchemaEntry',
 					},
 					propertyNames: {
 						pattern: '^[A-Za-z_][A-Za-z0-9_]*$',
@@ -89,7 +89,7 @@ const FatFuzzyConfigSchema = {
 					type: 'object',
 					description: 'Per-route configuration keyed by route name.',
 					additionalProperties: {
-						$ref: '#/definitions/Namespaces',
+						$ref: '#/$defs/Namespaces',
 					},
 					propertyNames: {
 						pattern: '^[A-Za-z_][A-Za-z0-9_]*$',
@@ -101,7 +101,7 @@ const FatFuzzyConfigSchema = {
 		SchemaEntry: {
 			type: 'object',
 			additionalProperties: false,
-			required: ['file', 'exportName', '$id', 'mode'],
+			required: ['file', 'exportName', '$id'],
 			properties: {
 				file: {
 					type: 'string',
@@ -122,15 +122,9 @@ const FatFuzzyConfigSchema = {
 					type: 'string',
 					minLength: 1,
 					maxLength: 128,
-					pattern: '^(#/definitions/){0,1}[A-Za-z_][A-Za-z0-9_-]*$',
+					pattern: '^https://fat-fuzzy.rocks/schemas/[A-Za-z_][A-Za-z0-9_-]*$',
 					description:
-						"The $id used by AJV to reference this schema, e.g. '#/definitions/MyFormSchema'.",
-				},
-				mode: {
-					type: 'string',
-					enum: ['extend', 'replace'],
-					description:
-						"'replace' substitutes the built-in schema entirely. 'extend' deep-merges consumer fields on top of the built-in. For greenfield schema names, use 'replace'.",
+						"The $id used by AJV to reference this schema, e.g. '#/$defs/MyFormSchema'.",
 				},
 			},
 		},

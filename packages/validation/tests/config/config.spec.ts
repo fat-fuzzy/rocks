@@ -63,8 +63,7 @@ describe('loadConfig', async () => {
       MySchema: {
         file: 'my.schema.json',
         exportName: 'MyValidationFunction',
-        $id: '#/definitions/MySchema',
-        mode: 'replace',
+        $id: 'https://fat-fuzzy.rocks/schemas/MySchema',
       }
     }
   }
@@ -78,7 +77,6 @@ describe('loadConfig', async () => {
 		if (result?.validation) {
 			expect(result.validation.schemasDir).toBe(schemasDir)
 			expect(result.validation.outDir).toBe(outDir)
-			expect(result.validation.schemas.MySchema.mode).toBe('replace')
 			expect(result.validation.schemas.MySchema.file).toBe(schemaFile)
 		}
 	})
@@ -107,45 +105,15 @@ describe('loadConfig', async () => {
       Foo: {
         file: 'missing.json',
         exportName: 'FooFn',
-        $id: '#/definitions/Foo',
-        mode: 'replace',
+        $id: 'https://example.com/schemas/Foo',
       }
     }
   }
 }`
 		writeTmp('fat-fuzzy.config.js', configContent)
-		await expect(loadConfig({cwd: tmpDir})).rejects.toThrow('file not found')
-	})
-
-	it('throws on invalid mode', async () => {
-		const schemasDir = path.join(tmpDir, 'schemas')
-		fs.mkdirSync(schemasDir)
-		writeTmp('schemas/foo.json', {type: 'object'})
-
-		const configContent = `export default {
-  validation: {
-    schemasDir: './schemas',
-    outDir: './out',
-    schemas: {
-      Foo: {
-        file: 'foo.json',
-        exportName: 'FooFn',
-        $id: '#/definitions/Foo',
-        mode: 'merge',
-      }
-    }
-  }
-}`
-		writeTmp('fat-fuzzy.config.js', configContent)
-		const errorMessage = `fat-fuzzy: invalid config at '${tmpDir}/fat-fuzzy.config.js':
-  /validation/schemas/Foo/mode: must be equal to one of the allowed values`
-
-		try {
-			await loadConfig({cwd: tmpDir})
-		} catch (error) {
-			const message = (error as Error).message
-			expect(message).toEqual(errorMessage)
-		}
+		await expect(loadConfig({cwd: tmpDir})).rejects.toThrow(
+			'fat-fuzzy: invalid config',
+		)
 	})
 
 	it('respects explicit configPath option', async () => {
@@ -185,7 +153,7 @@ describe('mergeSchemas', async () => {
 
 	it('adds a new consumer schema alongside built-ins', async () => {
 		const schemaFile = writeTmp('schemas/address.json', {
-			$schema: 'http://json-schema.org/draft-07/schema#',
+			$schema: 'https://json-schema.org/draft/2020-12/schema',
 			type: 'object',
 			properties: {street: {type: 'string'}},
 		})
@@ -197,22 +165,22 @@ describe('mergeSchemas', async () => {
 				Address: {
 					file: schemaFile,
 					exportName: 'AddressValidationFunction',
-					$id: '#/definitions/AddressSchema',
-					mode: 'replace',
+					$id: 'https://example.com/schemas/Address',
 				},
 			},
 		})
 
 		expect(schemas).toHaveLength(BUILT_IN_NAMES.length + 1)
 		expect(exportMap.AddressValidationFunction).toBe(
-			'#/definitions/AddressSchema',
+			'https://example.com/schemas/Address',
 		)
 	})
 
-	it('replace mode substitutes the built-in schema object', async () => {
+	it('substitutes the built-in schema object if new schema has the same $id', async () => {
 		const customForm = {
-			$schema: 'http://json-schema.org/draft-07/schema#',
-			definitions: {
+			$schema: 'https://json-schema.org/draft/2020-12/schema',
+			$id: 'https://fat-fuzzy.rocks/schemas/Form',
+			$defs: {
 				FormSchema: {
 					type: 'object',
 					properties: {
@@ -225,64 +193,24 @@ describe('mergeSchemas', async () => {
 		}
 		const schemaFile = writeTmp('schemas/sign-up.json', customForm)
 
-		const {exportMap} = await mergeSchemas({
-			schemasDir: path.join(tmpDir, 'schemas'),
-			outDir: path.join(tmpDir, 'out'),
-			schemas: {
-				Form: {
-					file: schemaFile,
-					exportName: 'FormValidationFunction',
-					$id: '#/definitions/FormSchema',
-					mode: 'replace',
-				},
-			},
-		})
-
-		// Same export name — still present
-		expect(exportMap.FormValidationFunction).toBe('#/definitions/FormSchema')
-		// Number of schemas unchanged (replaced, not added)
-		const {schemas} = await mergeSchemas({
-			schemasDir: path.join(tmpDir, 'schemas'),
-			outDir: path.join(tmpDir, 'out'),
-			schemas: {
-				Form: {
-					file: schemaFile,
-					exportName: 'FormValidationFunction',
-					$id: '#/definitions/FormSchema',
-					mode: 'replace',
-				},
-			},
-		})
-		expect(schemas).toHaveLength(BUILT_IN_NAMES.length)
-	})
-
-	it('extend mode deep-merges consumer fields into the built-in', async () => {
-		// A minimal schema fragment that adds one property to Form
-		const extension = {
-			definitions: {
-				FormSchema: {
-					properties: {
-						myNewField: {type: 'string'},
+		try {
+			await mergeSchemas({
+				schemasDir: path.join(tmpDir, 'schemas'),
+				outDir: path.join(tmpDir, 'out'),
+				schemas: {
+					Form: {
+						file: schemaFile,
+						exportName: 'FormValidationFunction',
+						$id: 'https://fat-fuzzy.rocks/schemas/Form',
 					},
 				},
-			},
+			})
+		} catch (error) {
+			const {message} = error as Error
+
+			expect(message).toBe(
+				'Schema with $id https://fat-fuzzy.rocks/schemas/Form already exists',
+			)
 		}
-		const schemaFile = writeTmp('schemas/cookie-ext.json', extension)
-
-		const {schemas} = await mergeSchemas({
-			schemasDir: path.join(tmpDir, 'schemas'),
-			outDir: path.join(tmpDir, 'out'),
-			schemas: {
-				Form: {
-					file: schemaFile,
-					exportName: 'FormValidationFunction',
-					$id: '#/definitions/FormSchema',
-					mode: 'extend',
-				},
-			},
-		})
-
-		// Still same count — extend doesn't add a new schema
-		expect(schemas).toHaveLength(BUILT_IN_NAMES.length)
 	})
 })

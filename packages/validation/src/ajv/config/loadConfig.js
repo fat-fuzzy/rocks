@@ -11,7 +11,7 @@
  *   2. fat-fuzzy.config.js in CWD
  *   3. fat-fuzzy.config.js walked up to fs root
  *
- * Returns null if no config file is found (built-ins only mode).
+ * Returns null if no config file is found.
  * Throws a descriptive error if a config file is found but fails validation.
  */
 
@@ -29,7 +29,6 @@ import {ValidateFatFuzzyConfig} from './validate.config.mjs'
  * @property {string}             file        - Resolved absolute path to schema file
  * @property {string}             exportName  - e.g. 'MyFormValidationFunction'
  * @property {string}             $id         - e.g. '#/definitions/MyFormSchema'
- * @property {'extend'|'replace'} mode
  */
 
 /**

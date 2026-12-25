@@ -8,7 +8,7 @@ import {createRequire} from 'module'
 import fs from 'fs'
 import path from 'path'
 import crypto from 'crypto'
-import Ajv from 'ajv'
+import Ajv from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import addErrors from 'ajv-errors'
 
@@ -185,6 +185,7 @@ function generateRoutingConfig(config /** @FatFuzzyConfig */) {
 
 	const outDirPath = config.routing.outDir ?? routingPath
 	const outDir = path.dirname(outDirPath)
+
 	if (!fs.existsSync(outDir)) {
 		fs.mkdirSync(outDir, {recursive: true})
 	}

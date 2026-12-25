@@ -38,7 +38,7 @@ export default {
 			Form: {
 				file: 'form.schema.json',
 				exportName: 'FormValidationFunction',
-				$id: '#/definitions/FormSchema',
+				$id: 'https://fat-fuzzy.rocks/schemas/Form',
 				mode: 'replace',
 			},
 
@@ -46,7 +46,7 @@ export default {
 			FormExtended: {
 				file: 'form-extended.schema.json',
 				exportName: 'FormExtendedValidationFunction',
-				$id: '#/definitions/FormExtendedSchema',
+				$id: 'https://fat-fuzzy.rocks/schemas/FormExtended',
 				mode: 'extend',
 			},
 
@@ -54,7 +54,7 @@ export default {
 			Address: {
 				file: 'address.schema.json',
 				exportName: 'AddressValidationFunction',
-				$id: '#/definitions/AddressSchema',
+				$id: 'https://fat-fuzzy.rocks/schemas/Address',
 				mode: 'replace', // mode is still required, use 'replace' for new schemas
 			},
 		},

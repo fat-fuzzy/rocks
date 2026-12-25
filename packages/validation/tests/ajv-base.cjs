@@ -1,19 +1,19 @@
 const fs = require('fs')
 const path = require('path')
-const Ajv = require('ajv')
+const Ajv = require('ajv/dist/2020')
 const standaloneCode = require('ajv/dist/standalone').default
 
 const schemaFoo = {
-	$id: '#/definitions/Foo',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://example.com/schemas/schemas/foo',
 	type: 'object',
 	properties: {
-		foo: {$ref: '#/definitions/Bar'},
+		foo: {$ref: '#/$defs/Bar'},
 	},
 }
 const schemaBar = {
-	$id: '#/definitions/Bar',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://example.com/schemas/schemas/bar',
 	type: 'object',
 	properties: {
 		bar: {type: 'string'},
@@ -31,8 +31,8 @@ const ajv = new Ajv({
 	code: {source: true, esm: true},
 })
 let moduleCode = standaloneCode(ajv, {
-	Foo: '#/definitions/Foo',
-	Bar: '#/definitions/Bar',
+	Foo: '#/$defs/Foo',
+	Bar: '#/$defs/Bar',
 })
 
 // Now you can write the module code to file

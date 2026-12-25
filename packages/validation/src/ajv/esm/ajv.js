@@ -5,7 +5,7 @@
 import {createRequire} from 'module'
 import fs from 'fs'
 import crypto from 'crypto'
-import Ajv from 'ajv'
+import Ajv from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import addErrors from 'ajv-errors'
 import * as schemas from '../in/ajv.schemas.js'
@@ -48,10 +48,10 @@ addErrors(ajv)
  * Generate validation functions for each schema
  */
 let moduleCode = standaloneCode(ajv, {
-	FormValidationFunction: '#/definitions/FormSchema',
-	RouteParamValidationFunction: '#/definitions/RouteParamSchema',
-	RouteValidationFunction: '#/definitions/RouteSchema',
-	NamespaceValidationFunction: '#/definitions/NamespaceSchema',
+	FormValidationFunction: 'https://fat-fuzzy.rocks/schemas/Form',
+	RouteParamValidationFunction: 'https://fat-fuzzy.rocks/schemas/RouteParam',
+	RouteValidationFunction: 'https://fat-fuzzy.rocks/schemas/Route',
+	NamespaceValidationFunction: 'https://fat-fuzzy.rocks/schemas/Namespace',
 })
 
 /**
