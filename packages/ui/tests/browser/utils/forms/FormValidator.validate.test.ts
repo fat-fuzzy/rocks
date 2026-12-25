@@ -9,7 +9,7 @@ import Form from './FormTest.svelte'
 describe('FormValidator - Svelte Integration Tests', () => {
 	describe('validateInput', async () => {
 		test('should  display errors for invalid inputs', async () => {
-			const {getByText, getByRole, getByLabelText} = render(Form)
+			const {getByText, getByRole, getByLabelText} = await render(Form)
 
 			const inputs: {locator: Locator; key: string}[] = []
 
@@ -78,7 +78,7 @@ describe('FormValidator - Svelte Integration Tests', () => {
 		})
 
 		test('should submit form with valid inputs', async () => {
-			const {getByRole, getByLabelText} = render(Form)
+			const {getByRole, getByLabelText} = await render(Form)
 
 			const inputs: {locator: Locator; key: string}[] = []
 
@@ -131,7 +131,7 @@ describe('FormValidator - Svelte Integration Tests', () => {
 	})
 
 	test('destroy', async () => {
-		const {getByText, unmount} = render(Form)
+		const {getByText, unmount} = await render(Form)
 
 		await Promise.all(
 			Object.keys(INPUTS).map(async (key) => {

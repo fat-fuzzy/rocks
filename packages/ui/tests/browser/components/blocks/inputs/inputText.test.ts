@@ -19,8 +19,8 @@ Object.keys(INPUTS).forEach((key) => {
 
 	describe(`Input ${input.type} - a textbox input component`, () => {
 		describe('state', () => {
-			it(`should render component correctly`, () => {
-				const {getByRole} = render(InputTextTest, {
+			it(`should render component correctly`, async () => {
+				const {getByRole} = await render(InputTextTest, {
 					props: {id: key},
 				})
 				const locator = getByRole('textbox', {name: input.label})
@@ -28,8 +28,8 @@ Object.keys(INPUTS).forEach((key) => {
 				expect(locator).toBeInTheDocument()
 			})
 
-			it(`should render a disabled field correctly`, () => {
-				const {getByRole} = render(InputTextTest, {
+			it(`should render a disabled field correctly`, async () => {
+				const {getByRole} = await render(InputTextTest, {
 					props: {id: key},
 				})
 				const locator = getByRole('textbox', {name: input.label})
@@ -44,7 +44,7 @@ Object.keys(INPUTS).forEach((key) => {
 
 		describe('accessibility', () => {
 			it(`should have an accessible label`, async () => {
-				const {getByLabelText} = render(InputTextTest, {
+				const {getByLabelText} = await render(InputTextTest, {
 					props: {id: key},
 				})
 				const locator = getByLabelText(input.label)
@@ -55,7 +55,7 @@ Object.keys(INPUTS).forEach((key) => {
 
 		describe('behaviour', () => {
 			it(`should handle inputs without errors`, async ({expect}) => {
-				const {getByRole} = render(InputTextTest, {
+				const {getByRole} = await render(InputTextTest, {
 					props: {id: key},
 				})
 				const locator = getByRole('textbox', {name: input.label})
@@ -67,7 +67,7 @@ Object.keys(INPUTS).forEach((key) => {
 			})
 
 			it(`should handle inputs with errors`, async () => {
-				const {getByRole} = render(InputTextTest, {
+				const {getByRole} = await render(InputTextTest, {
 					props: {id: key},
 				})
 				const locator = getByRole('textbox', {name: input.label})
@@ -81,7 +81,7 @@ Object.keys(INPUTS).forEach((key) => {
 
 		describe('style', () => {
 			it(`should apply valid component styles correctly`, async () => {
-				const {getByRole, getByText} = render(InputTextTest, {
+				const {getByRole, getByText} = await render(InputTextTest, {
 					props: {id: key},
 				})
 				const inputLocator = getByRole('textbox', {name: input.label})
@@ -95,7 +95,7 @@ Object.keys(INPUTS).forEach((key) => {
 			})
 
 			it(`should apply invalid component styles correctly`, async () => {
-				const {getByRole, getByText} = render(InputTextTest, {
+				const {getByRole, getByText} = await render(InputTextTest, {
 					props: {id: key},
 				})
 				const inputLocator = getByRole('textbox', {name: input.label})

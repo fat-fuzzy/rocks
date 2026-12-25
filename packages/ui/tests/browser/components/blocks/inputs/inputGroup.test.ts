@@ -11,8 +11,8 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 		const input = INPUTS[key]
 
 		describe('state', () => {
-			it(`should render component correctly`, () => {
-				const {getByText} = render(InputGroupTest, {
+			it(`should render component correctly`, async () => {
+				const {getByText} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -23,8 +23,8 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 				}
 			})
 
-			it(`should render a disabled field correctly`, () => {
-				const {getByRole} = render(InputGroupTest, {
+			it(`should render a disabled field correctly`, async () => {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -40,7 +40,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('accessibility', () => {
 			it(`should have an accessible label`, async () => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 				// Input group legend tested in 'state' test
@@ -57,7 +57,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('behaviour', () => {
 			it(`should handle events without errors`, async ({expect}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -74,7 +74,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			it(`should check a single input on each click - multiple checks allowed`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -100,7 +100,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			it(`should uncheck a single input on each click - multiple checks allowed`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -136,7 +136,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('form submission', () => {
 			it(`submits items' checked values`, async () => {
-				const {getByRole, getByTestId} = render(InputGroupTest, {
+				const {getByRole, getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -162,7 +162,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			})
 
 			it('submits no values for the group if no items are selected', async () => {
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -184,7 +184,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 				const preSelected = [String(input1?.value), String(input2?.value)]
 
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key, value: preSelected},
 				})
 
@@ -200,7 +200,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('style', () => {
 			it(`should apply valid component styles correctly`, async () => {
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -221,8 +221,8 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 		const input = INPUTS[key]
 
 		describe('state', () => {
-			it(`should render component correctly`, () => {
-				const {getByText} = render(InputGroupTest, {
+			it(`should render component correctly`, async () => {
+				const {getByText} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -233,8 +233,8 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 				}
 			})
 
-			it(`should render a disabled field correctly`, () => {
-				const {getByRole} = render(InputGroupTest, {
+			it(`should render a disabled field correctly`, async () => {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -246,13 +246,13 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 				expect(locator).toBeDisabled()
 			})
 
-			it('should pre-check items that are pre-selected in the value prop', () => {
+			it('should pre-check items that are pre-selected in the value prop', async () => {
 				const preSelected = [
 					String(input.items?.[0]?.value),
 					String(input.items?.[2]?.value),
 				]
 
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key, value: preSelected},
 				})
 
@@ -278,7 +278,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			}) => {
 				const allValues = input.items?.map((i) => String(i.value)) ?? []
 
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key, value: allValues},
 				})
 
@@ -295,7 +295,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			}) => {
 				const partialValues = [String(input.items?.[0]?.value)]
 
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key, value: partialValues},
 				})
 				const locatorSelectAll = getByRole('checkbox', {name: input.legend})
@@ -306,7 +306,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('accessibility', () => {
 			it(`should have an accessible label`, async () => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 				// Input group legend tested in 'state' test
@@ -323,7 +323,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('behaviour', () => {
 			it(`should handle events without errors`, async ({expect}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -340,7 +340,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			test(`a group item should check a single input at a time`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -361,7 +361,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			test(`a group item should uncheck a single input at a time`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -396,7 +396,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			})
 
 			test(`select-all item should check all inputs`, async ({expect}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key, skipDisabled: true},
 				})
 
@@ -434,7 +434,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			})
 
 			test(`select-all item should uncheck all inputs`, async ({expect}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key, skipDisabled: true},
 				})
 
@@ -484,7 +484,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			test(`should show indeterminate select-all when inputs are partially selected`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -515,7 +515,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			test(`checking all items individually should check select-all input`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key, skipDisabled: true},
 				})
 
@@ -554,7 +554,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			test(`unchecking all items individually should uncheck select-all input`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key, skipDisabled: true},
 				})
 
@@ -596,7 +596,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('form submission', () => {
 			it(`submits only group items' checked values`, async () => {
-				const {getByRole, getByTestId} = render(InputGroupTest, {
+				const {getByRole, getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -624,7 +624,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			})
 
 			it(`submits individual values, except the value of select-all`, async () => {
-				const {getByRole, getByTestId} = render(InputGroupTest, {
+				const {getByRole, getByTestId} = await render(InputGroupTest, {
 					props: {id: key, skipDisabled: true},
 				})
 
@@ -645,7 +645,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			})
 
 			it('submits no values for the group if no items are selected', async () => {
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -667,7 +667,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 				const preSelected = [String(input1?.value), String(input2?.value)]
 
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key, value: preSelected},
 				})
 
@@ -683,7 +683,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('style', () => {
 			it(`should apply valid component styles correctly`, async () => {
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -704,8 +704,8 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 		const input = INPUTS[key]
 
 		describe('state', () => {
-			it(`should render component correctly`, () => {
-				const {getByText} = render(InputGroupTest, {
+			it(`should render component correctly`, async () => {
+				const {getByText} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -716,8 +716,8 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 				}
 			})
 
-			it(`should render a disabled field correctly`, () => {
-				const {getByRole} = render(InputGroupTest, {
+			it(`should render a disabled field correctly`, async () => {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -733,7 +733,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('accessibility', () => {
 			it(`should have an accessible label`, async () => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 				// Input group legend tested in 'state' test
@@ -750,7 +750,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('behaviour', () => {
 			it(`should handle events without errors`, async ({expect}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -767,7 +767,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			it(`should check a single input on each click - multiple checks not allowed`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -793,7 +793,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			it(`should uncheck a single input on each click - multiple checks not allowed`, async ({
 				expect,
 			}) => {
-				const {getByRole} = render(InputGroupTest, {
+				const {getByRole} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -824,7 +824,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('form submission', () => {
 			it(`submits items' checked values`, async () => {
-				const {getByRole, getByTestId} = render(InputGroupTest, {
+				const {getByRole, getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -850,7 +850,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 			})
 
 			it('submits no values for the group if no items are selected', async () => {
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 
@@ -872,7 +872,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 				const preSelected = [String(input1?.value)]
 
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key, value: preSelected},
 				})
 
@@ -888,7 +888,7 @@ describe(`InputGroup - a component group of radio or checkbox inputs`, () => {
 
 		describe('style', () => {
 			it(`should apply valid component styles correctly`, async () => {
-				const {getByTestId} = render(InputGroupTest, {
+				const {getByTestId} = await render(InputGroupTest, {
 					props: {id: key},
 				})
 

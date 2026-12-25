@@ -17,16 +17,16 @@ describe(`Toaster - a class to manage Toasts`, () => {
 	})
 
 	describe('init', () => {
-		it(`should initialize a toaster correctly`, () => {
-			page.render(ToastTest)
+		it(`should initialize a toaster correctly`, async () => {
+			await page.render(ToastTest)
 
 			expect(actor.toaster).toBeDefined()
 		})
 	})
 
 	describe('addToast', () => {
-		it(`should put a fresh toast in the toaster`, () => {
-			page.render(ToastTest)
+		it(`should put a fresh toast in the toaster`, async () => {
+			await page.render(ToastTest)
 			actor.addToast(toast)
 
 			expect(actor.toasts.find((p) => p.id === toast.id)).toMatchObject(toast)
@@ -35,7 +35,7 @@ describe(`Toaster - a class to manage Toasts`, () => {
 
 	describe('cookToast', () => {
 		it(`should display a toast when it's toasted`, async () => {
-			page.render(ToastTest)
+			await page.render(ToastTest)
 			actor.addToast(toast)
 
 			// Cooking toast ...
@@ -46,7 +46,7 @@ describe(`Toaster - a class to manage Toasts`, () => {
 
 	describe('eatToast', () => {
 		it(`should eat a toast once it's done`, async () => {
-			page.render(ToastTest)
+			await page.render(ToastTest)
 			actor.addToast(toast)
 
 			// Toast should be done ...

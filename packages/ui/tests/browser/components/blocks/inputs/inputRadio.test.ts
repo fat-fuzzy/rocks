@@ -10,8 +10,8 @@ const input = INPUTS[key]
 
 describe(`InputRadio - a radio input component`, () => {
 	describe('state', () => {
-		it(`should render component correctly`, () => {
-			const {getByRole} = render(InputRadioTest, {
+		it(`should render component correctly`, async () => {
+			const {getByRole} = await render(InputRadioTest, {
 				props: {id: key},
 			})
 			const locator = getByRole('radio', {name: input.label})
@@ -19,8 +19,8 @@ describe(`InputRadio - a radio input component`, () => {
 			expect(locator).toBeInTheDocument()
 		})
 
-		it(`should render a disabled field correctly`, () => {
-			const {getByRole} = render(InputRadioTest, {
+		it(`should render a disabled field correctly`, async () => {
+			const {getByRole} = await render(InputRadioTest, {
 				props: {id: key},
 			})
 			const locator = getByRole('radio', {name: input.label})
@@ -35,7 +35,7 @@ describe(`InputRadio - a radio input component`, () => {
 
 	describe('accessibility', () => {
 		it(`should have an accessible label`, async () => {
-			const {getByLabelText} = render(InputRadioTest, {
+			const {getByLabelText} = await render(InputRadioTest, {
 				props: {id: key},
 			})
 			const locator = getByLabelText(input.label)
@@ -46,7 +46,7 @@ describe(`InputRadio - a radio input component`, () => {
 
 	describe('behaviour', () => {
 		it(`should handle inputs without errors`, async ({expect}) => {
-			const {getByRole} = render(InputRadioTest, {
+			const {getByRole} = await render(InputRadioTest, {
 				props: {id: key},
 			})
 			const locator = getByRole('radio', {name: input.label})
@@ -60,7 +60,7 @@ describe(`InputRadio - a radio input component`, () => {
 
 	describe('style', () => {
 		it(`should apply valid component styles correctly`, async () => {
-			const {getByRole, getByTestId} = render(InputRadioTest, {
+			const {getByRole, getByTestId} = await render(InputRadioTest, {
 				props: {id: key},
 			})
 			const inputLocator = getByRole('radio', {name: input.label})

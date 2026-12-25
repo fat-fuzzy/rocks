@@ -15,7 +15,7 @@ describe(`Popover - a popover component`, () => {
 		it(`should show a popover that is collapsed on click`, async () => {
 			const popover = POPOVER_PROPS[0]
 
-			page.render(Popover)
+			await page.render(Popover)
 
 			await page
 				.getByRole('button', {name: popover.props.label, exact: false})
@@ -29,7 +29,7 @@ describe(`Popover - a popover component`, () => {
 	describe('hidePopover', () => {
 		it(`should hide a popover that is expanded on click`, async () => {
 			const popover = POPOVER_PROPS[0]
-			page.render(Popover)
+			await page.render(Popover)
 
 			await page
 				.getByRole('button', {name: popover.props.label, exact: false})
@@ -57,7 +57,7 @@ describe(`Popover - a popover component`, () => {
 			const popover1 = POPOVER_PROPS[0]
 			const popover2 = POPOVER_PROPS[1]
 
-			page.render(Popover, {count: 2})
+			await page.render(Popover, {count: 2})
 
 			await page
 				.getByRole('button', {name: popover1.props.label, exact: false})
@@ -78,7 +78,7 @@ describe(`Popover - a popover component`, () => {
 
 		it(`should hide an expanded popover set to 'auto' if the user clicks outside the popover content`, async () => {
 			const popover = POPOVER_PROPS[0]
-			page.render(Popover)
+			await page.render(Popover)
 
 			await page
 				.getByRole('button', {name: popover.props.label, exact: false})
@@ -94,7 +94,7 @@ describe(`Popover - a popover component`, () => {
 
 		it(`should not hide an expanded popover set to 'manual' if the user clicks outside the popover content`, async () => {
 			const popover = POPOVER_PROPS[0]
-			page.render(Popover)
+			await page.render(Popover)
 
 			await page
 				.getByRole('button', {name: popover.props.label, exact: false})
@@ -107,7 +107,7 @@ describe(`Popover - a popover component`, () => {
 		it(`should hide an expanded popover if external event hides the popover via the PopoverActor`, async () => {
 			const popover = POPOVER_PROPS[0]
 
-			page.render(Popover, {count: 2, externalEvent: true})
+			await page.render(Popover, {count: 2, externalEvent: true})
 
 			await page
 				.getByRole('button', {name: popover.props.label, exact: false})
@@ -124,10 +124,10 @@ describe(`Popover - a popover component`, () => {
 			expect(popoverContent).not.toBeVisible()
 		})
 
-		it(`should hide a popover if the actor changes the popover's state to collapsed`, () => {
+		it(`should hide a popover if the actor changes the popover's state to collapsed`, async () => {
 			const popover = POPOVER_PROPS[0]
 
-			const {getByTestId} = render(Popover)
+			const {getByTestId} = await render(Popover)
 
 			const element = getByTestId(`${popover.props.id}-popover`)
 			const popoverData = {
@@ -144,10 +144,10 @@ describe(`Popover - a popover component`, () => {
 			expect(popoverContent).not.toBeVisible()
 		})
 
-		it(`should show a popover if the actor changes the popover's state to expanded`, () => {
+		it(`should show a popover if the actor changes the popover's state to expanded`, async () => {
 			const popover = POPOVER_PROPS[0]
 
-			const {getByTestId} = render(Popover)
+			const {getByTestId} = await render(Popover)
 
 			const element = getByTestId(`${popover.props.id}-popover`)
 			const popoverData = {
@@ -169,7 +169,7 @@ describe(`Popover - a popover component`, () => {
 		it(`should show a popover that is collapsed`, async () => {
 			const popover = POPOVER_PROPS[0]
 
-			const {unmount} = render(Popover)
+			const {unmount} = await render(Popover)
 			await page
 				.getByRole('button', {name: popover.props.label, exact: false})
 				.click()

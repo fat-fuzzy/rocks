@@ -10,8 +10,8 @@ const input = INPUTS[key]
 
 describe(`InputCheck - a checkbox input component`, () => {
 	describe('state', () => {
-		it(`should render component correctly`, () => {
-			const {getByRole} = render(InputCheckTest, {
+		it(`should render component correctly`, async () => {
+			const {getByRole} = await render(InputCheckTest, {
 				props: {id: key},
 			})
 			const locator = getByRole('checkbox', {name: input.label})
@@ -19,8 +19,8 @@ describe(`InputCheck - a checkbox input component`, () => {
 			expect(locator).toBeInTheDocument()
 		})
 
-		it(`should render a disabled field correctly`, () => {
-			const {getByRole} = render(InputCheckTest, {
+		it(`should render a disabled field correctly`, async () => {
+			const {getByRole} = await render(InputCheckTest, {
 				props: {id: key},
 			})
 			const locator = getByRole('checkbox', {name: input.label})
@@ -35,7 +35,7 @@ describe(`InputCheck - a checkbox input component`, () => {
 
 	describe('accessibility', () => {
 		it(`should have an accessible label`, async () => {
-			const {getByLabelText} = render(InputCheckTest, {
+			const {getByLabelText} = await render(InputCheckTest, {
 				props: {id: key},
 			})
 			const locator = getByLabelText(input.label)
@@ -46,7 +46,7 @@ describe(`InputCheck - a checkbox input component`, () => {
 
 	describe('behaviour', () => {
 		it(`should handle inputs without errors`, async ({expect}) => {
-			const {getByRole} = render(InputCheckTest, {
+			const {getByRole} = await render(InputCheckTest, {
 				props: {id: key},
 			})
 			const locator = getByRole('checkbox', {name: input.label})
@@ -60,7 +60,7 @@ describe(`InputCheck - a checkbox input component`, () => {
 
 	describe('style', () => {
 		it(`should apply valid component styles correctly`, async () => {
-			const {getByRole, getByTestId} = render(InputCheckTest, {
+			const {getByRole, getByTestId} = await render(InputCheckTest, {
 				props: {id: key},
 			})
 			const inputLocator = getByRole('checkbox', {name: input.label})
