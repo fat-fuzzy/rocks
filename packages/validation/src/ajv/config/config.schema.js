@@ -124,7 +124,7 @@ const FatFuzzyConfigSchema = {
 					maxLength: 128,
 					pattern: '^https://fat-fuzzy.rocks/schemas/[A-Za-z_][A-Za-z0-9_-]*$',
 					description:
-						"The $id used by AJV to reference this schema, e.g. '#/$defs/MyFormSchema'.",
+						"The $id used by AJV to reference this schema, e.g. 'https://fat-fuzzy.rocks/schemas/MyFormSchema'.",
 				},
 			},
 		},
