@@ -154,6 +154,7 @@ describe('mergeSchemas', async () => {
 	it('adds a new consumer schema alongside built-ins', async () => {
 		const schemaFile = writeTmp('schemas/address.json', {
 			$schema: 'https://json-schema.org/draft/2020-12/schema',
+			$id: 'https://example.com/schemas/Address',
 			type: 'object',
 			properties: {street: {type: 'string'}},
 		})
@@ -210,6 +211,44 @@ describe('mergeSchemas', async () => {
 
 			expect(message).toBe(
 				'Schema with $id https://fat-fuzzy.rocks/schemas/Form already exists',
+			)
+		}
+	})
+
+	it('throws an Error if config $id differs from corresponding schema $id', async () => {
+		const customForm = {
+			$schema: 'https://json-schema.org/draft/2020-12/schema',
+			$id: 'https://fat-fuzzy.rocks/schemas/CustomForm',
+			$defs: {
+				CustomFormSchema: {
+					type: 'object',
+					properties: {
+						email: {type: 'string', format: 'email'},
+						custom: {type: 'boolean'},
+					},
+					required: ['email'],
+				},
+			},
+		}
+		const schemaFile = writeTmp('schemas/sign-up.json', customForm)
+
+		try {
+			await mergeSchemas({
+				schemasDir: path.join(tmpDir, 'schemas'),
+				outDir: path.join(tmpDir, 'out'),
+				schemas: {
+					MyForm: {
+						file: schemaFile,
+						exportName: 'FormValidationFunction',
+						$id: 'https://fat-fuzzy.rocks/schemas/MyForm',
+					},
+				},
+			})
+		} catch (error) {
+			const {message} = error as Error
+
+			expect(message).toBe(
+				'fat-fuzzy.config.js $id for MyForm does not match schema $id',
 			)
 		}
 	})

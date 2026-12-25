@@ -129,6 +129,11 @@ export async function mergeSchemas(validationConfig) {
 			if (byId[entry.$id]) {
 				throw Error(`Schema with $id ${entry.$id} already exists`)
 			} else {
+				if (consumerSchema.$id !== entry.$id) {
+					throw Error(
+						`fat-fuzzy.config.js $id for ${name} does not match schema $id`,
+					)
+				}
 				// Brand-new schema (no built-in with this name)
 				consumerExtras.push({
 					name,
