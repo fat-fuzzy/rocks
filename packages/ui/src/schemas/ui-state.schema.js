@@ -1,16 +1,17 @@
+import {schemas} from '@fat-fuzzy/validation'
 /**
  * Validation schema for UI states.
  */
 const schemaUiState = {
-	$id: '#/definitions/UiStateSchema',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/UiState',
 	type: 'object',
 	properties: {
-		formId: {$ref: '#/definitions/text'},
-		state: {$ref: '#/definitions/text'},
+		formId: {$ref: '#/$defs/text'},
+		state: {$ref: '#/$defs/text'},
 	},
 	required: ['formId', 'state'],
-	definitions: '#/definitions/FormInputsSchema',
+	$defs: schemas.BaseSchema,
 }
 
 export default schemaUiState

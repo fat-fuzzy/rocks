@@ -15,20 +15,17 @@ export default {
 			SignUp: {
 				file: 'sign-up.schema.js',
 				exportName: 'SignUpValidationFunction',
-				$id: '#/definitions/SignUpSchema',
-				mode: 'extend',
+				$id: 'https://fat-fuzzy.rocks/schemas/SignUp',
 			},
 			CookiePreferences: {
 				file: 'cookie-preferences.schema.js',
 				exportName: 'CookiePreferencesValidationFunction',
-				$id: '#/definitions/CookiePreferencesSchema',
-				mode: 'extend',
+				$id: 'https://fat-fuzzy.rocks/schemas/CookiePreferences',
 			},
 			TestForm: {
 				file: 'test-form.schema.js',
 				exportName: 'TestFormValidationFunction',
-				$id: '#/definitions/TestFormSchema',
-				mode: 'extend',
+				$id: 'https://fat-fuzzy.rocks/schemas/TestForm',
 			},
 		},
 	},

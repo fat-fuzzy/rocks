@@ -7,13 +7,13 @@ const messages = new L10nFormatter('en')
  * Validation schema for the form: SignUpSchema
  */
 const schemaSignUp = {
-	$id: '#/definitions/SignUpSchema',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/SignUp',
 	type: 'object',
 	properties: {
-		username: {$ref: '#/definitions/username'},
-		email: {$ref: '#/definitions/email'},
-		password: {$ref: '#/definitions/password'},
+		username: {$ref: '#/$defs/username'},
+		email: {$ref: '#/$defs/email'},
+		password: {$ref: '#/$defs/password'},
 		confirm_password: {
 			type: 'string',
 			const: {$data: '1/password'},
@@ -23,7 +23,7 @@ const schemaSignUp = {
 		},
 	},
 	required: ['username', 'email', 'password'],
-	definitions: schemas.BaseSchema,
+	$defs: schemas.BaseSchema,
 }
 
 export default schemaSignUp

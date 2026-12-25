@@ -8,14 +8,14 @@ const messages = new L10nFormatter('en')
  * Validation schema for the form: TestForm
  */
 const schemaTestForm = {
-	$id: '#/definitions/TestFormSchema',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/TestForm',
 	type: 'object',
 	properties: {
-		name: {$ref: '#/definitions/text'},
-		phone: {$ref: '#/definitions/phone'},
-		email: {$ref: '#/definitions/email'},
-		password: {$ref: '#/definitions/password'},
+		name: {$ref: '#/$defs/text'},
+		phone: {$ref: '#/$defs/phone'},
+		email: {$ref: '#/$defs/email'},
+		password: {$ref: '#/$defs/password'},
 		confirm_password: {
 			type: 'string',
 			const: {$data: '1/password'},
@@ -23,16 +23,16 @@ const schemaTestForm = {
 				const: messages.getErrorMessage('MATCH_PASSWORD'),
 			},
 		},
-		postcode: {$ref: '#/definitions/postcode'},
-		description: {$ref: '#/definitions/textarea'},
-		checkbox: {$ref: '#/definitions/checkbox'},
-		select: {$ref: '#/definitions/select'},
-		disabled_field: {$ref: '#/definitions/disabled_field'},
-		radio_group: {$ref: '#/definitions/radio_group'},
-		checkbox_group: {$ref: '#/definitions/checkbox_group'},
+		postcode: {$ref: '#/$defs/postcode'},
+		description: {$ref: '#/$defs/textarea'},
+		checkbox: {$ref: '#/$defs/checkbox'},
+		select: {$ref: '#/$defs/select'},
+		disabled_field: {$ref: '#/$defs/disabled_field'},
+		radio_group: {$ref: '#/$defs/radio_group'},
+		checkbox_group: {$ref: '#/$defs/checkbox_group'},
 	},
 	required: ['name', 'email', 'password'],
-	definitions: schemas.BaseSchema,
+	$defs: schemas.BaseSchema,
 }
 
 export default schemaTestForm

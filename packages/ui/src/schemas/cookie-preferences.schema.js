@@ -4,14 +4,14 @@ import {schemas} from '@fat-fuzzy/validation'
  * Validation schema for Cookie Preferences.
  */
 const schemaCookiePreferences = {
-	$id: '#/definitions/CookiePreferencesSchema',
-	$schema: 'http://json-schema.org/draft-07/schema#',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/CookiePreferences',
 	type: 'object',
 	properties: {
-		functional: {$ref: '#/definitions/checkbox'},
-		legitimateInterest: {$ref: '#/definitions/checkbox'},
+		functional: {$ref: '#/$defs/checkbox'},
+		legitimateInterest: {$ref: '#/$defs/checkbox'},
 	},
-	definitions: schemas.BaseSchema,
+	$defs: schemas.BaseSchema,
 }
 
 export default schemaCookiePreferences
