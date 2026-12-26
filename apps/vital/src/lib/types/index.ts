@@ -51,7 +51,6 @@ export * from '#lib/generated/types/Namespaces.js'
 
 export type {Query} from '#lib/types/messages.js'
 export type {Username} from '#lib/generated/types/Human.js'
-export type {SeedType} from '#lib/generated/types/SeedDoc.js'
 export type {Title} from '#lib/generated/types/FormSection.js'
 
 export type {
@@ -67,4 +66,15 @@ export type {
 	DocVisibility,
 	Path,
 	Prose,
+	HttpsFatFuzzyRocksSchemasDoc as Doc,
 } from '#lib/generated/types/Doc.js'
+
+export type {
+	HttpsFatFuzzyRocksSchemasSeedDoc as SeedDoc,
+	SeedType,
+} from '#lib/generated/types/SeedDoc.js'
+
+export type {HttpsFatFuzzyRocksSchemasPreset as Preset} from '#lib/generated/types/Preset.js'
+export type {HttpsFatFuzzyRocksSchemasFrontmatterBase as FrontmatterBase} from '#lib/generated/types/FrontmatterBase.js'
+export type {HttpsFatFuzzyRocksSchemasFrontmatterStructure as FrontmatterStructure} from '#lib/generated/types/FrontmatterStructure.js'
+export type {HttpsFatFuzzyRocksSchemasDateStringValue as DateString} from '#lib/generated/types/DateStringValue.js'

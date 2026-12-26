@@ -4,8 +4,8 @@ import {defineSchema} from '../../index.js'
 import BaseSchema from '../../primitives/Base.schema.js'
 
 const PresetSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'Preset',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/Preset',
 	type: 'object',
 	properties: {
 		description: {
@@ -13,17 +13,17 @@ const PresetSchema = defineSchema({
 			const: 'Domain definitions of Preset data',
 		},
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		id: {
-			$ref: '#/definitions/uuid',
+			$ref: '#/$defs/uuid',
 		},
 		query: {
-			$ref: '#/definitions/query',
+			$ref: '#/$defs/query',
 		},
 		locked: {
 			type: 'boolean',
@@ -31,7 +31,9 @@ const PresetSchema = defineSchema({
 	},
 	required: ['id', 'name', 'query'],
 	additionalProperties: false,
-	definitions: BaseSchema,
+	$defs: {
+		...BaseSchema,
+	},
 })
 
 export default PresetSchema

@@ -1,29 +1,16 @@
 import {SCHEMA_VERSION} from '../../../config/setup.js'
-import {defineSchema} from '../../index.js'
+import {defineSchema, anonymousSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
 import ExternalEventSchema from '../../primitives/ExternalEvent.schema.js'
+
+import SealedDocSchema from '../seal/SealedDoc.schema.js'
 import OfferSchema from './Offer.schema.js'
-import SealSchema from './Seal.schema.js'
-
-import DocMetaSchema from '../../primitives/DocMeta.schema.js'
-import DocPathSchema from '../../primitives/DocPath.schema.js'
-import ProseSchema from '../../primitives/Prose.schema.js'
-import TagSchema from '../../primitives/Tag.schema.js'
-
-import HumanSchema from '../../iam/Human.schema.js'
-import RoleSchema from '../../iam/Role.schema.js'
-import GroupSchema from '../../iam/Group.schema.js'
-
-import BlockSchema from '../document/Block.schema.js'
-import SectionSchema from '../document/Section.schema.js'
-import SubsectionSchema from '../document/Subsection.schema.js'
-import DocSchema from '../document/Doc.schema.js'
 
 // sketch only: names of $refs are guesses, check them against your primitives
 const CandidatureSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'Candidature',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/Candidature',
 	type: 'object',
 	properties: {
 		description: {
@@ -31,50 +18,66 @@ const CandidatureSchema = defineSchema({
 			const: 'Candidature process for a job',
 		},
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		id: {
-			$ref: '#/definitions/uuid',
+			$ref: '#/$defs/uuid',
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		title: {
-			$ref: '#/definitions/title',
+			$ref: '#/$defs/title',
 		},
 		date_created: {
-			$ref: '#/definitions/dateString',
+			$ref: '#/$defs/dateString',
 		},
 		date_archived: {
-			$ref: '#/definitions/dateString',
+			$ref: '#/$defs/dateString',
 		},
 		events: {
 			type: 'array',
-			items: ExternalEventSchema,
+			items: {
+				$ref: '#/$defs/ExternalEvent',
+			},
 		},
 		seals: {
 			type: 'array',
-			items: SealSchema,
+			items: {
+				$ref: '#/$defs/SealedDoc',
+			},
 		},
-		preset_id: {$ref: '#/definitions/uuid'},
-		offer: OfferSchema,
+		preset_id: {
+			$ref: '#/$defs/uuid',
+		},
+		offer: {
+			$ref: '#/$defs/Offer',
+		},
 	},
 	required: ['schema_version', 'id', 'date_created', 'events', 'seals'],
 	additionalProperties: false,
-	definitions: {
+	$defs: {
 		...BaseSchema,
-		Human: HumanSchema,
-		Role: RoleSchema,
-		Group: GroupSchema,
-		DocMeta: DocMetaSchema,
-		DocPath: DocPathSchema,
-		Prose: ProseSchema,
-		Block: BlockSchema,
-		Tag: TagSchema,
-		Section: SectionSchema,
-		Subsection: SubsectionSchema,
-		Doc: DocSchema,
+		SealedDoc: anonymousSchema(SealedDocSchema),
+		Offer: anonymousSchema(OfferSchema),
+		ExternalEvent: anonymousSchema(ExternalEventSchema),
+		SealedSection: {$ref: '#/$defs/SealedDoc/$defs/SealedSection'},
+		SealedSubsection: {
+			$ref: '#/$defs/SealedDoc/$defs/SealedSection/$defs/SealedSubsection',
+		},
+		SealedBlock: {
+			$ref: '#/$defs/SealedDoc/$defs/SealedSection/$defs/SealedSubsection/$defs/SealedBlock',
+		},
+		Prose: {$ref: '#/$defs/SealedDoc/$defs/SealedSection/$defs/Prose'},
+		Fingerprint: {
+			$ref: '#/$defs/SealedDoc/$defs/SealedSection/$defs/Fingerprint',
+		},
+		Human: {$ref: '#/$defs/Offer/$defs/Human'},
+		Principal: {$ref: '#/$defs/Offer/$defs/Human/$defs/Principal'},
+		principalId: {
+			$ref: '#/$defs/Offer/$defs/Human/$defs/Principal/$defs/principalId',
+		},
 	},
 })
 

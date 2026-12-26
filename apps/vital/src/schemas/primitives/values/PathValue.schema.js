@@ -1,25 +1,25 @@
-import {SCHEMA_VERSION} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
+import BaseSchema from '../Base.schema.js'
+
 const PathValueSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'PathValue',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/PathValue',
 	type: 'object',
 	properties: {
 		description: {
 			type: 'string',
 			const: 'Validation schema for a Path',
 		},
-		schema_version: {
-			$ref: '#/definitions/schemaVersion',
-			const: SCHEMA_VERSION,
-		},
 		value: {
-			$ref: '#/definitions/path',
+			$ref: '#/$defs/path',
 		},
 	},
 	required: ['value'],
 	additionalProperties: false,
+	$defs: {
+		...BaseSchema,
+	},
 })
 
 export default PathValueSchema

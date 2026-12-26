@@ -1,3 +1,4 @@
+import MetaSchema from './primitives/MetaSchema.schema.js'
 import DateStringValueSchema from './primitives/values/DateStringValue.schema.js'
 import LanguageValueSchema from './primitives/values/LanguageValue.schema.js'
 import PathValueSchema from './primitives/values/PathValue.schema.js'
@@ -21,12 +22,19 @@ import PresetSchema from './domain/document/Preset.schema.js'
 
 import CandidatureSchema from './domain/process/Candidature.schema.js'
 import OfferSchema from './domain/process/Offer.schema.js'
-import SealSchema from './domain/process/Seal.schema.js'
 
-import HumanSchema from './iam/Human.schema.js'
-import RoleSchema from './iam/Role.schema.js'
-import GroupSchema from './iam/Group.schema.js'
-import SessionSchema from './iam/Session.schema.js'
+import SealedDocSchema from './domain/seal/SealedDoc.schema.js'
+import SealedSectionSchema from './domain/seal/SealedSection.schema.js'
+import SealedSubsectionSchema from './domain/seal/SealedSubsection.schema.js'
+import SealedBlockSchema from './domain/seal/SealedBlock.schema.js'
+
+import PrincipalSchema from './domain/iam/Principal.schema.js'
+import ResourceSchema from './domain/iam/Resource.schema.js'
+import GrantSchema from './domain/iam/Grant.schema.js'
+import GrantConditionSchema from './domain/iam/GrantCondition.schema.js'
+import HumanSchema from './domain/iam/Human.schema.js'
+import RoleSchema from './domain/iam/Role.schema.js'
+import SessionSchema from './domain/iam/Session.schema.js'
 
 import FormBlockSchema from './forms/FormBlock.schema.js'
 import FormSectionSchema from './forms/FormSection.schema.js'
@@ -49,59 +57,64 @@ function getVersion(schema) {
 
 export const schemas = {
 	primitives: {
+		MetaDomainPrimitives: {
+			schema: MetaSchema,
+			version: getVersion(MetaSchema),
+			isRoot: true,
+		},
 		DateStringValue: {
 			schema: DateStringValueSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		LanguageValue: {
 			schema: LanguageValueSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		PathValue: {
 			schema: PathValueSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		SlugValue: {
 			schema: SlugValueSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		UuidValue: {
 			schema: UuidValueSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		Namespace: {
 			schema: NamespaceSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		Prose: {
 			schema: ProseSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		Tag: {
 			schema: TagSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		TagGroup: {
 			schema: TagGroupSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		ExternalEvent: {
 			schema: ExternalEventSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 		Fingerprint: {
 			schema: FingerprintSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
 	},
@@ -132,7 +145,7 @@ export const schemas = {
 			isRoot: true,
 		},
 	},
-	domain: {
+	document: {
 		Doc: {
 			schema: DocSchema,
 			version: getVersion(DocSchema),
@@ -168,41 +181,80 @@ export const schemas = {
 			version: getVersion(PresetSchema),
 			isRoot: true,
 		},
-		Offer: {
-			schema: OfferSchema,
-			version: getVersion(OfferSchema),
+	},
+	seal: {
+		SealedDoc: {
+			schema: SealedDocSchema,
+			version: getVersion(SealedDocSchema),
 			isRoot: true,
 		},
-		Seal: {
-			schema: SealSchema,
-			version: getVersion(SealSchema),
+		SealedSection: {
+			schema: SealedSectionSchema,
+			version: getVersion(SealedSectionSchema),
 			isRoot: true,
 		},
+		SealedSubsection: {
+			schema: SealedSubsectionSchema,
+			version: getVersion(SealedSubsectionSchema),
+			isRoot: true,
+		},
+		SealedBlock: {
+			schema: SealedBlockSchema,
+			version: getVersion(SealedBlockSchema),
+			isRoot: true,
+		},
+	},
+	process: {
 		Candidature: {
 			schema: CandidatureSchema,
 			version: getVersion(CandidatureSchema),
 			isRoot: true,
 		},
-	},
-	identity: {
-		Human: {
-			schema: HumanSchema,
-			version: getVersion(SessionSchema),
+		Offer: {
+			schema: OfferSchema,
+			version: getVersion(OfferSchema),
 			isRoot: true,
+		},
+	},
+	iam: {
+		Grant: {
+			schema: GrantSchema,
+			version: getVersion(GrantSchema),
+			isRoot: true,
+		},
+		GrantCondition: {
+			schema: GrantConditionSchema,
+			version: getVersion(GrantSchema),
+			isRoot: false,
+		},
+		Resource: {
+			schema: ResourceSchema,
+			version: getVersion(GrantSchema),
+			isRoot: false,
 		},
 		Role: {
 			schema: RoleSchema,
-			version: getVersion(SessionSchema),
-			isRoot: false,
-		},
-		Group: {
-			schema: GroupSchema,
-			version: getVersion(SessionSchema),
+			version: getVersion(GrantSchema),
 			isRoot: false,
 		},
 		Session: {
 			schema: SessionSchema,
-			version: getVersion(SessionSchema),
+			version: getVersion(GrantSchema),
+			isRoot: true,
+		},
+		// Group: {
+		// 	schema: GroupSchema,
+		// 	version: getVersion(GrantSchema),
+		// 	isRoot: false,
+		// },
+		Principal: {
+			schema: PrincipalSchema,
+			version: getVersion(PrincipalSchema),
+			isRoot: true,
+		},
+		Human: {
+			schema: HumanSchema,
+			version: getVersion(PrincipalSchema),
 			isRoot: false,
 		},
 	},

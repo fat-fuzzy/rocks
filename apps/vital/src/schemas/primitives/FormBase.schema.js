@@ -62,7 +62,7 @@ const FormBaseSchema = defineDefinitions({
 	},
 	// TODO: update
 	// date_exported: {
-	// 	$ref: '#/definitions/date_time', // use ISO string, not Date object
+	// 	$ref: '#/$defs/date_time', // use ISO string, not Date object
 	// },
 	// TMP TODO: remove
 	dateString: {

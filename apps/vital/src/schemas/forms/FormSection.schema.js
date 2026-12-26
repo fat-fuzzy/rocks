@@ -4,8 +4,8 @@ import {defineSchema} from '../index.js'
 import FormBaseSchema from '../primitives/FormBase.schema.js'
 
 const FormSectionSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'FormSection',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/FormSection',
 	type: 'object',
 	properties: {
 		description: {
@@ -13,25 +13,27 @@ const FormSectionSchema = defineSchema({
 			const: 'Validation schema for Section create/update form',
 		},
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		rank: {
-			$ref: '#/definitions/rank',
+			$ref: '#/$defs/rank',
 		},
 		title: {
-			$ref: '#/definitions/title',
+			$ref: '#/$defs/title',
 		},
 		formats: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 	},
 	required: ['name', 'rank'],
 	additionalProperties: false,
-	definitions: FormBaseSchema,
+	$defs: {
+		...FormBaseSchema,
+	},
 })
 
 export default FormSectionSchema

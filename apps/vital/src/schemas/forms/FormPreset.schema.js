@@ -4,8 +4,8 @@ import {defineSchema} from '../index.js'
 import FormBaseSchema from '../primitives/FormBase.schema.js'
 
 const FormPresetSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'FormPreset',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/FormPreset',
 	type: 'object',
 	properties: {
 		description: {
@@ -13,16 +13,18 @@ const FormPresetSchema = defineSchema({
 			const: 'Validation schema for Preset create/update form',
 		},
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 	},
 	required: ['name'],
 	additionalProperties: false,
-	definitions: FormBaseSchema,
+	$defs: {
+		...FormBaseSchema,
+	},
 })
 
 export default FormPresetSchema

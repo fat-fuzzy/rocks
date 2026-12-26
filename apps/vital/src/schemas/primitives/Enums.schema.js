@@ -57,6 +57,18 @@ const EnumsSchema = defineDefinitions({
 		type: 'string',
 		enum: ['sha256'],
 	},
+	principalKind: {
+		type: 'string',
+		enum: ['human'], // 'service', 'group', 'agent', ...
+	},
+	resourceKind: {
+		type: 'string',
+		enum: ['app', 'namespace', 'document', 'process'], // 'task', ...
+	},
+	roleAction: {
+		type: 'string',
+		enum: ['read', 'write'],
+	},
 })
 
 export default EnumsSchema

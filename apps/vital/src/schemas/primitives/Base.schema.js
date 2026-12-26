@@ -20,6 +20,34 @@ const externalBase = schemas.BaseSchema
  * aggregate <> bridge <> worker <> storage
  * CAVEAT: definitions that use multiple validation conditions need `allOf` to work for form validation
  * -> see ./FormBase.schema.js for equivalent types used in form validation
+ *
+ * when importing BaseSchema definitions into schema objects:
+ * define a property:
+ *  definitions: {
+ *    ...BaseSchema
+ * }
+ * use `#/$defs/*`
+ * If using nested references in an object (not included in BaseSchema)
+ * define a property:
+ *  $defs : {
+ *    ...BaseSchema
+ * }
+ * use `#/$defs /*`
+ * If referencing an object ObjA's nested reference: $defs/X from another schema object ObjB:
+ * Import schema ObjB into ObjA, then
+ *
+ * import {anonymousSchema} from 'src/schemas/index.js'
+ *
+ * define a property:
+ *  $defs: {
+ *    ObjB: anonymousSchema(ObjBSchema)
+ * }
+ *
+ * then reference ObjB's nested property like this:
+ * #/$defs/ObjB/$defs/X
+ *
+ * Stated generically: #/$defs/<Name>/$defs/<def>
+ *
  */
 const BaseSchema = defineDefinitions({
 	...externalBase,
@@ -72,6 +100,11 @@ const BaseSchema = defineDefinitions({
 		type: 'string',
 		contentEncoding: 'base64url', // metadata for tools/humans
 		pattern: BASE64_PATTERN,
+	},
+	ipv4: {
+		type: 'string',
+		// FIXME: shape check only - not real validation
+		pattern: '^(\\d{1,3}\\.){3}\\d{1,3}$',
 	},
 })
 

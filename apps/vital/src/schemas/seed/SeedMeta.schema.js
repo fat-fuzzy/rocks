@@ -1,44 +1,53 @@
-import {defineSchema} from '../index.js'
+import {defineSchema, anonymousSchema} from '../index.js'
+
+import BaseSchema from '../primitives/Base.schema.js'
+import SeedBlockSchema from './SeedBlock.schema.js'
 
 const SeedMetaSchema = defineSchema({
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/SeedMeta',
 	type: 'object',
 	properties: {
 		id: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		rank: {
-			$ref: '#/definitions/rank',
+			$ref: '#/$defs/rank',
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		group: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		label: {
-			$ref: '#/definitions/text',
+			$ref: '#/$defs/text',
 		},
 		title: {
-			$ref: '#/definitions/text',
+			$ref: '#/$defs/text',
 		},
 		subtitle: {
-			$ref: '#/definitions/text',
+			$ref: '#/$defs/text',
 		},
 		language: {
-			$ref: '#/definitions/docLanguage',
+			$ref: '#/$defs/docLanguage',
 		},
 		content_type: {
-			$ref: '#/definitions/docContentType',
+			$ref: '#/$defs/docContentType',
 		},
 		blocks: {
 			type: 'array',
 			items: {
-				$ref: '#/definitions/SeedBlock',
+				$ref: '#/$defs/SeedBlock',
 			},
 		},
 	},
 	required: ['name', 'language', 'content_type'],
 	additionalProperties: false,
+	$defs: {
+		...BaseSchema,
+		SeedBlock: anonymousSchema(SeedBlockSchema),
+	},
 })
 
 export default SeedMetaSchema
