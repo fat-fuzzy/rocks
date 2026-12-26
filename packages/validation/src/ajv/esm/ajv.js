@@ -20,7 +20,7 @@ const standaloneCode = require('ajv/dist/standalone')
 // `export const Foo = ...;export const Bar = ...;`
 // This mapping would not have been needed if the `$ids` was just `Bar` and `Foo` instead of `https://example.com/schemas/Foo`
 // and `https://example.com/schemas/Bar` respectfully
-
+const {SCHEMA_ROOT} = schemas
 const SIG_OPTIONS = {
 	gpg: false,
 	// detached: true, only set this option if gpg is true
@@ -48,10 +48,10 @@ addErrors(ajv)
  * Generate validation functions for each schema
  */
 let moduleCode = standaloneCode(ajv, {
-	FormValidationFunction: 'https://fat-fuzzy.rocks/schemas/Form',
-	RouteParamValidationFunction: 'https://fat-fuzzy.rocks/schemas/RouteParam',
-	RouteValidationFunction: 'https://fat-fuzzy.rocks/schemas/Route',
-	NamespaceValidationFunction: 'https://fat-fuzzy.rocks/schemas/Namespace',
+	FormValidationFunction: `${SCHEMA_ROOT}/Form`,
+	RouteParamValidationFunction: `${SCHEMA_ROOT}/RouteParam`,
+	RouteValidationFunction: `${SCHEMA_ROOT}/Route`,
+	NamespaceValidationFunction: `${SCHEMA_ROOT}/Namespace`,
 })
 
 /**

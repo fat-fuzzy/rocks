@@ -1,8 +1,8 @@
-import {NamespaceSchema} from '../in/ajv.schemas.js'
+import {NamespaceSchema, SCHEMA_ROOT} from '../in/ajv.schemas.js'
 
 const FatFuzzyConfigSchema = {
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/FatFuzzyConfig',
+	$id: `${SCHEMA_ROOT}/FatFuzzyConfig`,
 	title: 'FatFuzzyConfigSchema',
 	description: 'Configuration schema for fat-fuzzy.config.js',
 	type: 'object',
@@ -121,10 +121,11 @@ const FatFuzzyConfigSchema = {
 				$id: {
 					type: 'string',
 					minLength: 1,
-					maxLength: 128,
-					pattern: '^https://fat-fuzzy.rocks/schemas/[A-Za-z_][A-Za-z0-9_-]*$',
+					maxLength: 512,
+					pattern:
+						'^https://fat-fuzzy\\.rocks/draft/(19|20)\\d{2}-(0[1-9]|1[0-2])/schema/[A-Za-z_][A-Za-z0-9_-]{0,256}$',
 					description:
-						"The $id used by AJV to reference this schema, e.g. 'https://fat-fuzzy.rocks/schemas/MyFormSchema'.",
+						"The $id used by AJV to reference this schema, e.g. 'https://example.com/draft/2020-12/schemas/MyFormSchema'.",
 				},
 			},
 		},

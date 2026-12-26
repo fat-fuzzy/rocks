@@ -23,6 +23,7 @@ import Ajv from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import addErrors from 'ajv-errors'
 import ConfigSchema from './config.schema.js'
+import {SCHEMA_ROOT} from '../in/ajv.schemas.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -81,7 +82,7 @@ function generate() {
 	addErrors(ajv)
 
 	let moduleCode = standaloneCode(ajv, {
-		ValidateFatFuzzyConfig: 'https://fat-fuzzy.rocks/schemas/FatFuzzyConfig',
+		ValidateFatFuzzyConfig: `${SCHEMA_ROOT}/FatFuzzyConfig`,
 	})
 
 	for (const {search, replace} of REPLACEMENTS) {

@@ -12,6 +12,7 @@
  */
 
 import fs from 'fs'
+import {SCHEMA_ROOT} from '../in/ajv.schemas.js'
 
 // ---------------------------------------------------------------------------
 // Built-in registry
@@ -31,22 +32,22 @@ const BUILT_INS = {
 	Form: {
 		load: async () => (await import('../in/ajv.schemas.js')).FormSchema,
 		exportName: 'FormValidationFunction',
-		$id: 'https://fat-fuzzy.rocks/schemas/Form',
+		$id: `${SCHEMA_ROOT}/Form`,
 	},
 	Namespace: {
 		load: async () => (await import('../in/ajv.schemas.js')).NamespaceSchema,
 		exportName: 'NamespaceValidationFunction',
-		$id: 'https://fat-fuzzy.rocks/schemas/Namespace',
+		$id: `${SCHEMA_ROOT}/Namespace`,
 	},
 	Route: {
 		load: async () => (await import('../in/ajv.schemas.js')).RouteSchema,
 		exportName: 'RouteValidationFunction',
-		$id: 'https://fat-fuzzy.rocks/schemas/Route',
+		$id: `${SCHEMA_ROOT}/Route`,
 	},
 	RouteParam: {
 		load: async () => (await import('../in/ajv.schemas.js')).RouteParamSchema,
 		exportName: 'RouteParamValidationFunction',
-		$id: 'https://fat-fuzzy.rocks/schemas/RouteParam',
+		$id: `${SCHEMA_ROOT}/RouteParam`,
 	},
 }
 

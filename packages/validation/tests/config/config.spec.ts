@@ -9,6 +9,7 @@ import {describe, it, expect, beforeEach, afterEach} from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import os from 'os'
+import {SCHEMA_ROOT} from '../../src/ajv/in/ajv.schemas.js'
 
 // ---------------------------------------------------------------------------
 // Helpers — temporary directory fixture
@@ -63,7 +64,7 @@ describe('loadConfig', async () => {
       MySchema: {
         file: 'my.schema.json',
         exportName: 'MyValidationFunction',
-        $id: 'https://fat-fuzzy.rocks/schemas/MySchema',
+        $id: '${SCHEMA_ROOT}/MySchema',
       }
     }
   }
@@ -79,6 +80,26 @@ describe('loadConfig', async () => {
 			expect(result.validation.outDir).toBe(outDir)
 			expect(result.validation.schemas.MySchema.file).toBe(schemaFile)
 		}
+	})
+
+	it('throws if config $id is not a valid URL', async () => {
+		const configContent = `export default {
+  validation: {
+    schemasDir: './schemas',
+    outDir: './out',
+    schemas: {
+      MySchema: {
+        file: 'my.schema.json',
+        exportName: 'MyValidationFunction',
+        $id: '${SCHEMA_ROOT}@evil.com/MySchema',
+      }
+    }
+  }
+}`
+		writeTmp('fat-fuzzy.config.js', configContent)
+		await expect(loadConfig({cwd: tmpDir})).rejects.toThrow(
+			'fat-fuzzy: invalid config at',
+		)
 	})
 
 	it('throws when schemasDir does not exist', async () => {
@@ -176,36 +197,31 @@ describe('mergeSchemas', async () => {
 			'https://example.com/schemas/Address',
 		)
 	})
-
-	it('throws an Error if config $id collides with a built-in schema $id', async () => {
+	it('throws if config $id collides with a built-in schema $id', async () => {
 		const customForm = {} // content not necessary here
 		const schemaFile = writeTmp('schemas/sign-up.json', customForm)
 
-		try {
-			await mergeSchemas({
+		await expect(
+			mergeSchemas({
 				schemasDir: path.join(tmpDir, 'schemas'),
 				outDir: path.join(tmpDir, 'out'),
 				schemas: {
 					Form: {
 						file: schemaFile,
 						exportName: 'FormValidationFunction',
-						$id: 'https://fat-fuzzy.rocks/schemas/Form',
+						$id: `${SCHEMA_ROOT}/Form`,
 					},
 				},
-			})
-		} catch (error) {
-			const {message} = error as Error
-
-			expect(message).toBe(
-				'mergeSchemas: Schema with $id https://fat-fuzzy.rocks/schemas/Form already exists',
-			)
-		}
+			}),
+		).rejects.toThrow(
+			`mergeSchemas: Schema with $id ${SCHEMA_ROOT}/Form already exists`,
+		)
 	})
 
-	it('throws an Error if config $id differs from corresponding schema $id', async () => {
+	it('throws if config $id differs from corresponding schema $id', async () => {
 		const customForm = {
 			$schema: 'https://json-schema.org/draft/2020-12/schema',
-			$id: 'https://fat-fuzzy.rocks/schemas/CustomForm',
+			$id: `${SCHEMA_ROOT}/CustomForm`,
 			$defs: {
 				CustomFormSchema: {
 					type: 'object',
@@ -219,24 +235,20 @@ describe('mergeSchemas', async () => {
 		}
 		const schemaFile = writeTmp('schemas/sign-up.json', customForm)
 
-		try {
-			await mergeSchemas({
+		await expect(
+			mergeSchemas({
 				schemasDir: path.join(tmpDir, 'schemas'),
 				outDir: path.join(tmpDir, 'out'),
 				schemas: {
 					MyForm: {
 						file: schemaFile,
 						exportName: 'FormValidationFunction',
-						$id: 'https://fat-fuzzy.rocks/schemas/MyForm',
+						$id: `${SCHEMA_ROOT}/MyForm`,
 					},
 				},
-			})
-		} catch (error) {
-			const {message} = error as Error
-
-			expect(message).toBe(
-				'mergeSchemas: fat-fuzzy.config.js $id for MyForm does not match schema $id',
-			)
-		}
+			}),
+		).rejects.toThrow(
+			'mergeSchemas: fat-fuzzy.config.js $id for MyForm does not match schema $id',
+		)
 	})
 })

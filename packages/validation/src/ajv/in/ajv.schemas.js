@@ -20,6 +20,7 @@ import {
 const {L10nFormatter} = fatFuzzyIntl
 const messages = new L10nFormatter('en')
 
+export const SCHEMA_ROOT = 'https://fat-fuzzy.rocks/draft/2026-12/schema'
 /**
  * Use this function to avoid collision of $ids in cases when a standalone schema is also used as a nested schema. Apply the function at nesting point, inside a parent schema's `$defs` declarations
  * @param {schema} schema
@@ -205,7 +206,7 @@ export const BaseSchema = {
  */
 export const FormSchema = {
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Form',
+	$id: `${SCHEMA_ROOT}/Form`,
 	type: 'object',
 	additionalProperties: false,
 	properties: {
@@ -235,7 +236,7 @@ export const FormSchema = {
 
 export const RouteParamSchema = {
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/RouteParam',
+	$id: `${SCHEMA_ROOT}/RouteParam`,
 	type: 'object',
 	additionalProperties: false,
 	required: ['name', 'type'],
@@ -262,7 +263,7 @@ export const RouteParamSchema = {
 
 export const RouteSchema = {
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Route',
+	$id: `${SCHEMA_ROOT}/Route`,
 	type: 'object',
 	description:
 		"Valid [top+N]-level route id, e.g. '/doc/edit', with N between 1 and 3 (keeping it small)",
@@ -297,7 +298,7 @@ export const RouteSchema = {
 
 export const NamespaceSchema = {
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Namespace',
+	$id: `${SCHEMA_ROOT}/Namespace`,
 	type: 'object',
 	additionalProperties: false,
 	required: ['namespace', 'route', 'children'],

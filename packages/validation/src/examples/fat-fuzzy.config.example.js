@@ -38,24 +38,18 @@ export default {
 			Form: {
 				file: 'form.schema.json',
 				exportName: 'FormValidationFunction',
-				$id: 'https://fat-fuzzy.rocks/schemas/Form',
-				mode: 'replace',
+				$id: 'https://example.com/schemas/Form',
 			},
-
-			// Extend the built-in Form schema (add new fields, etc.)
+			// Completely new schemas — no built-ins with these names
 			FormExtended: {
 				file: 'form-extended.schema.json',
 				exportName: 'FormExtendedValidationFunction',
-				$id: 'https://fat-fuzzy.rocks/schemas/FormExtended',
-				mode: 'extend',
+				$id: 'https://example.com/schemas/FormExtended',
 			},
-
-			// A completely new schema — no built-in with this name
 			Address: {
 				file: 'address.schema.json',
 				exportName: 'AddressValidationFunction',
-				$id: 'https://fat-fuzzy.rocks/schemas/Address',
-				mode: 'replace', // mode is still required, use 'replace' for new schemas
+				$id: 'https://example.com/schemas/Address',
 			},
 		},
 	},
