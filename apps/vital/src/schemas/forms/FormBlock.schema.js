@@ -4,8 +4,8 @@ import {defineSchema} from '../index.js'
 import FormBaseSchema from '../primitives/FormBase.schema.js'
 
 const FormBlockSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'FormBlock',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/FormBlock',
 	type: 'object',
 	properties: {
 		description: {
@@ -13,20 +13,20 @@ const FormBlockSchema = defineSchema({
 			const: 'Validation schema for Block create/update form',
 		},
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		parent: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		rank: {
-			$ref: '#/definitions/rank',
+			$ref: '#/$defs/rank',
 		},
 		title: {
-			$ref: '#/definitions/title',
+			$ref: '#/$defs/title',
 		},
 		group: {
 			type: 'string',
@@ -39,13 +39,15 @@ const FormBlockSchema = defineSchema({
 		tags: {
 			type: 'array',
 			items: {
-				$ref: '#/definitions/slug',
+				$ref: '#/$defs/slug',
 			},
 		},
 	},
 	required: ['parent', 'name', 'rank'],
 	// additionalProperties: false, FIXME: tag groups generate additional properties per group (guard: Block will be checked on save)
-	definitions: FormBaseSchema,
+	$defs: {
+		...FormBaseSchema,
+	},
 })
 
 export default FormBlockSchema

@@ -1,50 +1,57 @@
 import {defineSchema} from '../index.js'
 
+import BaseSchema from './Base.schema.js'
+
 const DocMetaSchema = defineSchema({
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/DocMeta',
 	type: 'object',
 	properties: {
 		label: {
-			$ref: '#/definitions/text',
+			$ref: '#/$defs/text',
 		},
 		language: {
-			$ref: '#/definitions/docLanguage',
+			$ref: '#/$defs/docLanguage',
 		},
 		id: {
-			$ref: '#/definitions/uuid',
+			$ref: '#/$defs/uuid',
 		},
 		rank: {
-			$ref: '#/definitions/rank',
+			$ref: '#/$defs/rank',
 		},
 		group: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		title: {
-			$ref: '#/definitions/text',
+			$ref: '#/$defs/text',
 		},
 		subtitle: {
-			$ref: '#/definitions/text',
+			$ref: '#/$defs/text',
 		},
 		format: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		content_type: {
-			$ref: '#/definitions/docContentType',
+			$ref: '#/$defs/docContentType',
 		},
 		visibility: {
-			$ref: '#/definitions/docVisibility',
+			$ref: '#/$defs/docVisibility',
 		},
 		tags: {
 			type: 'array',
 			items: {
-				$ref: '#/definitions/slug',
+				$ref: '#/$defs/slug',
 			},
 		},
 	},
 	required: ['id', 'name', 'content_type'],
 	additionalProperties: false,
+	$defs: {
+		...BaseSchema,
+	},
 })
 
 export default DocMetaSchema

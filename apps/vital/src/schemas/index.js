@@ -11,3 +11,10 @@ export const defineSchema = (schema) => schema
  * @returns {T}
  */
 export const defineDefinitions = (defs) => defs
+
+/**
+ * @param  {import('json-schema-to-typescript').JSONSchema} schema
+ * @returns {import('json-schema-to-typescript').JSONSchema}
+ */
+// eslint-disable-next-line
+export const anonymousSchema = ({$id, $schema, ...rest}) => rest

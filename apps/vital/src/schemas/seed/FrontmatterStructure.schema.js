@@ -1,51 +1,51 @@
 import {SCHEMA_VERSION} from '../../config/setup.js'
-import {defineSchema} from '../index.js'
+import {defineSchema, anonymousSchema} from '../index.js'
 
 import BaseSchema from '../primitives/Base.schema.js'
 import DocPathSchema from '../primitives/DocPath.schema.js'
 
 const FrontmatterStructureSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'FrontmatterStructure',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/FrontmatterStructure',
 	type: 'object',
 	description:
 		'Metadata that defines initial Doc seed structures for settings combinations',
 	properties: {
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		seed_type: {
-			$ref: '#/definitions/seedType',
+			$ref: '#/$defs/seedType',
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		path: {
-			$ref: '#/definitions/DocPath',
+			$ref: '#/$defs/DocPath',
 		},
 		format: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		sections: {
 			type: 'array',
 			items: {
-				$ref: '#/definitions/slug',
+				$ref: '#/$defs/slug',
 			},
 		},
 		experience: {
 			// FIXME: make generic : use subsections prop with group name
 			type: 'array',
 			items: {
-				$ref: '#/definitions/slug',
+				$ref: '#/$defs/slug',
 			},
 		},
 	},
 	required: ['schema_version', 'format', 'sections'],
 	additionalProperties: false,
-	definitions: {
+	$defs: {
 		...BaseSchema,
-		DocPath: DocPathSchema,
+		DocPath: anonymousSchema(DocPathSchema),
 	},
 })
 

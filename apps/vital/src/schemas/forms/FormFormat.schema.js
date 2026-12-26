@@ -4,8 +4,8 @@ import {defineSchema} from '../index.js'
 import FormBaseSchema from '../primitives/FormBase.schema.js'
 
 const FormFormatSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'FormFormat',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/FormFormat',
 	type: 'object',
 	properties: {
 		description: {
@@ -13,11 +13,11 @@ const FormFormatSchema = defineSchema({
 			const: 'Validation schema for Format create/update form',
 		},
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		sourceFormat: {
 			type: 'string',
@@ -25,7 +25,9 @@ const FormFormatSchema = defineSchema({
 	},
 	required: ['name'],
 	additionalProperties: false,
-	definitions: FormBaseSchema,
+	$defs: {
+		...FormBaseSchema,
+	},
 })
 
 export default FormFormatSchema

@@ -1,15 +1,14 @@
 import {SCHEMA_VERSION} from '../../../config/setup.js'
-import {defineSchema} from '../../index.js'
+import {defineSchema, anonymousSchema} from '../../index.js'
 
+import HumanSchema from '../iam/Human.schema.js'
+import PrincipalSchema from '../iam/Principal.schema.js'
 import BaseSchema from '../../primitives/Base.schema.js'
-import HumanSchema from '../../iam/Human.schema.js'
-import RoleSchema from '../../iam/Role.schema.js'
-import GroupSchema from '../../iam/Group.schema.js'
 import ProseSchema from '../../primitives/Prose.schema.js'
 
 const OfferSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'Offer',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/Offer',
 	type: 'object',
 	properties: {
 		description: {
@@ -17,23 +16,23 @@ const OfferSchema = defineSchema({
 			const: 'Offer description',
 		},
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		date_registered: {
-			$ref: '#/definitions/dateString',
+			$ref: '#/$defs/dateString',
 		},
 		date_due: {
-			$ref: '#/definitions/dateString',
+			$ref: '#/$defs/dateString',
 		},
 		company: {
-			$ref: '#/definitions/title',
+			$ref: '#/$defs/title',
 		},
 		recruiter: {
-			$ref: '#/definitions/Human',
+			$ref: '#/$defs/Human',
 		},
 		content: {
-			$ref: '#/definitions/Prose',
+			$ref: '#/$defs/Prose',
 		},
 	},
 	required: [
@@ -45,12 +44,12 @@ const OfferSchema = defineSchema({
 		'content',
 	],
 	additionalProperties: false,
-	definitions: {
+	$defs: {
 		...BaseSchema,
-		Human: HumanSchema,
-		Role: RoleSchema,
-		Group: GroupSchema,
-		Prose: ProseSchema,
+		Human: anonymousSchema(HumanSchema),
+		Principal: anonymousSchema(PrincipalSchema),
+		Prose: anonymousSchema(ProseSchema),
+		principalId: {$ref: '#/$defs/Human/$defs/principalId'},
 	},
 })
 

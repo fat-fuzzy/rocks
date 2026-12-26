@@ -1,61 +1,61 @@
 import {SCHEMA_VERSION} from '../../config/setup.js'
-import {defineSchema} from '../index.js'
+import {defineSchema, anonymousSchema} from '../index.js'
 
 import BaseSchema from '../primitives/Base.schema.js'
 import DocPathSchema from '../primitives/DocPath.schema.js'
 import TagGroupSchema from '../primitives/TagGroup.schema.js'
 
 const FrontmatterBaseSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'FrontmatterBase',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/FrontmatterBase',
 	type: 'object',
 	description:
 		'Metadata that defines the base settings available for Docs that affect doc structure and available UI controls',
 	properties: {
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		seed_type: {
-			$ref: '#/definitions/seedType',
+			$ref: '#/$defs/seedType',
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		path: {
-			$ref: '#/definitions/DocPath',
+			$ref: '#/$defs/DocPath',
 		},
 		languages: {
 			type: 'array',
 			items: {
-				$ref: '#/definitions/docLanguage',
+				$ref: '#/$defs/docLanguage',
 			},
 		},
 		formats: {
 			type: 'array',
 			items: {
-				$ref: '#/definitions/slug',
+				$ref: '#/$defs/slug',
 			},
 		},
 		tags: {
 			type: 'array',
 			items: {
-				$ref: '#/definitions/TagGroup',
+				$ref: '#/$defs/TagGroup',
 			},
 		},
 		settings: {
 			type: 'array',
 			items: {
-				$ref: '#/definitions/TagGroup',
+				$ref: '#/$defs/TagGroup',
 			},
 		},
 	},
 	required: ['schema_version', 'languages', 'formats', 'tags', 'settings'],
 	additionalProperties: false,
-	definitions: {
+	$defs: {
 		...BaseSchema,
-		DocPath: DocPathSchema,
-		TagGroup: TagGroupSchema,
+		DocPath: anonymousSchema(DocPathSchema),
+		TagGroup: anonymousSchema(TagGroupSchema),
 	},
 })
 

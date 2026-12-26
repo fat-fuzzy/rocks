@@ -1,192 +1,236 @@
-// per-schema: 'extend' merges with built-in, 'replace' fully substitutes it
-// key = built-in schema name, value = { file, exportName, $id, mode }
-const SCHEMAS_CONFIG = {
+import {SCHEMAS_ROOT} from './setup.js'
+
+// key = schema name prefix, value = { file, exportName, $id, mode }
+
+const SCHEMAS_PRIMITIVES = {
 	DateStringValue: {
 		file: 'DateStringValue.schema.json',
 		exportName: 'DateStringValueValidationFunction',
-		$id: '#/definitions/DateStringValue',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/DateStringValue`,
 	},
 	LanguageValue: {
 		file: 'LanguageValue.schema.json',
 		exportName: 'LanguageValueValidationFunction',
-		$id: '#/definitions/LanguageValue',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/LanguageValue`,
 	},
 	PathValue: {
 		file: 'PathValue.schema.json',
 		exportName: 'PathValueValidationFunction',
-		$id: '#/definitions/PathValue',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/PathValue`,
 	},
 	SlugValue: {
 		file: 'SlugValue.schema.json',
 		exportName: 'SlugValueValidationFunction',
-		$id: '#/definitions/SlugValue',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/SlugValue`,
 	},
 	UuidValue: {
 		file: 'UuidValue.schema.json',
 		exportName: 'UuidValueValidationFunction',
-		$id: '#/definitions/UuidValue',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/UuidValue`,
+	},
+	// Namespace: {
+	// 	file: 'Namespace.schema.json',
+	// 	exportName: 'NamespaceValidationFunction',
+	// 	$id: `${SCHEMAS_ROOT}/Namespace`, // Comes from @fat-fuzzy validation as-is
+	// },
+	Prose: {
+		file: 'Prose.schema.json',
+		exportName: 'ProseValidationFunction',
+		$id: `${SCHEMAS_ROOT}/Prose`,
 	},
 	Tag: {
 		file: 'Tag.schema.json',
 		exportName: 'TagValidationFunction',
-		$id: '#/definitions/Tag',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Tag`,
 	},
 	TagGroup: {
 		file: 'TagGroup.schema.json',
 		exportName: 'TagGroupValidationFunction',
-		$id: '#/definitions/TagGroup',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/TagGroup`,
 	},
-	Prose: {
-		file: 'Prose.schema.json',
-		exportName: 'ProseValidationFunction',
-		$id: '#/definitions/Prose',
-		mode: 'replace',
+	ExternalEvent: {
+		file: 'ExternalEvent.schema.json',
+		exportName: 'ExternalEventValidationFunction',
+		$id: `${SCHEMAS_ROOT}/ExternalEvent`,
 	},
-	Namespace: {
-		file: 'Namespace.schema.json',
-		exportName: 'NamespaceValidationFunction',
-		$id: '#/definitions/NamespaceSchema', // Comes from @fat-fuzzy validation as-is
-		mode: 'replace',
+	Fingerprint: {
+		file: 'Fingerprint.schema.json',
+		exportName: 'FingerprintValidationFunction',
+		$id: `${SCHEMAS_ROOT}/Fingerprint`,
 	},
+}
+
+const SCHEMAS_DOCUMENT = {
 	DocMeta: {
 		file: 'DocMeta.schema.json',
 		exportName: 'DocMetaValidationFunction',
-		$id: '#/definitions/DocMeta',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/DocMeta`,
 	},
 	DocPath: {
 		file: 'DocPath.schema.json',
 		exportName: 'DocPathValidationFunction',
-		$id: '#/definitions/DocPath',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/DocPath`,
 	},
 	Block: {
 		file: 'Block.schema.json',
 		exportName: 'BlockValidationFunction',
-		$id: '#/definitions/Block',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Block`,
 	},
 	Subsection: {
 		file: 'Subsection.schema.json',
 		exportName: 'SubsectionValidationFunction',
-		$id: '#/definitions/Subsection',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Subsection`,
 	},
 	Section: {
 		file: 'Section.schema.json',
 		exportName: 'SectionValidationFunction',
-		$id: '#/definitions/Section',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Section`,
 	},
 	Doc: {
 		file: 'Doc.schema.json',
 		exportName: 'DocValidationFunction',
-		$id: '#/definitions/Doc',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Doc`,
 	},
 	Preset: {
 		file: 'Preset.schema.json',
 		exportName: 'PresetValidationFunction',
-		$id: '#/definitions/Preset',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Preset`,
 	},
-	Offer: {
-		file: 'Offer.schema.json',
-		exportName: 'OfferValidationFunction',
-		$id: '#/definitions/Offer',
-		mode: 'replace',
-	},
+}
+
+const SCHEMAS_SEAL = {
 	Seal: {
 		file: 'Seal.schema.json',
 		exportName: 'SealValidationFunction',
-		$id: '#/definitions/Seal',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Seal`,
+	},
+	SealedSection: {
+		file: 'SealedSection.schema.json',
+		exportName: 'SealedSectionValidationFunction',
+		$id: `${SCHEMAS_ROOT}/SealedSection`,
+	},
+	SealedSubsection: {
+		file: 'SealedSubsection.schema.json',
+		exportName: 'SealedSubsectionValidationFunction',
+		$id: `${SCHEMAS_ROOT}/SealedSubsection`,
+	},
+	SealedBlock: {
+		file: 'SealedBlock.schema.json',
+		exportName: 'SealedBlockValidationFunction',
+		$id: `${SCHEMAS_ROOT}/SealedBlock`,
+	},
+}
+
+const SCHEMAS_PROCESS = {
+	Offer: {
+		file: 'Offer.schema.json',
+		exportName: 'OfferValidationFunction',
+		$id: `${SCHEMAS_ROOT}/Offer`,
 	},
 	Candidature: {
 		file: 'Candidature.schema.json',
 		exportName: 'CandidatureValidationFunction',
-		$id: '#/definitions/Candidature',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Candidature`,
+	},
+}
+
+const SCHEMAS_IAM = {
+	Grant: {
+		file: 'Grant.schema.json',
+		exportName: 'GrantValidationFunction',
+		$id: `${SCHEMAS_ROOT}/Grant`,
+	},
+	GrantCondition: {
+		file: 'GrantCondition.schema.json',
+		exportName: 'GrantConditionValidationFunction',
+		$id: `${SCHEMAS_ROOT}/GrantCondition`,
+	},
+	Principal: {
+		file: 'Principal.schema.json',
+		exportName: 'PrincipalValidationFunction',
+		$id: `${SCHEMAS_ROOT}/Principal`,
+	},
+	Resource: {
+		file: 'Resource.schema.json',
+		exportName: 'ResourceValidationFunction',
+		$id: `${SCHEMAS_ROOT}/Resource`,
 	},
 	Human: {
 		file: 'Human.schema.json',
 		exportName: 'HumanValidationFunction',
-		$id: '#/definitions/Human',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Human`,
 	},
 	Role: {
 		file: 'Role.schema.json',
 		exportName: 'RoleValidationFunction',
-		$id: '#/definitions/Role',
-		mode: 'replace',
-	},
-	Group: {
-		file: 'Group.schema.json',
-		exportName: 'GroupValidationFunction',
-		$id: '#/definitions/Group',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Role`,
 	},
 	Session: {
 		file: 'Session.schema.json',
 		exportName: 'SessionValidationFunction',
-		$id: '#/definitions/Session',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/Session`,
 	},
-	FormBlock: {
-		file: 'FormBlock.schema.json',
-		exportName: 'FormBlockValidationFunction',
-		$id: '#/definitions/FormBlock',
-		mode: 'replace',
-	},
-	FormSection: {
-		file: 'FormSection.schema.json',
-		exportName: 'FormSectionValidationFunction',
-		$id: '#/definitions/FormSection',
-		mode: 'replace',
-	},
-	FormPreset: {
-		file: 'FormPreset.schema.json',
-		exportName: 'FormPresetValidationFunction',
-		$id: '#/definitions/FormPreset',
-		mode: 'replace',
-	},
-	FormTag: {
-		file: 'FormTag.schema.json',
-		exportName: 'FormTagValidationFunction',
-		$id: '#/definitions/FormTag',
-		mode: 'replace',
-	},
-	FormLanguage: {
-		file: 'FormLanguage.schema.json',
-		exportName: 'FormLanguageValidationFunction',
-		$id: '#/definitions/FormLanguage',
-		mode: 'replace',
-	},
-	FormFormat: {
-		file: 'FormFormat.schema.json',
-		exportName: 'FormFormatValidationFunction',
-		$id: '#/definitions/FormFormat',
-		mode: 'replace',
-	},
+	// Group: {
+	// 	file: 'Group.schema.json',
+	// 	exportName: 'GroupValidationFunction',
+	// 	$id: `${SCHEMAS_ROOT}/Group`,
+	// },
+}
+
+const SCHEMAS_SEED = {
 	FrontmatterBase: {
 		file: 'FrontmatterBase.schema.json',
 		exportName: 'FrontmatterBaseValidationFunction',
-		$id: '#/definitions/FrontmatterBase',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/FrontmatterBase`,
 	},
 	FrontmatterStructure: {
 		file: 'FrontmatterStructure.schema.json',
 		exportName: 'FrontmatterStructureValidationFunction',
-		$id: '#/definitions/FrontmatterStructure',
-		mode: 'replace',
+		$id: `${SCHEMAS_ROOT}/FrontmatterStructure`,
 	},
+}
+
+const SCHEMAS_FORM = {
+	FormBlock: {
+		file: 'FormBlock.schema.json',
+		exportName: 'FormBlockValidationFunction',
+		$id: `${SCHEMAS_ROOT}/FormBlock`,
+	},
+	FormSection: {
+		file: 'FormSection.schema.json',
+		exportName: 'FormSectionValidationFunction',
+		$id: `${SCHEMAS_ROOT}/FormSection`,
+	},
+	FormPreset: {
+		file: 'FormPreset.schema.json',
+		exportName: 'FormPresetValidationFunction',
+		$id: `${SCHEMAS_ROOT}/FormPreset`,
+	},
+	FormTag: {
+		file: 'FormTag.schema.json',
+		exportName: 'FormTagValidationFunction',
+		$id: `${SCHEMAS_ROOT}/FormTag`,
+	},
+	FormLanguage: {
+		file: 'FormLanguage.schema.json',
+		exportName: 'FormLanguageValidationFunction',
+		$id: `${SCHEMAS_ROOT}/FormLanguage`,
+	},
+	FormFormat: {
+		file: 'FormFormat.schema.json',
+		exportName: 'FormFormatValidationFunction',
+		$id: `${SCHEMAS_ROOT}/FormFormat`,
+	},
+}
+
+const SCHEMAS_CONFIG = {
+	...SCHEMAS_PRIMITIVES,
+	...SCHEMAS_DOCUMENT,
+	...SCHEMAS_SEAL,
+	...SCHEMAS_PROCESS,
+	...SCHEMAS_IAM,
+	...SCHEMAS_SEED,
+	...SCHEMAS_FORM,
 }
 
 export default SCHEMAS_CONFIG

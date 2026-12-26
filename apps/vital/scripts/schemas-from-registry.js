@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {SCHEMAS_ROOT} from '../src/config/setup.js'
 import BaseSchema from '../src/schemas/primitives/Base.schema.js'
 
 // Resolve relative to this script file
@@ -13,13 +14,13 @@ export async function generatedAjvSchemas(registry) {
 	const schemas = Object.values(registry).flatMap((group) =>
 		Object.entries(group).map(([name, {schema}]) => [
 			name,
-			{
+			schema && {
 				...schema,
-				$id: schema?.$id?.startsWith('#/definitions/')
-					? schema?.$id
-					: `#/definitions/${name}`, // ensure $id present with '#/definitions/' prefix
+				$id: schema.$id?.startsWith(SCHEMAS_ROOT)
+					? schema.$id
+					: `${SCHEMAS_ROOT}/${name}`, // ensure $id present with SCHEMAS_ROOT prefix
 				type: 'object',
-				$schema: 'http://json-schema.org/draft-07/schema#',
+				$schema: 'https://json-schema.org/draft/2020-12/schema',
 				definitions: BaseSchema,
 			},
 		]),

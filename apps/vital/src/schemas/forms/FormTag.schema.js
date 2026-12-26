@@ -4,8 +4,8 @@ import {defineSchema} from '../index.js'
 import FormBaseSchema from '../primitives/FormBase.schema.js'
 
 const FormTagSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'FormTag',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/FormTag',
 	type: 'object',
 	properties: {
 		description: {
@@ -13,11 +13,11 @@ const FormTagSchema = defineSchema({
 			const: 'Validation schema for Tag create/update form',
 		},
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		name: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		group: {
 			type: 'string',
@@ -28,7 +28,7 @@ const FormTagSchema = defineSchema({
 			maxLength: 64,
 		},
 		groupTitle: {
-			$ref: '#/definitions/title',
+			$ref: '#/$defs/title',
 		},
 		type: {
 			type: 'string',
@@ -37,7 +37,9 @@ const FormTagSchema = defineSchema({
 	},
 	required: ['name', 'group'],
 	additionalProperties: false,
-	definitions: FormBaseSchema,
+	$defs: {
+		...FormBaseSchema,
+	},
 })
 
 export default FormTagSchema

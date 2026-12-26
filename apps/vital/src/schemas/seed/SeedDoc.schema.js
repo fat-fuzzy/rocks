@@ -1,53 +1,47 @@
 import {SCHEMA_VERSION} from '../../config/setup.js'
-import {defineSchema} from '../index.js'
+import {defineSchema, anonymousSchema} from '../index.js'
 
 import BaseSchema from '../primitives/Base.schema.js'
-import ProseSchema from '../primitives/Prose.schema.js'
-import DocPathSchema from '../primitives/DocPath.schema.js'
-import BlockSchema from '../domain/document/Block.schema.js'
 import SeedSectionSchema from './SeedSection.schema.js'
-import SeedMetaSchema from './SeedMeta.schema.js'
-import SeedBlockSchema from './SeedBlock.schema.js'
 
 const SeedDocSchema = defineSchema({
-	$schema: 'http://json-schema.org/draft-07/schema#',
-	$id: 'SeedDoc',
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/SeedDoc',
 	type: 'object',
 	description: 'Markdown Docs parsed and ready for initial app data seed',
 	properties: {
 		schema_version: {
-			$ref: '#/definitions/schemaVersion',
+			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
 		seed_type: {
-			$ref: '#/definitions/seedType',
+			$ref: '#/$defs/seedType',
 		},
 		language: {
-			$ref: '#/definitions/docLanguage',
+			$ref: '#/$defs/docLanguage',
 		},
 		format: {
-			$ref: '#/definitions/slug',
+			$ref: '#/$defs/slug',
 		},
 		sections: {
 			type: 'array',
 			items: {
 				type: 'array',
 				items: {
-					$ref: '#/definitions/SeedSection',
+					$ref: '#/$defs/SeedSection',
 				},
 			},
 		},
 	},
-	required: ['language', 'format', 'sections'],
+	required: ['schema_version', 'language', 'format', 'sections'],
 	additionalProperties: false,
-	definitions: {
+	$defs: {
 		...BaseSchema,
-		SeedMeta: SeedMetaSchema,
-		DocPath: DocPathSchema,
-		SeedSection: SeedSectionSchema,
-		SeedBlock: SeedBlockSchema,
-		Prose: ProseSchema,
-		Block: BlockSchema,
+		SeedSection: anonymousSchema(SeedSectionSchema),
+		DocPath: {$ref: '#/$defs/SeedSection/$defs/DocPath'},
+		SeedMeta: {$ref: '#/$defs/SeedSection/$defs/SeedMeta'},
+		Prose: {$ref: '#/$defs/SeedSection/$defs/Prose'},
+		SeedBlock: {$ref: '#/$defs/SeedSection/$defs/SeedMeta/$defs/SeedBlock'},
 	},
 })
 

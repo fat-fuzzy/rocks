@@ -1,23 +1,30 @@
 import {defineSchema} from '../index.js'
 
+import BaseSchema from '../primitives/Base.schema.js'
+
 const ExternalEventSchema = defineSchema({
+	$schema: 'https://json-schema.org/draft/2020-12/schema',
+	$id: 'https://fat-fuzzy.rocks/schemas/ExternalEvent',
 	type: 'object',
 	properties: {
 		type: {
-			$ref: '#/definitions/eventType',
+			$ref: '#/$defs/eventType',
 		},
 		date_event: {
-			$ref: '#/definitions/dateString',
+			$ref: '#/$defs/dateString',
 		},
 		note: {
-			$ref: '#/definitions/text',
+			$ref: '#/$defs/text',
 		},
 		seal_id: {
-			$ref: '#/definitions/uuid',
+			$ref: '#/$defs/uuid',
 		}, // optional link to a seal
 	},
 	required: ['type', 'date_event'],
 	additionalProperties: false,
+	$defs: {
+		...BaseSchema,
+	},
 })
 
 export default ExternalEventSchema
