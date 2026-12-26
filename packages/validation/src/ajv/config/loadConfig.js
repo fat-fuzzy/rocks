@@ -28,7 +28,7 @@ import {ValidateFatFuzzyConfig} from './validate.config.mjs'
  * @typedef {Object} SchemaEntry
  * @property {string}             file        - Resolved absolute path to schema file
  * @property {string}             exportName  - e.g. 'MyFormValidationFunction'
- * @property {string}             $id         - e.g. '#/definitions/MyFormSchema'
+ * @property {string}             $id         - e.g. 'https://example.com/schemas/MyFormSchema'
  */
 
 /**

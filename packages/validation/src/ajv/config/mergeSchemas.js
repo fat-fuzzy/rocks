@@ -8,7 +8,7 @@
  * Result:
  *   - schemas[]   → passed to `new Ajv({ schemas: [...] })`
  *   - exportMap   → passed to `standaloneCode(ajv, exportMap)`
- *                   e.g. { SignUpValidationFunction: '#/definitions/SignUpSchema' }
+ *                   e.g. { SignUpValidationFunction: 'https://example.com/schemas/SignUpSchema' }
  */
 
 import fs from 'fs'
@@ -127,11 +127,11 @@ export async function mergeSchemas(validationConfig) {
 			const consumerSchema = await loadConsumerSchema(entry.file)
 
 			if (byId[entry.$id]) {
-				throw Error(`Schema with $id ${entry.$id} already exists`)
+				throw Error(`mergeSchemas: Schema with $id ${entry.$id} already exists`)
 			} else {
 				if (consumerSchema.$id !== entry.$id) {
 					throw Error(
-						`fat-fuzzy.config.js $id for ${name} does not match schema $id`,
+						`mergeSchemas: fat-fuzzy.config.js $id for ${name} does not match schema $id`,
 					)
 				}
 				// Brand-new schema (no built-in with this name)

@@ -197,7 +197,7 @@ describe('mergeSchemas', async () => {
 			const {message} = error as Error
 
 			expect(message).toBe(
-				'Schema with $id https://fat-fuzzy.rocks/schemas/Form already exists',
+				'mergeSchemas: Schema with $id https://fat-fuzzy.rocks/schemas/Form already exists',
 			)
 		}
 	})
@@ -235,7 +235,7 @@ describe('mergeSchemas', async () => {
 			const {message} = error as Error
 
 			expect(message).toBe(
-				'fat-fuzzy.config.js $id for MyForm does not match schema $id',
+				'mergeSchemas: fat-fuzzy.config.js $id for MyForm does not match schema $id',
 			)
 		}
 	})

@@ -15,11 +15,11 @@ import {modulePath, hashFilePath} from '../../utils/paths.js'
 const require = createRequire(import.meta.url)
 const standaloneCode = require('ajv/dist/standalone')
 
-// For ESM, the export name needs to be a valid export name, it can not be `export const #/definitions/Foo = ...;` so we
+// For ESM, the export name needs to be a valid export name, it can not be `export const https://example.com/schemas/Foo = ...;` so we
 // need to provide a mapping between a valid name and the $id field. Below will generate
 // `export const Foo = ...;export const Bar = ...;`
-// This mapping would not have been needed if the `$ids` was just `Bar` and `Foo` instead of `#/definitions/Foo`
-// and `#/definitions/Bar` respectfully
+// This mapping would not have been needed if the `$ids` was just `Bar` and `Foo` instead of `https://example.com/schemas/Foo`
+// and `https://example.com/schemas/Bar` respectfully
 
 const SIG_OPTIONS = {
 	gpg: false,

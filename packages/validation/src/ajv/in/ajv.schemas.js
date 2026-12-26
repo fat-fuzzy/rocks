@@ -20,8 +20,14 @@ import {
 const {L10nFormatter} = fatFuzzyIntl
 const messages = new L10nFormatter('en')
 
+/**
+ * Use this function to avoid collision of $ids in cases when a standalone schema is also used as a nested schema. Apply the function at nesting point, inside a parent schema's `$defs` declarations
+ * @param {schema} schema
+ * @returns schema stripped of $id & $schema properties
+ */
 // eslint-disable-next-line
-const anonymous = ({$id, $schema, ...rest}) => rest
+const anonymousSchema = ({$id, $schema, ...rest}) => rest
+
 /**
  * Common Schemas for form inputs.
  * Adjust as necessary for your form.
@@ -285,7 +291,7 @@ export const RouteSchema = {
 		},
 	},
 	$defs: {
-		RouteParam: anonymous(RouteParamSchema),
+		RouteParam: anonymousSchema(RouteParamSchema),
 	},
 }
 
@@ -324,7 +330,7 @@ export const NamespaceSchema = {
 		},
 	},
 	$defs: {
-		Route: anonymous(RouteSchema),
-		RouteParam: anonymous(RouteParamSchema),
+		Route: anonymousSchema(RouteSchema),
+		RouteParam: anonymousSchema(RouteParamSchema),
 	},
 }
