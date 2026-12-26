@@ -1,15 +1,15 @@
 import fatFuzzyIntl from '@fat-fuzzy/intl'
 import {schemas} from '@fat-fuzzy/validation'
 
+export const {BaseSchema, SCHEMA_ROOT} = schemas
+
 const {L10nFormatter} = fatFuzzyIntl
 const messages = new L10nFormatter('en')
 
-/**
- * Validation schema for the form: TestForm
- */
 const schemaTestForm = {
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/TestForm',
+	$id: `${SCHEMA_ROOT}/TestForm`,
+	description: 'Validation schema for the form: TestForm',
 	type: 'object',
 	properties: {
 		name: {$ref: '#/$defs/text'},
@@ -32,7 +32,7 @@ const schemaTestForm = {
 		checkbox_group: {$ref: '#/$defs/checkbox_group'},
 	},
 	required: ['name', 'email', 'password'],
-	$defs: schemas.BaseSchema,
+	$defs: BaseSchema,
 }
 
 export default schemaTestForm

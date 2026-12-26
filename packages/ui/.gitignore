@@ -19,3 +19,13 @@ tests/e2e/test-results
 __screenshots__
 html
 .vitest-attachments
+
+# Generated
+src/lib/generated/diagrams
+src/lib/generated/types
+src/lib/generated/ajv/schemas
+src/lib/generated/routing
+src/lib/generated/ajv/validation/validate.ajv.mjs
+!src/lib/generated/ajv/validation/validate.ajv.mjs.hash
+
+ajv/out
