@@ -1,12 +1,11 @@
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
 
-import BlockSchema from './Block.schema.js'
-
 const SubsectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Subsection',
+	$id: `${SCHEMA_ROOT}/Subsection`,
 	type: 'object',
 	properties: {
 		name: {
@@ -21,7 +20,7 @@ const SubsectionSchema = defineSchema({
 		blocks: {
 			type: 'array',
 			items: {
-				$ref: '#/$defs/Block',
+				$ref: `${SCHEMA_ROOT}/Block`,
 			},
 		},
 	},
@@ -29,8 +28,7 @@ const SubsectionSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		Block: anonymousSchema(BlockSchema),
-		Prose: {$ref: '#/$defs/Block/$defs/Prose'},
+		Prose: {$ref: `${SCHEMA_ROOT}/Prose`},
 	},
 })
 

@@ -1,16 +1,11 @@
-import {SCHEMA_VERSION} from '../../../config/setup.js'
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
 
-import PrincipalSchema from './Principal.schema.js'
-import ResourceSchema from './Resource.schema.js'
-import RoleSchema from './Role.schema.js'
-import GrantConditionSchema from './GrantCondition.schema.js'
-
 const GrantSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Grant',
+	$id: `${SCHEMA_ROOT}/Grant`,
 	type: 'object',
 	properties: {
 		schema_version: {
@@ -69,17 +64,21 @@ const GrantSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		grantId: {$ref: '#/$defs/uuid'},
-		Principal: anonymousSchema(PrincipalSchema),
-		Role: anonymousSchema(RoleSchema),
-		Resource: anonymousSchema(ResourceSchema),
-		GrantCondition: anonymousSchema(GrantConditionSchema),
-		conditionId: {
-			$ref: '#/$defs/GrantCondition/$defs/conditionId',
+		grantId: {
+			$ref: `${SCHEMA_ROOT}/Grant#/$defs/uuid`,
 		},
-		principalId: {$ref: '#/$defs/Principal/$defs/principalId'},
-		resourceId: {$ref: '#/$defs/Resource/$defs/resourceId'},
-		roleId: {$ref: '#/$defs/Role/$defs/roleId'},
+		principalId: {
+			$ref: `${SCHEMA_ROOT}/Principal#/$defs/principalId`,
+		},
+		roleId: {
+			$ref: `${SCHEMA_ROOT}/Role#/$defs/roleId`,
+		},
+		resourceId: {
+			$ref: `${SCHEMA_ROOT}/Resource#/$defs/resourceId`,
+		},
+		conditionId: {
+			$ref: `${SCHEMA_ROOT}/GrantCondition#/$defs/conditionId`,
+		},
 	},
 })
 

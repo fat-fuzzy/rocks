@@ -1,12 +1,11 @@
-import {SCHEMA_VERSION} from '../../../config/setup.js'
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
-import SealedSectionSchema from './SealedSection.schema.js'
 
 const SealedDocSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/SealedDoc',
+	$id: `${SCHEMA_ROOT}/SealedDoc`,
 	type: 'object',
 	properties: {
 		description: {
@@ -35,7 +34,7 @@ const SealedDocSchema = defineSchema({
 		sections: {
 			type: 'array',
 			items: {
-				$ref: '#/$defs/SealedSection',
+				$ref: `${SCHEMA_ROOT}/SealedSection`,
 			},
 		},
 	},
@@ -51,13 +50,6 @@ const SealedDocSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		SealedSection: anonymousSchema(SealedSectionSchema),
-		Prose: {$ref: '#/$defs/SealedSection/$defs/Prose'},
-		SealedSubsection: {$ref: '#/$defs/SealedSection/$defs/SealedSubsection'},
-		SealedBlock: {
-			$ref: '#/$defs/SealedSection/$defs/SealedSubsection/$defs/SealedBlock',
-		},
-		Fingerprint: {$ref: '#/$defs/SealedSection/$defs/Fingerprint'},
 	},
 })
 

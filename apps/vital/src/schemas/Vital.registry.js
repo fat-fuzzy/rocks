@@ -5,7 +5,6 @@ import PathValueSchema from './primitives/values/PathValue.schema.js'
 import SlugValueSchema from './primitives/values/SlugValue.schema.js'
 import UuidValueSchema from './primitives/values/UuidValue.schema.js'
 
-import ExternalEventSchema from './primitives/ExternalEvent.schema.js'
 import FingerprintSchema from './primitives/Fingerprint.schema.js'
 import NamespaceSchema from './primitives/Namespace.schema.js'
 import TagSchema from './primitives/Tag.schema.js'
@@ -20,8 +19,9 @@ import SectionSchema from './domain/document/Section.schema.js'
 import BlockSchema from './domain/document/Block.schema.js'
 import PresetSchema from './domain/document/Preset.schema.js'
 
-import CandidatureSchema from './domain/process/Candidature.schema.js'
-import OfferSchema from './domain/process/Offer.schema.js'
+import TimelineSchema from './domain/process/Timeline.schema.js'
+import InternalEventSchema from './domain/process/InternalEvent.schema.js'
+import ExternalEventSchema from './domain/process/ExternalEvent.schema.js'
 
 import SealedDocSchema from './domain/seal/SealedDoc.schema.js'
 import SealedSectionSchema from './domain/seal/SealedSection.schema.js'
@@ -45,7 +45,9 @@ import FormFormatSchema from './forms/FormFormat.schema.js'
 
 import FrontmatterBaseSchema from './seed/FrontmatterBase.schema.js'
 import FrontmatterStructureSchema from './seed/FrontmatterStructure.schema.js'
+
 import SeedBlockSchema from './seed/SeedBlock.schema.js'
+import SeedMetaSchema from './seed/SeedMeta.schema.js'
 import SeedSectionSchema from './seed/SeedSection.schema.js'
 import SeedDocSchema from './seed/SeedDoc.schema.js'
 
@@ -134,6 +136,11 @@ export const schemas = {
 			version: getVersion(SeedDocSchema),
 			isRoot: false,
 		},
+		SeedMeta: {
+			schema: SeedMetaSchema,
+			version: getVersion(SeedDocSchema),
+			isRoot: false,
+		},
 		SeedSection: {
 			schema: SeedSectionSchema,
 			version: getVersion(SeedDocSchema),
@@ -205,14 +212,14 @@ export const schemas = {
 		},
 	},
 	process: {
-		Candidature: {
-			schema: CandidatureSchema,
-			version: getVersion(CandidatureSchema),
+		Timeline: {
+			schema: TimelineSchema,
+			version: getVersion(TimelineSchema),
 			isRoot: true,
 		},
-		Offer: {
-			schema: OfferSchema,
-			version: getVersion(OfferSchema),
+		InternalEvent: {
+			schema: InternalEventSchema,
+			version: getVersion(InternalEventSchema),
 			isRoot: true,
 		},
 	},

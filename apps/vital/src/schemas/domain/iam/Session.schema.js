@@ -1,13 +1,11 @@
-import {SCHEMA_VERSION} from '../../../config/setup.js'
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
 
-import PrincipalSchema from './Principal.schema.js'
-
 const SessionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Session',
+	$id: `${SCHEMA_ROOT}/Session`,
 	type: 'object',
 	properties: {
 		schema_version: {
@@ -15,7 +13,7 @@ const SessionSchema = defineSchema({
 			const: SCHEMA_VERSION,
 		},
 		id: {
-			$ref: '#/$defs/uuid',
+			$ref: '#/$defs/sessionId',
 		},
 		subject_id: {
 			$ref: '#/$defs/principalId',
@@ -44,8 +42,12 @@ const SessionSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		Principal: anonymousSchema(PrincipalSchema),
-		principalId: {$ref: '#/$defs/Principal/$defs/principalId'},
+		sessionId: {
+			$ref: `#/$defs/uuid`,
+		},
+		principalId: {
+			$ref: `${SCHEMA_ROOT}/Principal#/$defs/principalId`,
+		},
 	},
 })
 

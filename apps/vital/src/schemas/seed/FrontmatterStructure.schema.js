@@ -1,12 +1,11 @@
-import {SCHEMA_VERSION} from '../../config/setup.js'
-import {defineSchema, anonymousSchema} from '../index.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
+import {defineSchema} from '../index.js'
 
 import BaseSchema from '../primitives/Base.schema.js'
-import DocPathSchema from '../primitives/DocPath.schema.js'
 
 const FrontmatterStructureSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/FrontmatterStructure',
+	$id: `${SCHEMA_ROOT}/FrontmatterStructure`,
 	type: 'object',
 	description:
 		'Metadata that defines initial Doc seed structures for settings combinations',
@@ -22,13 +21,15 @@ const FrontmatterStructureSchema = defineSchema({
 			$ref: '#/$defs/slug',
 		},
 		path: {
-			$ref: '#/$defs/DocPath',
+			$ref: `${SCHEMA_ROOT}/DocPath`,
 		},
 		format: {
 			$ref: '#/$defs/slug',
 		},
 		sections: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
 				$ref: '#/$defs/slug',
 			},
@@ -45,7 +46,6 @@ const FrontmatterStructureSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		DocPath: anonymousSchema(DocPathSchema),
 	},
 })
 

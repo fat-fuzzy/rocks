@@ -1,10 +1,11 @@
+import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
 
 const RoleSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Role',
+	$id: `${SCHEMA_ROOT}/Role`,
 	type: 'object',
 	properties: {
 		id: {

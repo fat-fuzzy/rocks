@@ -1,11 +1,11 @@
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
-import ProseSchema from '../../primitives/Prose.schema.js'
 
 const BlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Block',
+	$id: `${SCHEMA_ROOT}/Block`,
 	type: 'object',
 	properties: {
 		content_type: {
@@ -24,7 +24,7 @@ const BlockSchema = defineSchema({
 			$ref: '#/$defs/rank',
 		},
 		content: {
-			$ref: '#/$defs/Prose',
+			$ref: `${SCHEMA_ROOT}/Prose`,
 		},
 		tags: {
 			type: 'array',
@@ -48,7 +48,6 @@ const BlockSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		Prose: anonymousSchema(ProseSchema),
 	},
 })
 

@@ -1,11 +1,11 @@
-import {SCHEMA_VERSION} from '../../../config/setup.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
 
 const PrincipalSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Principal',
+	$id: `${SCHEMA_ROOT}/Principal`,
 	type: 'object',
 	properties: {
 		schema_version: {
@@ -26,11 +26,12 @@ const PrincipalSchema = defineSchema({
 		},
 	},
 	required: ['schema_version', 'id', 'kind', 'date_created'],
-	additionalProperties: false,
 	unevaluatedProperties: false,
 	$defs: {
 		...BaseSchema,
-		principalId: {$ref: '#/$defs/uuid'},
+		principalId: {
+			$ref: '#/$defs/uuid',
+		},
 	},
 })
 

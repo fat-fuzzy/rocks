@@ -1,12 +1,11 @@
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
 
-import PrincipalSchema from './Principal.schema.js'
-
 const HumanSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Human',
+	$id: `${SCHEMA_ROOT}/Human`,
 	type: 'object',
 	properties: {
 		id: {
@@ -27,8 +26,9 @@ const HumanSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		Principal: anonymousSchema(PrincipalSchema),
-		principalId: {$ref: '#/$defs/Principal/$defs/principalId'},
+		principalId: {
+			$ref: `${SCHEMA_ROOT}/Principal#/$defs/principalId`,
+		},
 	},
 })
 

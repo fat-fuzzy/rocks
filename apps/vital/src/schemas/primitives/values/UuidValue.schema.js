@@ -1,10 +1,11 @@
+import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../Base.schema.js'
 
 const UuidValueSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/UuidValue',
+	$id: `${SCHEMA_ROOT}/UuidValue`,
 	type: 'object',
 	properties: {
 		description: {

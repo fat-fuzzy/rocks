@@ -1,10 +1,11 @@
+import {SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
 import BaseSchema from './Base.schema.js'
 
 const TagGroupSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/TagGroup',
+	$id: `${SCHEMA_ROOT}/TagGroup`,
 	type: 'object',
 	properties: {
 		name: {$ref: '#/$defs/slug'},
@@ -15,10 +16,14 @@ const TagGroupSchema = defineSchema({
 		},
 		items: {
 			type: 'array',
-			items: {$ref: '#/$defs/slug'},
+			uniqueItems: true,
+			default: [],
+			items: {
+				$ref: `${SCHEMA_ROOT}/Tag`,
+			},
 		},
 	},
-	required: ['name', 'title', 'items'],
+	required: ['name', 'title'],
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,

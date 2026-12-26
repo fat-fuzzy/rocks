@@ -1,10 +1,11 @@
+import {SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
 import BaseSchema from './Base.schema.js'
 
 const FingerprintSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Fingerprint',
+	$id: `${SCHEMA_ROOT}/Fingerprint`,
 	type: 'object',
 	properties: {
 		algorithm: {

@@ -1,12 +1,11 @@
-import {SCHEMA_VERSION} from '../../config/setup.js'
-import {defineSchema, anonymousSchema} from '../index.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
+import {defineSchema} from '../index.js'
 
 import BaseSchema from '../primitives/Base.schema.js'
-import SeedSectionSchema from './SeedSection.schema.js'
 
 const SeedDocSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/SeedDoc',
+	$id: `${SCHEMA_ROOT}/SeedDoc`,
 	type: 'object',
 	description: 'Markdown Docs parsed and ready for initial app data seed',
 	properties: {
@@ -28,7 +27,7 @@ const SeedDocSchema = defineSchema({
 			items: {
 				type: 'array',
 				items: {
-					$ref: '#/$defs/SeedSection',
+					$ref: `${SCHEMA_ROOT}/SeedSection`,
 				},
 			},
 		},
@@ -37,11 +36,6 @@ const SeedDocSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		SeedSection: anonymousSchema(SeedSectionSchema),
-		DocPath: {$ref: '#/$defs/SeedSection/$defs/DocPath'},
-		SeedMeta: {$ref: '#/$defs/SeedSection/$defs/SeedMeta'},
-		Prose: {$ref: '#/$defs/SeedSection/$defs/Prose'},
-		SeedBlock: {$ref: '#/$defs/SeedSection/$defs/SeedMeta/$defs/SeedBlock'},
 	},
 })
 

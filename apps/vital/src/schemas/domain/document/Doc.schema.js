@@ -1,16 +1,12 @@
-import {SCHEMA_VERSION} from '../../../config/setup.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
-import DocPathSchema from '../../primitives/DocPath.schema.js'
-import DocMetaSchema from '../../primitives/DocMeta.schema.js'
-
-import SectionSchema from './Section.schema.js'
 
 const DocSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Doc',
+	$id: `${SCHEMA_ROOT}/Doc`,
 	type: 'object',
 	properties: {
 		description: {
@@ -25,15 +21,15 @@ const DocSchema = defineSchema({
 			$ref: '#/$defs/uuid', // FIXME: resourceId
 		},
 		meta: {
-			$ref: '#/$defs/DocMeta',
+			$ref: `${SCHEMA_ROOT}/DocMeta`,
 		},
 		path: {
-			$ref: '#/$defs/DocPath',
+			$ref: `${SCHEMA_ROOT}/DocPath`,
 		},
 		sections: {
 			type: 'array',
 			items: {
-				$ref: '#/$defs/Section',
+				$ref: `${SCHEMA_ROOT}/Section`,
 			},
 		},
 	},
@@ -41,12 +37,15 @@ const DocSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		DocMeta: anonymousSchema(DocMetaSchema),
-		DocPath: anonymousSchema(DocPathSchema),
-		Section: anonymousSchema(SectionSchema),
-		Prose: {$ref: '#/$defs/Section/$defs/Prose'},
-		Subsection: {$ref: '#/$defs/Section/$defs/Subsection'},
-		Block: {$ref: '#/$defs/Section/$defs/Subsection/$defs/Block'},
+		Prose: {
+			$ref: `${SCHEMA_ROOT}/Prose`,
+		},
+		Subsection: {
+			$ref: `${SCHEMA_ROOT}/Subsection`,
+		},
+		Block: {
+			$ref: `${SCHEMA_ROOT}/Block`,
+		},
 	},
 })
 

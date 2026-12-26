@@ -1,4 +1,4 @@
-import {SCHEMA_VERSION} from '../../../config/setup.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema, anonymousSchema} from '../../index.js'
 
 import HumanSchema from '../iam/Human.schema.js'
@@ -6,14 +6,14 @@ import PrincipalSchema from '../iam/Principal.schema.js'
 import BaseSchema from '../../primitives/Base.schema.js'
 import ProseSchema from '../../primitives/Prose.schema.js'
 
-const OfferSchema = defineSchema({
+const InternalEventSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Offer',
+	$id: `${SCHEMA_ROOT}/InternalEvent`,
 	type: 'object',
 	properties: {
 		description: {
 			type: 'string',
-			const: 'Offer description',
+			const: 'InternalEvent description',
 		},
 		schema_version: {
 			$ref: '#/$defs/schemaVersion',
@@ -53,4 +53,4 @@ const OfferSchema = defineSchema({
 	},
 })
 
-export default OfferSchema
+export default InternalEventSchema

@@ -1,11 +1,11 @@
-import {defineSchema, anonymousSchema} from '../index.js'
+import {SCHEMA_ROOT} from '../../config/setup.js'
+import {defineSchema} from '../index.js'
 
 import BaseSchema from '../primitives/Base.schema.js'
-import SeedBlockSchema from './SeedBlock.schema.js'
 
 const SeedMetaSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/SeedMeta',
+	$id: `${SCHEMA_ROOT}/SeedMeta`,
 	type: 'object',
 	properties: {
 		id: {
@@ -38,7 +38,7 @@ const SeedMetaSchema = defineSchema({
 		blocks: {
 			type: 'array',
 			items: {
-				$ref: '#/$defs/SeedBlock',
+				$ref: `${SCHEMA_ROOT}/SeedBlock`,
 			},
 		},
 	},
@@ -46,7 +46,6 @@ const SeedMetaSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		SeedBlock: anonymousSchema(SeedBlockSchema),
 	},
 })
 

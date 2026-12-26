@@ -1,12 +1,11 @@
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
 
-import PrincipalSchema from './Principal.schema.js'
-
 const ResourceSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/Resource',
+	$id: `${SCHEMA_ROOT}/Resource`,
 	type: 'object',
 	properties: {
 		id: {
@@ -48,8 +47,9 @@ const ResourceSchema = defineSchema({
 	$defs: {
 		...BaseSchema,
 		resourceId: {$ref: '#/$defs/uuid'},
-		Principal: anonymousSchema(PrincipalSchema),
-		principalId: {$ref: '#/$defs/Principal/$defs/principalId'},
+		principalId: {
+			$ref: `${SCHEMA_ROOT}/Principal#/$defs/principalId`,
+		},
 	},
 })
 

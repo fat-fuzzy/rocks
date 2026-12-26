@@ -10,6 +10,14 @@ import {buildTypeSchemas} from './schemas-from-registry.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const outDir = path.resolve(__dirname, '../src/lib/generated/types')
 
+const schemasById = new Map(
+	Object.values(schemas)
+		.flatMap((group) => Object.values(group))
+		.map((entry) => entry.schema)
+		.filter(Boolean)
+		.map((schema) => [schema.$id, schema]),
+)
+
 const compileOptions = {
 	unreachableDefinitions: false,
 	$refOptions: {
@@ -17,11 +25,18 @@ const compileOptions = {
 			circular: false,
 		},
 		resolve: {
-			file: {
-				// tell the ref parser where to resolve relative $refs from
+			file: false, // all refs are absolute ids now
+			http: {
 				read: (file) => {
-					const filePath = path.resolve(__dirname, file.url)
-					return fs.readFileSync(filePath, 'utf-8')
+					const id = file.url.split('#')[0]
+					const schema = schemasById.get(id)
+
+					if (!schema) {
+						throw new Error(`No local schema for $ref: ${file.url}`)
+					}
+
+					// return a copy: ref-parser mutates what it is given
+					return structuredClone(schema)
 				},
 			},
 		},
@@ -56,10 +71,9 @@ async function generateTypes(schemas) {
 	const typeSchemas = buildTypeSchemas(schemas)
 	verifySchemas(typeSchemas)
 
-	// 2. Compile each root schema independently
-
 	fs.mkdirSync(outDir, {recursive: true})
 
+	// 2. Compile each root schema independently
 	for (const item of typeSchemas) {
 		const {schema, name} = item
 		const ts = await compile(schema, name, compileOptions)

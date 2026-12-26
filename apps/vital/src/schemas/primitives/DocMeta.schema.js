@@ -1,10 +1,11 @@
+import {SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
 import BaseSchema from './Base.schema.js'
 
 const DocMetaSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/DocMeta',
+	$id: `${SCHEMA_ROOT}/DocMeta`,
 	type: 'object',
 	properties: {
 		label: {

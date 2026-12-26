@@ -1,10 +1,11 @@
-import {defineSchema} from '../index.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
+import BaseSchema from '../../primitives/Base.schema.js'
 
 const ExternalEventSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/ExternalEvent',
+	$id: `${SCHEMA_ROOT}/ExternalEvent`,
 	type: 'object',
 	properties: {
 		type: {

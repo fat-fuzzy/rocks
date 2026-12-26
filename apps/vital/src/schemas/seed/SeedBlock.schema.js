@@ -1,11 +1,11 @@
-import {defineSchema, anonymousSchema} from '../index.js'
+import {SCHEMA_ROOT} from '../../config/setup.js'
+import {defineSchema} from '../index.js'
 
 import BaseSchema from '../primitives/Base.schema.js'
-import ProseSchema from '../primitives/Prose.schema.js'
 
 const SeedBlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/SeedBlock',
+	$id: `${SCHEMA_ROOT}/SeedBlock`,
 	type: 'object',
 	description:
 		'Human-readable doc in markdown with front matter. Aim: to remain human-readable while seeding tiptap editors.',
@@ -15,7 +15,7 @@ const SeedBlockSchema = defineSchema({
 			$ref: '#/$defs/slug',
 		},
 		content: {
-			$ref: '#/$defs/Prose',
+			$ref: `${SCHEMA_ROOT}/Prose`,
 		},
 		tags: {
 			type: 'array',
@@ -28,7 +28,6 @@ const SeedBlockSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		Prose: anonymousSchema(ProseSchema),
 	},
 })
 

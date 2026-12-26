@@ -1,12 +1,11 @@
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
-import ProseSchema from '../../primitives/Prose.schema.js'
-import FingerprintSchema from '../../primitives/Fingerprint.schema.js'
 
 const SealedBlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/SealedBlock',
+	$id: `${SCHEMA_ROOT}/SealedBlock`,
 	type: 'object',
 	properties: {
 		source_block_id: {
@@ -16,10 +15,10 @@ const SealedBlockSchema = defineSchema({
 			$ref: '#/$defs/slug',
 		},
 		content: {
-			$ref: '#/$defs/Prose',
+			$ref: `${SCHEMA_ROOT}/Prose`,
 		},
 		fingerprint: {
-			$ref: '#/$defs/Fingerprint',
+			$ref: `${SCHEMA_ROOT}/Fingerprint`,
 		},
 	},
 	required: [
@@ -32,8 +31,6 @@ const SealedBlockSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		Prose: anonymousSchema(ProseSchema),
-		Fingerprint: anonymousSchema(FingerprintSchema),
 	},
 })
 

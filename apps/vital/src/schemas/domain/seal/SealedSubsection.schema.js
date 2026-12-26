@@ -1,11 +1,11 @@
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../../primitives/Base.schema.js'
-import SealedBlockSchema from './SealedBlock.schema.js'
 
 const SealedSubsectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/SealedSubsection',
+	$id: `${SCHEMA_ROOT}/SealedSubsection`,
 	type: 'object',
 	properties: {
 		name: {
@@ -14,7 +14,7 @@ const SealedSubsectionSchema = defineSchema({
 		blocks: {
 			type: 'array',
 			items: {
-				$ref: '#/$defs/SealedBlock',
+				$ref: `${SCHEMA_ROOT}/SealedBlock`,
 			},
 		},
 	},
@@ -22,9 +22,6 @@ const SealedSubsectionSchema = defineSchema({
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		SealedBlock: anonymousSchema(SealedBlockSchema),
-		Prose: {$ref: '#/$defs/SealedBlock/$defs/Prose'},
-		Fingerprint: {$ref: '#/$defs/SealedBlock/$defs/Fingerprint'},
 	},
 })
 

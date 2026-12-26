@@ -1,13 +1,11 @@
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {defineSchema} from '../../index.js'
 
-import SealedSubsectionSchema from './SealedSubsection.schema.js'
 import BaseSchema from '../../primitives/Base.schema.js'
-import ProseSchema from '../../primitives/Prose.schema.js'
-import FingerprintSchema from '../../primitives/Fingerprint.schema.js'
 
 const SealedSectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/SealedSection',
+	$id: `${SCHEMA_ROOT}/SealedSection`,
 	type: 'object',
 	properties: {
 		name: {
@@ -23,28 +21,24 @@ const SealedSectionSchema = defineSchema({
 			$ref: '#/$defs/uuid',
 		},
 		content: {
-			$ref: '#/$defs/Prose',
+			$ref: `${SCHEMA_ROOT}/Prose`,
 		},
 		fingerprint: {
-			$ref: '#/$defs/Fingerprint',
+			$ref: `${SCHEMA_ROOT}/Fingerprint`,
 		},
 		subsections: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
-				$ref: '#/$defs/SealedSubsection',
+				$ref: `${SCHEMA_ROOT}/SealedSubsection`,
 			},
 		},
 	},
-	required: ['name', 'title', 'subsections'],
+	required: ['name', 'title'],
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		Prose: anonymousSchema(ProseSchema),
-		Fingerprint: anonymousSchema(FingerprintSchema),
-		SealedSubsection: anonymousSchema(SealedSubsectionSchema),
-		SealedBlock: {
-			$ref: '#/$defs/SealedSubsection/$defs/SealedBlock',
-		},
 	},
 })
 

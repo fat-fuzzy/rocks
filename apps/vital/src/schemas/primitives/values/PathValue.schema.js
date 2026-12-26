@@ -1,10 +1,11 @@
+import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
 import BaseSchema from '../Base.schema.js'
 
 const PathValueSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/PathValue',
+	$id: `${SCHEMA_ROOT}/PathValue`,
 	type: 'object',
 	properties: {
 		description: {

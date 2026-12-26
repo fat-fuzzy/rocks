@@ -1,11 +1,11 @@
-import {SCHEMA_VERSION} from '../../config/setup.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
 import FormBaseSchema from '../primitives/FormBase.schema.js'
 
 const FormPresetSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: 'https://fat-fuzzy.rocks/schemas/FormPreset',
+	$id: `${SCHEMA_ROOT}/FormPreset`,
 	type: 'object',
 	properties: {
 		description: {
