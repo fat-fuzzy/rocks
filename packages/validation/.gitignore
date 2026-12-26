@@ -124,3 +124,6 @@ build
 src/ajv/out/*.tmp
 tests/out
 html
+
+# Ignore generated files
+src/ajv/out/validate.ajv.mjs
