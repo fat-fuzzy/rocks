@@ -6,6 +6,7 @@ import BaseSchema from '../../primitives/Base.schema.js'
 const SessionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Session`,
+	title: 'Session',
 	type: 'object',
 	properties: {
 		schema_version: {

@@ -1,11 +1,12 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import FormBaseSchema from '../primitives/FormBase.schema.js'
+import BaseSchema from '../primitives/Base.schema.js'
 
 const FormSectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FormSection`,
+	title: 'FormSection',
 	type: 'object',
 	properties: {
 		description: {
@@ -32,7 +33,7 @@ const FormSectionSchema = defineSchema({
 	required: ['name', 'rank'],
 	additionalProperties: false,
 	$defs: {
-		...FormBaseSchema,
+		...BaseSchema,
 	},
 })
 

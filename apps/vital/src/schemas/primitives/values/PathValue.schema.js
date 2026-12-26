@@ -6,6 +6,7 @@ import BaseSchema from '../Base.schema.js'
 const PathValueSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/PathValue`,
+	title: 'PathValue',
 	type: 'object',
 	properties: {
 		description: {

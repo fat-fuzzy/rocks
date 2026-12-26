@@ -6,6 +6,7 @@ import BaseSchema from '../Base.schema.js'
 const DateStringValueSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/DateStringValue`,
+	title: 'DateStringValue',
 	type: 'object',
 	properties: {
 		description: {

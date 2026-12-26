@@ -50,8 +50,6 @@ export async function generatedAjvSchemas(registry) {
 // Shape 2: for type generation — root schemas only, children anonymous in definitions
 export function buildTypeSchemas(registry) {
 	return Object.values(registry).flatMap((group) =>
-		Object.entries(group)
-			.filter(([, {isRoot}]) => isRoot) // only compile root schemas
-			.map(([name, {schema}]) => ({name, schema})),
+		Object.entries(group).map(([name, {schema}]) => ({name, schema})),
 	)
 }

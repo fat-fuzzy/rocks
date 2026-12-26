@@ -6,6 +6,7 @@ import BaseSchema from '../Base.schema.js'
 const SlugValueSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/SlugValue`,
+	title: 'SlugValue',
 	type: 'object',
 	properties: {
 		description: {

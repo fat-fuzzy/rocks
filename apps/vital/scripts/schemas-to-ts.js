@@ -28,14 +28,13 @@ const compileOptions = {
 			file: false, // all refs are absolute ids now
 			http: {
 				read: (file) => {
-					const id = file.url.split('#')[0]
-					const schema = schemasById.get(id)
+					const id = file.url.split('#')
+					const schema = schemasById.get(id[0])
 
 					if (!schema) {
 						throw new Error(`No local schema for $ref: ${file.url}`)
 					}
 
-					// return a copy: ref-parser mutates what it is given
 					return structuredClone(schema)
 				},
 			},
@@ -71,9 +70,23 @@ async function generateTypes(schemas) {
 	const typeSchemas = buildTypeSchemas(schemas)
 	verifySchemas(typeSchemas)
 
+	// 2. Check for mismatch between title and $id
+	const titleMismatched = typeSchemas.filter(
+		({name, schema}) =>
+			schema.title !== name || schema.$id.split('/').pop() !== name,
+	)
+
+	if (titleMismatched.length) {
+		console.error(
+			'Mismatch between title and $id:',
+			titleMismatched.map((b) => b.name),
+		)
+		process.exit(1)
+	}
+
 	fs.mkdirSync(outDir, {recursive: true})
 
-	// 2. Compile each root schema independently
+	// 3. Compile each root schema independently
 	for (const item of typeSchemas) {
 		const {schema, name} = item
 		const ts = await compile(schema, name, compileOptions)

@@ -6,6 +6,7 @@ import BaseSchema from '../../primitives/Base.schema.js'
 const SealedBlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/SealedBlock`,
+	title: 'SealedBlock',
 	type: 'object',
 	properties: {
 		source_block_id: {

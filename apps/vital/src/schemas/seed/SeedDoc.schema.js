@@ -6,6 +6,7 @@ import BaseSchema from '../primitives/Base.schema.js'
 const SeedDocSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/SeedDoc`,
+	title: 'SeedDoc',
 	type: 'object',
 	description: 'Markdown Docs parsed and ready for initial app data seed',
 	properties: {

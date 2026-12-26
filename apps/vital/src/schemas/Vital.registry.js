@@ -59,7 +59,7 @@ function getVersion(schema) {
 
 export const schemas = {
 	primitives: {
-		MetaDomainPrimitives: {
+		MetaSchema: {
 			schema: MetaSchema,
 			version: getVersion(MetaSchema),
 			isRoot: true,
@@ -106,11 +106,6 @@ export const schemas = {
 		},
 		TagGroup: {
 			schema: TagGroupSchema,
-			version: getVersion(MetaSchema),
-			isRoot: false,
-		},
-		ExternalEvent: {
-			schema: ExternalEventSchema,
 			version: getVersion(MetaSchema),
 			isRoot: false,
 		},
@@ -198,17 +193,17 @@ export const schemas = {
 		SealedSection: {
 			schema: SealedSectionSchema,
 			version: getVersion(SealedSectionSchema),
-			isRoot: true,
+			isRoot: false,
 		},
 		SealedSubsection: {
 			schema: SealedSubsectionSchema,
 			version: getVersion(SealedSubsectionSchema),
-			isRoot: true,
+			isRoot: false,
 		},
 		SealedBlock: {
 			schema: SealedBlockSchema,
 			version: getVersion(SealedBlockSchema),
-			isRoot: true,
+			isRoot: false,
 		},
 	},
 	process: {
@@ -220,7 +215,12 @@ export const schemas = {
 		InternalEvent: {
 			schema: InternalEventSchema,
 			version: getVersion(InternalEventSchema),
-			isRoot: true,
+			isRoot: false,
+		},
+		ExternalEvent: {
+			schema: ExternalEventSchema,
+			version: getVersion(ExternalEventSchema),
+			isRoot: false,
 		},
 	},
 	iam: {

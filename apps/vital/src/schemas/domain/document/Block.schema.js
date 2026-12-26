@@ -6,6 +6,7 @@ import BaseSchema from '../../primitives/Base.schema.js'
 const BlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Block`,
+	title: 'Block',
 	type: 'object',
 	properties: {
 		content_type: {

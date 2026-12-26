@@ -1,6 +1,7 @@
 import {schemas, patterns} from '@fat-fuzzy/validation'
 import {defineDefinitions} from '../index.js'
 const {
+	VERSION_PATTERN,
 	SLUG_PATTERN,
 	LANGUAGE_PATTERN,
 	TITLE_PATTERN,
@@ -18,12 +19,9 @@ const externalBase = schemas.BaseSchema
 /**
  * Base types used for validating data at transform boundaries:
  * aggregate <> bridge <> worker <> storage
- * CAVEAT: definitions that use multiple validation conditions need `allOf` to work for form validation
- * -> see ./FormBase.schema.js for equivalent types used in form validation
- *
  * when importing BaseSchema definitions into schema objects:
  * define a property:
- *  definitions: {
+ *  $defs: {
  *    ...BaseSchema
  * }
  * use `#/$defs/*`
@@ -53,53 +51,68 @@ const BaseSchema = defineDefinitions({
 	...externalBase,
 	...EnumsSchema,
 	schemaVersion: {
-		type: 'number',
+		type: 'string',
+		pattern: VERSION_PATTERN,
 	},
 	slug: {
 		type: 'string',
-		pattern: SLUG_PATTERN,
-		minLength: 2,
-		maxLength: 64,
+		allOf: [{pattern: SLUG_PATTERN}, {minLength: 2}, {maxLength: 64}],
 	},
 	docLanguage: {
-		type: 'string',
-		pattern: LANGUAGE_PATTERN,
-		minLength: 2,
-		maxLength: 2,
+		oneOf: [
+			{
+				type: 'string',
+				allOf: [{pattern: LANGUAGE_PATTERN}, {minLength: 2}, {maxLength: 2}],
+			},
+			{
+				type: 'null',
+			},
+		],
 	},
 	title: {
 		type: 'string',
-		pattern: TITLE_PATTERN,
-		minLength: 0,
-		maxLength: 64,
+		allOf: [{pattern: TITLE_PATTERN}, {minLength: 0}, {maxLength: 64}],
 	},
 	path: {
 		type: 'string',
-		pattern: PATH_PATTERN,
-		minLength: 3,
-		maxLength: 64,
+		allOf: [{pattern: PATH_PATTERN}, {minLength: 3}, {maxLength: 64}],
 	},
 	rank: {
 		type: 'integer',
-		minimum: 1,
-		maximum: 500, // adjust as necessary
+		allOf: [
+			{minimum: 1},
+			{maximum: 500}, // adjust as necessary
+		],
 	},
 	query: {
 		type: 'string',
-		pattern: QUERY_STRING_PATTERN,
-		minLength: 1,
-		maxLength: 10000, // arbitrary for now, adjust as necessary
+		allOf: [
+			{pattern: QUERY_STRING_PATTERN},
+			{minLength: 1},
+			{maxLength: 10000}, // arbitrary for now, adjust as necessary
+		],
 	},
 	dateString: {
-		type: 'string',
-		pattern: DATE_STRING_PATTERN,
-		minLength: 0,
-		maxLength: 10,
+		oneOf: [
+			{
+				type: 'string',
+				allOf: [
+					{pattern: DATE_STRING_PATTERN},
+					{minLength: 10},
+					{maxLength: 10},
+				],
+			},
+			{
+				type: 'null',
+			},
+		],
 	},
 	hashValue: {
 		type: 'string',
-		contentEncoding: 'base64url', // metadata for tools/humans
-		pattern: BASE64_PATTERN,
+		allOf: [
+			{contentEncoding: 'base64url'}, // metadata for tools/humans
+			{pattern: BASE64_PATTERN},
+		],
 	},
 	ipv4: {
 		type: 'string',

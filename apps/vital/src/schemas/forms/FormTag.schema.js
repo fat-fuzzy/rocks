@@ -1,11 +1,12 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import FormBaseSchema from '../primitives/FormBase.schema.js'
+import BaseSchema from '../primitives/Base.schema.js'
 
 const FormTagSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FormTag`,
+	title: 'FormTag',
 	type: 'object',
 	properties: {
 		description: {
@@ -38,7 +39,7 @@ const FormTagSchema = defineSchema({
 	required: ['name', 'group'],
 	additionalProperties: false,
 	$defs: {
-		...FormBaseSchema,
+		...BaseSchema,
 	},
 })
 

@@ -5,6 +5,7 @@ import BaseSchema from '../../primitives/Base.schema.js'
 const SectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Section`,
+	title: 'Section',
 	type: 'object',
 	properties: {
 		content_type: {

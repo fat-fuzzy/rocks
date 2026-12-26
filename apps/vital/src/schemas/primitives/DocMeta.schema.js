@@ -6,6 +6,7 @@ import BaseSchema from './Base.schema.js'
 const DocMetaSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/DocMeta`,
+	title: 'DocMeta',
 	type: 'object',
 	properties: {
 		label: {
@@ -37,9 +38,6 @@ const DocMetaSchema = defineSchema({
 		},
 		content_type: {
 			$ref: '#/$defs/docContentType',
-		},
-		visibility: {
-			$ref: '#/$defs/docVisibility',
 		},
 		tags: {
 			type: 'array',

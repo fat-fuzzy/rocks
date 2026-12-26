@@ -7,6 +7,7 @@ import BaseSchema from '../../primitives/Base.schema.js'
 const TimelineSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Timeline`,
+	title: 'Timeline',
 	type: 'object',
 	properties: {
 		description: {
@@ -40,7 +41,14 @@ const TimelineSchema = defineSchema({
 			uniqueItems: true,
 			default: [],
 			items: {
-				$ref: `${SCHEMA_ROOT}/ExternalEvent`,
+				anyOf: [
+					{
+						$ref: `${SCHEMA_ROOT}/ExternalEvent`,
+					},
+					{
+						$ref: `${SCHEMA_ROOT}/InternalEvent`,
+					},
+				],
 			},
 		},
 		seals: {

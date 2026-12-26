@@ -6,6 +6,7 @@ import BaseSchema from '../primitives/Base.schema.js'
 const FrontmatterBaseSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FrontmatterBase`,
+	title: 'FrontmatterBase',
 	type: 'object',
 	description:
 		'Metadata that defines the base settings available for Docs that affect doc structure and available UI controls',

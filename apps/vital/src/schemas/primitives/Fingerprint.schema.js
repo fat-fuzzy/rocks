@@ -6,6 +6,7 @@ import BaseSchema from './Base.schema.js'
 const FingerprintSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Fingerprint`,
+	title: 'Fingerprint',
 	type: 'object',
 	properties: {
 		algorithm: {

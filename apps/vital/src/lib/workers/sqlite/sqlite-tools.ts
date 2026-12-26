@@ -90,7 +90,7 @@ const dropAllTables = (sqlite3) => {
 	} catch (error) {
 		const {name, message} = error as Error
 
-		console.error('SQLite3 Delete Error error:', name, message)
+		console.error('SQLite3 Delete error:', name, message)
 	}
 }
 

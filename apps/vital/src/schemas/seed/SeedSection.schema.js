@@ -6,6 +6,7 @@ import BaseSchema from '../primitives/Base.schema.js'
 const SeedSectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/SeedSection`,
+	title: 'SeedSection',
 	type: 'object',
 	description:
 		'Human-readable doc in markdown with front matter. Aim: to remain human-readable while seeding tiptap editors.',

@@ -26,21 +26,37 @@ export * from '#lib/types/application/coord-exports.js'
 export * from '#lib/types/application/coord-imports.js'
 export * from '#lib/types/application/coord-presets.js'
 
-// Domain + Identity
+// =================================
+// ===== Generated from Schema =====
+// =================================
+
+// Document
 export * from '#lib/generated/types/Doc.js'
 export * from '#lib/generated/types/Preset.js'
-export * from '#lib/generated/types/Human.js'
 
-// Seed + Markdown
+// IAM
+export * from '#lib/generated/types/Grant.js'
+export * from '#lib/generated/types/Principal.js'
+export * from '#lib/generated/types/Session.js'
+
+// Process
+export * from '#lib/generated/types/Timeline.js'
+
+// Seal
+export * from '#lib/generated/types/SealedDoc.js'
+
+// Forms
+export * from '#lib/generated/types/FormBlock.js'
+export * from '#lib/generated/types/FormFormat.js'
+export * from '#lib/generated/types/FormLanguage.js'
+export * from '#lib/generated/types/FormPreset.js'
+export * from '#lib/generated/types/FormSection.js'
+export * from '#lib/generated/types/FormTag.js'
+
+// Seed
 export * from '#lib/generated/types/SeedDoc.js'
 export * from '#lib/generated/types/FrontmatterBase.js'
 export * from '#lib/generated/types/FrontmatterStructure.js'
-
-// Forms + Transfer
-export * from '#lib/generated/types/FormPreset.js'
-export * from '#lib/generated/types/FormSection.js'
-export * from '#lib/generated/types/FormBlock.js'
-export * from '#lib/generated/types/FormTag.js'
 
 // Routing constants & types
 export * from '#lib/generated/types/Namespaces.js'
@@ -50,31 +66,28 @@ export * from '#lib/generated/types/Namespaces.js'
  ********* ( src: always domain/identity ) *******/
 
 export type {Query} from '#lib/types/messages.js'
-export type {Username} from '#lib/generated/types/Human.js'
 export type {Title} from '#lib/generated/types/FormSection.js'
 
 export type {
 	Uuid,
-	Text,
-	Rank,
-	Slug,
-	FileExt,
+	DocContentType,
 	DocPath,
 	DocMeta,
-	DocContentType,
-	DocLanguage,
-	DocVisibility,
-	Path,
+	FileExt,
 	Prose,
-	HttpsFatFuzzyRocksSchemasDoc as Doc,
 } from '#lib/generated/types/Doc.js'
 
 export type {
-	HttpsFatFuzzyRocksSchemasSeedDoc as SeedDoc,
-	SeedType,
-} from '#lib/generated/types/SeedDoc.js'
+	HashAlgorithm,
+	Fingerprint,
+	SealedDoc,
+	SealedBlock,
+	SealedSection,
+	SealedSubsection,
+} from '#lib/generated/types/SealedDoc.js'
 
-export type {HttpsFatFuzzyRocksSchemasPreset as Preset} from '#lib/generated/types/Preset.js'
-export type {HttpsFatFuzzyRocksSchemasFrontmatterBase as FrontmatterBase} from '#lib/generated/types/FrontmatterBase.js'
-export type {HttpsFatFuzzyRocksSchemasFrontmatterStructure as FrontmatterStructure} from '#lib/generated/types/FrontmatterStructure.js'
-export type {HttpsFatFuzzyRocksSchemasDateStringValue as DateString} from '#lib/generated/types/DateStringValue.js'
+export type {PrincipalId, DateString} from '#lib/generated/types/Grant.js'
+
+export type {Slug, DocLanguage, SeedType} from '#lib/generated/types/SeedDoc.js'
+
+export type {Rank} from '#lib/generated/types/FormSection.js'

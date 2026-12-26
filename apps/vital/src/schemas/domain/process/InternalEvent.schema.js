@@ -1,14 +1,12 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
-import {defineSchema, anonymousSchema} from '../../index.js'
+import {defineSchema} from '../../index.js'
 
-import HumanSchema from '../iam/Human.schema.js'
-import PrincipalSchema from '../iam/Principal.schema.js'
 import BaseSchema from '../../primitives/Base.schema.js'
-import ProseSchema from '../../primitives/Prose.schema.js'
 
 const InternalEventSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/InternalEvent`,
+	title: 'InternalEvent',
 	type: 'object',
 	properties: {
 		description: {
@@ -19,37 +17,20 @@ const InternalEventSchema = defineSchema({
 			$ref: '#/$defs/schemaVersion',
 			const: SCHEMA_VERSION,
 		},
-		date_registered: {
+		date_emitted: {
 			$ref: '#/$defs/dateString',
 		},
-		date_due: {
+		date_expiry: {
 			$ref: '#/$defs/dateString',
 		},
-		company: {
-			$ref: '#/$defs/title',
-		},
-		recruiter: {
-			$ref: '#/$defs/Human',
-		},
-		content: {
-			$ref: '#/$defs/Prose',
+		note: {
+			$ref: `${SCHEMA_ROOT}/Prose`,
 		},
 	},
-	required: [
-		'schema_version',
-		'date_registered',
-		'date_due',
-		'company',
-		'recruiter',
-		'content',
-	],
+	required: ['schema_version', 'date_emitted', 'note'],
 	additionalProperties: false,
 	$defs: {
 		...BaseSchema,
-		Human: anonymousSchema(HumanSchema),
-		Principal: anonymousSchema(PrincipalSchema),
-		Prose: anonymousSchema(ProseSchema),
-		principalId: {$ref: '#/$defs/Human/$defs/principalId'},
 	},
 })
 

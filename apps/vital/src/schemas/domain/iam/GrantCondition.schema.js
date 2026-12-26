@@ -6,6 +6,7 @@ import BaseSchema from '../../primitives/Base.schema.js'
 const GrantConditionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/GrantCondition`,
+	title: 'GrantCondition',
 	type: 'object',
 	properties: {
 		id: {

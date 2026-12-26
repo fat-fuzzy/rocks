@@ -1,11 +1,12 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import FormBaseSchema from '../primitives/FormBase.schema.js'
+import BaseSchema from '../primitives/Base.schema.js'
 
 const FormBlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FormBlock`,
+	title: 'FormBlock',
 	type: 'object',
 	properties: {
 		description: {
@@ -46,7 +47,7 @@ const FormBlockSchema = defineSchema({
 	required: ['parent', 'name', 'rank'],
 	// additionalProperties: false, FIXME: tag groups generate additional properties per group (guard: Block will be checked on save)
 	$defs: {
-		...FormBaseSchema,
+		...BaseSchema,
 	},
 })
 

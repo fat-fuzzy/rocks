@@ -6,6 +6,7 @@ import BaseSchema from '../primitives/Base.schema.js'
 const DocPathSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/DocPath`,
+	title: 'DocPath',
 	type: 'object',
 	properties: {
 		filename: {

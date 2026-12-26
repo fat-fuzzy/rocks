@@ -6,6 +6,7 @@ import BaseSchema from '../../primitives/Base.schema.js'
 const PresetSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Preset`,
+	title: 'Preset',
 	type: 'object',
 	properties: {
 		description: {

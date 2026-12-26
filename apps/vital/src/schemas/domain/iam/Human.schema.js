@@ -6,6 +6,7 @@ import BaseSchema from '../../primitives/Base.schema.js'
 const HumanSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Human`,
+	title: 'Human',
 	type: 'object',
 	properties: {
 		id: {
