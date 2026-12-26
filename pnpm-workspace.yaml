@@ -7,3 +7,4 @@ allowBuilds:
   svelte-preprocess: false
   workerd: false
   esbuild: false
+minimumReleaseAge: 10080
