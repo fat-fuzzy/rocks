@@ -1,56 +1,51 @@
 import {SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from './Base.schema.js'
-
 const DocMetaSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/DocMeta`,
 	title: 'DocMeta',
 	type: 'object',
 	properties: {
-		label: {
-			$ref: '#/$defs/text',
-		},
-		language: {
-			$ref: '#/$defs/docLanguage',
+		content_type: {
+			$ref: `${SCHEMA_ROOT}/DocContentType`,
 		},
 		id: {
-			$ref: '#/$defs/uuid',
+			$ref: `${SCHEMA_ROOT}/Uuid`,
 		},
 		rank: {
-			$ref: '#/$defs/rank',
+			$ref: `${SCHEMA_ROOT}/Rank`,
 		},
 		group: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
-		name: {
-			$ref: '#/$defs/slug',
-		},
-		title: {
-			$ref: '#/$defs/text',
-		},
-		subtitle: {
-			$ref: '#/$defs/text',
+		language: {
+			$ref: `${SCHEMA_ROOT}/DocLanguage`,
 		},
 		format: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
-		content_type: {
-			$ref: '#/$defs/docContentType',
+		name: {
+			$ref: `${SCHEMA_ROOT}/Slug`,
+		},
+		label: {
+			$ref: `${SCHEMA_ROOT}/Text`,
+		},
+		title: {
+			$ref: `${SCHEMA_ROOT}/Text`,
+		},
+		subtitle: {
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		tags: {
 			type: 'array',
 			items: {
-				$ref: '#/$defs/slug',
+				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
 		},
 	},
 	required: ['id', 'name', 'content_type'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default DocMetaSchema

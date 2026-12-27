@@ -1,35 +1,32 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const FormTagSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FormTag`,
 	title: 'FormTag',
 	type: 'object',
+	description: 'Validation schema for Tag create/update form',
 	properties: {
-		description: {
-			type: 'string',
-			const: 'Validation schema for Tag create/update form',
-		},
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		group: {
 			type: 'string',
 			maxLength: 64,
+			// $ref: `${SCHEMA_ROOT}/Slug`, FIXME: test
 		},
 		groups: {
 			type: 'string',
 			maxLength: 64,
+			// $ref: `${SCHEMA_ROOT}/Slug`, FIXME: test
 		},
 		groupTitle: {
-			$ref: '#/$defs/title',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		type: {
 			type: 'string',
@@ -38,9 +35,6 @@ const FormTagSchema = defineSchema({
 	},
 	required: ['name', 'group'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default FormTagSchema

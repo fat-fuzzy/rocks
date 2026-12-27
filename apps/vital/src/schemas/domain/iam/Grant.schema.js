@@ -1,8 +1,6 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
-
 const GrantSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Grant`,
@@ -10,7 +8,7 @@ const GrantSchema = defineSchema({
 	type: 'object',
 	properties: {
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 		id: {
@@ -26,20 +24,20 @@ const GrantSchema = defineSchema({
 		resource_id: {
 			$ref: '#/$defs/resourceId',
 		},
-		resource_type: {
-			$ref: '#/$defs/resourceKind',
+		resource_kind: {
+			$ref: `${SCHEMA_ROOT}/ResourceKind`,
 		},
 		action: {
-			$ref: '#/$defs/roleAction',
+			$ref: `${SCHEMA_ROOT}/RoleAction`,
 		},
 		date_issued: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		date_expiry: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		date_revoked: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		issued_by: {
 			$ref: '#/$defs/principalId',
@@ -57,16 +55,15 @@ const GrantSchema = defineSchema({
 		'schema_version',
 		'id',
 		'subject_id',
-		'resource_type',
+		'resource_kind',
 		'action',
 		'date_issued',
 		'issued_by',
 	],
 	additionalProperties: false,
 	$defs: {
-		...BaseSchema,
 		grantId: {
-			$ref: `${SCHEMA_ROOT}/Grant#/$defs/uuid`,
+			$ref: `${SCHEMA_ROOT}/Uuid`,
 		},
 		principalId: {
 			$ref: `${SCHEMA_ROOT}/Principal#/$defs/principalId`,

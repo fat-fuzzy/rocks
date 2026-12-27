@@ -1,29 +1,22 @@
 import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
-
 const SealedSubsectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/SealedSubsection`,
 	title: 'SealedSubsection',
 	type: 'object',
 	properties: {
-		name: {
-			$ref: '#/$defs/slug',
+		seal: {
+			$ref: `${SCHEMA_ROOT}/Seal`,
 		},
-		blocks: {
-			type: 'array',
-			items: {
-				$ref: `${SCHEMA_ROOT}/SealedBlock`,
-			},
+		//FIXME: digest ? payload ? something else ?
+		payload: {
+			$ref: `${SCHEMA_ROOT}/Subsection`,
 		},
 	},
 	required: ['name', 'blocks'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default SealedSubsectionSchema

@@ -14,5 +14,6 @@ export const TITLE_PATTERN = '^$|^[A-Za-z_](\\s?[A-Za-z0-9_-])*$'
 export const USERNAME = '^[A-Za-z_]\\.?([A-Za-z0-9_-])*$'
 export const UUID_PATTERN =
 	'^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$'
-export const VERSION_PATTERN = '^[0-9]+\\.[0-9]+$' // semver-lite: "1.0", "2.3", etc.
-export const BASE64_PATTERN = '^[A-Za-z0-9_-]{43}$' // 32 bytes, unpadded base64url
+export const VERSION_PATTERN = '^[0-9]+$' // simple integer "1"
+export const ENCODING_BASE64_URL_PATTERN = '^[A-Za-z0-9_-]{43}$' // 32 bytes, unpadded base64url
+export const ENCODING_HEX_PATTERN = '^[a-f0-9]{64}$'

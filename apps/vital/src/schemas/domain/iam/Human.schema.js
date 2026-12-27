@@ -1,7 +1,8 @@
+import {schemas} from '@fat-fuzzy/validation'
 import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
+const externalBase = schemas.BaseSchema
 
 const HumanSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -12,8 +13,8 @@ const HumanSchema = defineSchema({
 		id: {
 			$ref: '#/$defs/principalId',
 		},
-		kind: {
-			$ref: '#/$defs/principalKind',
+		principal_kind: {
+			$ref: `${SCHEMA_ROOT}/PrincipalKind`,
 			const: 'human',
 		},
 		username: {
@@ -24,9 +25,11 @@ const HumanSchema = defineSchema({
 		},
 	},
 	required: ['id', 'kind', 'username'],
-	additionalProperties: false,
+	unevaluatedProperties: false,
 	$defs: {
-		...BaseSchema,
+		// FIXME: split base schemas and remove this
+		email: externalBase.email,
+		username: externalBase.username,
 		principalId: {
 			$ref: `${SCHEMA_ROOT}/Principal#/$defs/principalId`,
 		},

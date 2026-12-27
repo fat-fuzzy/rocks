@@ -63,7 +63,7 @@ const EnumsSchema = defineDefinitions({
 	hashAlgorithm: {
 		title: 'HashAlgorithm',
 		type: 'string',
-		enum: ['sha256'],
+		enum: ['base64url', 'sha256'],
 	},
 	principalKind: {
 		title: 'PrincipalKind',

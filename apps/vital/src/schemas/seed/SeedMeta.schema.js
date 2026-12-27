@@ -1,8 +1,6 @@
 import {SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const SeedMetaSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/SeedMeta`,
@@ -10,34 +8,36 @@ const SeedMetaSchema = defineSchema({
 	type: 'object',
 	properties: {
 		id: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		rank: {
-			$ref: '#/$defs/rank',
+			$ref: `${SCHEMA_ROOT}/Rank`,
 		},
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		group: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		label: {
-			$ref: '#/$defs/text',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		title: {
-			$ref: '#/$defs/text',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		subtitle: {
-			$ref: '#/$defs/text',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		language: {
-			$ref: '#/$defs/docLanguage',
+			$ref: `${SCHEMA_ROOT}/DocLanguage`,
 		},
 		content_type: {
-			$ref: '#/$defs/docContentType',
+			$ref: `${SCHEMA_ROOT}/DocContentType`,
 		},
 		blocks: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
 				$ref: `${SCHEMA_ROOT}/SeedBlock`,
 			},
@@ -45,9 +45,6 @@ const SeedMetaSchema = defineSchema({
 	},
 	required: ['name', 'language', 'content_type'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default SeedMetaSchema

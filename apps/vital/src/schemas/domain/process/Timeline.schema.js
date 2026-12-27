@@ -1,40 +1,34 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
-
-// sketch only: names of $refs are guesses, check them against your primitives
 const TimelineSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Timeline`,
 	title: 'Timeline',
 	type: 'object',
+	description: 'Timeline for an organizational process',
 	properties: {
-		description: {
-			type: 'string',
-			const: 'Timeline for an organizational process',
-		},
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 		id: {
-			$ref: '#/$defs/uuid',
+			$ref: '#/$defs/timelineId',
 		},
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		title: {
-			$ref: '#/$defs/title',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		date_created: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		date_updated: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		date_archived: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		events: {
 			type: 'array',
@@ -59,14 +53,13 @@ const TimelineSchema = defineSchema({
 				$ref: `${SCHEMA_ROOT}/SealedDoc`,
 			},
 		},
-		preset_id: {
-			$ref: '#/$defs/uuid',
-		},
 	},
 	required: ['schema_version', 'id', 'date_created'],
 	additionalProperties: false,
 	$defs: {
-		...BaseSchema,
+		timelineId: {
+			$ref: `${SCHEMA_ROOT}/Uuid`,
+		},
 		principalId: {
 			$ref: `${SCHEMA_ROOT}/Principal#/$defs/principalId`,
 		},

@@ -1,8 +1,6 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const SeedDocSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/SeedDoc`,
@@ -11,17 +9,17 @@ const SeedDocSchema = defineSchema({
 	description: 'Markdown Docs parsed and ready for initial app data seed',
 	properties: {
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 		seed_type: {
-			$ref: '#/$defs/seedType',
+			$ref: `${SCHEMA_ROOT}/SeedType`,
 		},
 		language: {
-			$ref: '#/$defs/docLanguage',
+			$ref: `${SCHEMA_ROOT}/DocLanguage`,
 		},
 		format: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		sections: {
 			type: 'array',
@@ -35,9 +33,6 @@ const SeedDocSchema = defineSchema({
 	},
 	required: ['schema_version', 'language', 'format', 'sections'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default SeedDocSchema

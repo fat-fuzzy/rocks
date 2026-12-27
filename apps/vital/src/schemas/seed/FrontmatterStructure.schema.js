@@ -1,8 +1,6 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const FrontmatterStructureSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FrontmatterStructure`,
@@ -12,42 +10,41 @@ const FrontmatterStructureSchema = defineSchema({
 		'Metadata that defines initial Doc seed structures for settings combinations',
 	properties: {
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 		seed_type: {
-			$ref: '#/$defs/seedType',
+			$ref: `${SCHEMA_ROOT}/SeedType`,
 		},
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		path: {
 			$ref: `${SCHEMA_ROOT}/DocPath`,
 		},
 		format: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		sections: {
 			type: 'array',
 			uniqueItems: true,
 			default: [],
 			items: {
-				$ref: '#/$defs/slug',
+				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
 		},
 		experience: {
-			// FIXME: make generic : use subsections prop with group name
+			// FIXME: deprecate : use subsections with group name per experience item
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
-				$ref: '#/$defs/slug',
+				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
 		},
 	},
 	required: ['schema_version', 'format', 'sections'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default FrontmatterStructureSchema

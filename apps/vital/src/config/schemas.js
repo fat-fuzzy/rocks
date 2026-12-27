@@ -2,7 +2,113 @@ import {SCHEMA_ROOT} from './setup.js'
 
 // key = schema name prefix, value = { file, exportName, $id, mode }
 
-const SCHEMAS_PRIMITIVES = {
+const SCHEMAS_PRIMITIVES_BASE = {
+	MetaSchema: {
+		file: 'MetaSchema.schema.json',
+		exportName: 'MetaSchemaValidationFunction',
+		$id: `${SCHEMA_ROOT}/MetaSchema`,
+	},
+	DateString: {
+		file: 'DateString.schema.json',
+		exportName: 'DateStringValidationFunction',
+		$id: `${SCHEMA_ROOT}/DateString`,
+	},
+	DocLanguage: {
+		file: 'DocLanguage.schema.json',
+		exportName: 'DocLanguageValidationFunction',
+		$id: `${SCHEMA_ROOT}/DocLanguage`,
+	},
+	Ipv4: {
+		file: 'Ipv4.schema.json',
+		exportName: 'Ipv4ValidationFunction',
+		$id: `${SCHEMA_ROOT}/Ipv4`,
+	},
+	Path: {
+		file: 'Path.schema.json',
+		exportName: 'PathValidationFunction',
+		$id: `${SCHEMA_ROOT}/Path`,
+	},
+	Query: {
+		file: 'Query.schema.json',
+		exportName: 'QueryValidationFunction',
+		$id: `${SCHEMA_ROOT}/Query`,
+	},
+	Rank: {
+		file: 'Rank.schema.json',
+		exportName: 'RankValidationFunction',
+		$id: `${SCHEMA_ROOT}/Rank`,
+	},
+	SchemaVersion: {
+		file: 'SchemaVersion.schema.json',
+		exportName: 'SchemaVersionValidationFunction',
+		$id: `${SCHEMA_ROOT}/SchemaVersion`,
+	},
+	Slug: {
+		file: 'Slug.schema.json',
+		exportName: 'SlugValidationFunction',
+		$id: `${SCHEMA_ROOT}/Slug`,
+	},
+	Text: {
+		file: 'Text.schema.json',
+		exportName: 'TextValidationFunction',
+		$id: `${SCHEMA_ROOT}/Text`,
+	},
+	Uuid: {
+		file: 'Uuid.schema.json',
+		exportName: 'UuidValidationFunction',
+		$id: `${SCHEMA_ROOT}/Uuid`,
+	},
+}
+
+const SCHEMAS_PRIMITIVES_ENUMS = {
+	DocContentType: {
+		file: 'DocContentType.schema.json',
+		exportName: 'DocContentTypeValidationFunction',
+		$id: `${SCHEMA_ROOT}/DocContentType`,
+	},
+	EventType: {
+		file: 'EventType.schema.json',
+		exportName: 'EventTypeValidationFunction',
+		$id: `${SCHEMA_ROOT}/EventType`,
+	},
+	FileExt: {
+		file: 'FileExt.schema.json',
+		exportName: 'FileExtValidationFunction',
+		$id: `${SCHEMA_ROOT}/FileExt`,
+	},
+	Encoding: {
+		file: 'Encoding.schema.json',
+		exportName: 'EncodingValidationFunction',
+		$id: `${SCHEMA_ROOT}/Encoding`,
+	},
+	HashAlgorithm: {
+		file: 'HashAlgorithm.schema.json',
+		exportName: 'HashAlgorithmValidationFunction',
+		$id: `${SCHEMA_ROOT}/HashAlgorithm`,
+	},
+	PrincipalKind: {
+		file: 'PrincipalKind.schema.json',
+		exportName: 'PrincipalKindValidationFunction',
+		$id: `${SCHEMA_ROOT}/PrincipalKind`,
+	},
+	ResourceKind: {
+		file: 'ResourceKind.schema.json',
+		exportName: 'ResourceKindValidationFunction',
+		$id: `${SCHEMA_ROOT}/ResourceKind`,
+	},
+	RoleAction: {
+		file: 'RoleAction.schema.json',
+		exportName: 'RoleActionValidationFunction',
+		$id: `${SCHEMA_ROOT}/RoleAction`,
+	},
+	SeedType: {
+		file: 'SeedType.schema.json',
+		exportName: 'SeedTypeValidationFunction',
+		$id: `${SCHEMA_ROOT}/SeedType`,
+	},
+}
+
+const SCHEMAS_PRIMITIVES_VALUES = {
 	DateStringValue: {
 		file: 'DateStringValue.schema.json',
 		exportName: 'DateStringValueValidationFunction',
@@ -48,11 +154,6 @@ const SCHEMAS_PRIMITIVES = {
 		exportName: 'TagGroupValidationFunction',
 		$id: `${SCHEMA_ROOT}/TagGroup`,
 	},
-	Fingerprint: {
-		file: 'Fingerprint.schema.json',
-		exportName: 'FingerprintValidationFunction',
-		$id: `${SCHEMA_ROOT}/Fingerprint`,
-	},
 }
 
 const SCHEMAS_DOCUMENT = {
@@ -94,9 +195,19 @@ const SCHEMAS_DOCUMENT = {
 }
 
 const SCHEMAS_SEAL = {
+	Fingerprint: {
+		file: 'Fingerprint.schema.json',
+		exportName: 'FingerprintValidationFunction',
+		$id: `${SCHEMA_ROOT}/Fingerprint`,
+	},
+	Seal: {
+		file: 'Seal.schema.json',
+		exportName: 'SealValidationFunction',
+		$id: `${SCHEMA_ROOT}/Seal`,
+	},
 	SealedDoc: {
 		file: 'SealedDoc.schema.json',
-		exportName: 'SealValidationFunction',
+		exportName: 'SealedDocValidationFunction',
 		$id: `${SCHEMA_ROOT}/SealedDoc`,
 	},
 	SealedSection: {
@@ -159,6 +270,11 @@ const SCHEMAS_IAM = {
 		file: 'Human.schema.json',
 		exportName: 'HumanValidationFunction',
 		$id: `${SCHEMA_ROOT}/Human`,
+	},
+	HumanPrincipal: {
+		file: 'HumanPrincipal.schema.json',
+		exportName: 'HumanPrincipalValidationFunction',
+		$id: `${SCHEMA_ROOT}/HumanPrincipal`,
 	},
 	Role: {
 		file: 'Role.schema.json',
@@ -244,7 +360,9 @@ const SCHEMAS_FORM = {
 }
 
 const SCHEMAS_CONFIG = {
-	...SCHEMAS_PRIMITIVES,
+	...SCHEMAS_PRIMITIVES_BASE,
+	...SCHEMAS_PRIMITIVES_ENUMS,
+	...SCHEMAS_PRIMITIVES_VALUES,
 	...SCHEMAS_DOCUMENT,
 	...SCHEMAS_SEAL,
 	...SCHEMAS_PROCESS,

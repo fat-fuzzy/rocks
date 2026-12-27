@@ -1,40 +1,32 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const FormSectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FormSection`,
 	title: 'FormSection',
 	type: 'object',
+	description: 'Validation schema for Section create/update form',
 	properties: {
-		description: {
-			type: 'string',
-			const: 'Validation schema for Section create/update form',
-		},
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		rank: {
-			$ref: '#/$defs/rank',
+			$ref: `${SCHEMA_ROOT}/Rank`,
 		},
 		title: {
-			$ref: '#/$defs/title',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		formats: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 	},
 	required: ['name', 'rank'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default FormSectionSchema

@@ -1,54 +1,40 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const FormBlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FormBlock`,
 	title: 'FormBlock',
 	type: 'object',
+	description: 'Validation schema for Block create/update form',
 	properties: {
-		description: {
-			type: 'string',
-			const: 'Validation schema for Block create/update form',
-		},
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 		parent: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		rank: {
-			$ref: '#/$defs/rank',
+			$ref: `${SCHEMA_ROOT}/Rank`,
 		},
 		title: {
-			$ref: '#/$defs/title',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		group: {
-			type: 'string',
-			maxLength: 64,
-		},
-		subsections: {
-			type: 'string',
-			maxLength: 64,
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		tags: {
 			type: 'array',
 			items: {
-				$ref: '#/$defs/slug',
+				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
 		},
 	},
 	required: ['parent', 'name', 'rank'],
-	// additionalProperties: false, FIXME: tag groups generate additional properties per group (guard: Block will be checked on save)
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default FormBlockSchema

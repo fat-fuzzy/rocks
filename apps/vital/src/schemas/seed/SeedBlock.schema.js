@@ -1,8 +1,6 @@
 import {SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const SeedBlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/SeedBlock`,
@@ -13,23 +11,22 @@ const SeedBlockSchema = defineSchema({
 
 	properties: {
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		content: {
 			$ref: `${SCHEMA_ROOT}/Prose`,
 		},
 		tags: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
-				$ref: '#/$defs/slug',
+				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
 		},
 	},
 	required: ['name', 'content', 'parent', 'tags'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default SeedBlockSchema

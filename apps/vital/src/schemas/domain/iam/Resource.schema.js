@@ -1,8 +1,6 @@
 import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
-
 const ResourceSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Resource`,
@@ -12,14 +10,14 @@ const ResourceSchema = defineSchema({
 		id: {
 			$ref: '#/$defs/resourceId',
 		},
-		kind: {
-			$ref: '#/$defs/resourceKind',
+		resource_kind: {
+			$ref: `${SCHEMA_ROOT}/ResourceKind`,
 		},
 		date_created: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		date_updated: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		updated_by: {
 			$ref: '#/$defs/principalId',
@@ -27,10 +25,9 @@ const ResourceSchema = defineSchema({
 	},
 	required: ['id', 'kind', 'date_created'],
 	if: {
-		type: 'object',
 		properties: {
 			date_updated: {
-				$ref: '#/$defs/dateString',
+				$ref: `${SCHEMA_ROOT}/DateString`,
 			},
 		},
 		required: ['date_updated'],
@@ -43,11 +40,11 @@ const ResourceSchema = defineSchema({
 		},
 		required: ['updated_by'],
 	},
-	unevaluatedProperties: false,
 	additionalProperties: false,
 	$defs: {
-		...BaseSchema,
-		resourceId: {$ref: '#/$defs/uuid'},
+		resourceId: {
+			$ref: `${SCHEMA_ROOT}/Uuid`,
+		},
 		principalId: {
 			$ref: `${SCHEMA_ROOT}/Principal#/$defs/principalId`,
 		},

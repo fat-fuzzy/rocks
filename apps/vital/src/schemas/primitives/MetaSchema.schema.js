@@ -1,28 +1,20 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from './Base.schema.js'
-
 const MetaSchemaSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/MetaSchema`,
 	title: 'MetaSchema',
 	type: 'object',
+	description: 'Meta schema for Primitives meta domain',
 	properties: {
-		description: {
-			type: 'string',
-			const: 'Meta schema for Primitives meta domain',
-		},
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 	},
 	required: ['schema_version'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default MetaSchemaSchema

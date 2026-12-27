@@ -1,7 +1,5 @@
-import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
-
-import BaseSchema from '../../primitives/Base.schema.js'
 
 const ExternalEventSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -9,21 +7,22 @@ const ExternalEventSchema = defineSchema({
 	title: 'ExternalEvent',
 	type: 'object',
 	properties: {
-		type: {
-			$ref: '#/$defs/eventType',
+		schema_version: {
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
+			const: SCHEMA_VERSION,
 		},
-		date_event: {
-			$ref: '#/$defs/dateString',
+		type: {
+			$ref: `${SCHEMA_ROOT}/EventType`,
+		},
+		date_emitted: {
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		note: {
 			$ref: `${SCHEMA_ROOT}/Prose`,
 		},
 	},
-	required: ['type', 'date_event'],
+	required: ['type', 'date_emitted'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default ExternalEventSchema

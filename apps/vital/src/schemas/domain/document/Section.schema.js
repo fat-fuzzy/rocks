@@ -1,41 +1,46 @@
-import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
 const SectionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Section`,
 	title: 'Section',
 	type: 'object',
+	description: 'The first nesting level of a generic text document',
 	properties: {
+		schema_version: {
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
+			const: SCHEMA_VERSION,
+		},
 		content_type: {
-			$ref: '#/$defs/docContentType', // generated at OPFS write
+			$ref: `${SCHEMA_ROOT}/DocContentType`,
+			const: 'section',
 		},
 		id: {
-			$ref: '#/$defs/uuid', // generated at OPFS write
+			$ref: '#/$defs/resourceId',
 		},
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		title: {
-			$ref: '#/$defs/text',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		subtitle: {
-			$ref: '#/$defs/text',
+			$ref: `${SCHEMA_ROOT}/Text`,
 		},
 		rank: {
-			$ref: '#/$defs/rank',
+			$ref: `${SCHEMA_ROOT}/Rank`,
 		},
 		parentId: {
-			$ref: '#/$defs/uuid',
+			$ref: `${SCHEMA_ROOT}/Uuid`,
 		},
 		content: {
-			$ref: '#/$defs/Prose',
+			$ref: `${SCHEMA_ROOT}/Prose`,
 		},
 		tags: {
 			type: 'array',
 			items: {
-				$ref: '#/$defs/slug',
+				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
 		},
 		subsections: {
@@ -48,9 +53,9 @@ const SectionSchema = defineSchema({
 	required: ['id', 'name', 'rank', 'parentId'],
 	additionalProperties: false,
 	$defs: {
-		...BaseSchema,
-		Block: {$ref: `${SCHEMA_ROOT}/Block`},
-		Prose: {$ref: `${SCHEMA_ROOT}/Prose`},
+		resourceId: {
+			$ref: `${SCHEMA_ROOT}/Resource#/$defs/resourceId`,
+		},
 	},
 })
 

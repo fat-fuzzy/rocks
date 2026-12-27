@@ -1,30 +1,29 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
-
 const PresetSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Preset`,
 	title: 'Preset',
 	type: 'object',
+	description: 'Domain definitions of Preset data',
 	properties: {
-		description: {
-			type: 'string',
-			const: 'Domain definitions of Preset data',
-		},
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
-		name: {
-			$ref: '#/$defs/slug',
+		content_type: {
+			$ref: `${SCHEMA_ROOT}/DocContentType`,
+			const: 'preset',
 		},
 		id: {
-			$ref: '#/$defs/uuid',
+			$ref: '#/$defs/resourceId',
+		},
+		name: {
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		query: {
-			$ref: '#/$defs/query',
+			$ref: `${SCHEMA_ROOT}/Query`,
 		},
 		locked: {
 			type: 'boolean',
@@ -33,7 +32,9 @@ const PresetSchema = defineSchema({
 	required: ['id', 'name', 'query'],
 	additionalProperties: false,
 	$defs: {
-		...BaseSchema,
+		resourceId: {
+			$ref: `${SCHEMA_ROOT}/Resource#/$defs/resourceId`,
+		},
 	},
 })
 

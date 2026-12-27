@@ -2,24 +2,23 @@ import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
 
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
-
 const DocSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Doc`,
 	title: 'Doc',
 	type: 'object',
+	description: 'A generic text document',
 	properties: {
-		description: {
-			type: 'string',
-			const: 'Domain definitions of Doc data',
-		},
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
+		content_type: {
+			$ref: `${SCHEMA_ROOT}/DocContentType`,
+			const: 'doc-root',
+		},
 		id: {
-			$ref: '#/$defs/uuid', // FIXME: resourceId
+			$ref: '#/$defs/resourceId',
 		},
 		meta: {
 			$ref: `${SCHEMA_ROOT}/DocMeta`,
@@ -34,18 +33,11 @@ const DocSchema = defineSchema({
 			},
 		},
 	},
-	required: ['schema_version', 'id', 'meta', 'path', 'sections'],
+	required: ['id', 'meta', 'path', 'sections'],
 	additionalProperties: false,
 	$defs: {
-		...BaseSchema,
-		Prose: {
-			$ref: `${SCHEMA_ROOT}/Prose`,
-		},
-		Subsection: {
-			$ref: `${SCHEMA_ROOT}/Subsection`,
-		},
-		Block: {
-			$ref: `${SCHEMA_ROOT}/Block`,
+		resourceId: {
+			$ref: `${SCHEMA_ROOT}/Resource#/$defs/resourceId`,
 		},
 	},
 })

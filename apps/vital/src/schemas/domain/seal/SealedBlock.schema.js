@@ -1,7 +1,5 @@
-import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {SCHEMA_ROOT, SCHEMA_VERSION} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
-
-import BaseSchema from '../../primitives/Base.schema.js'
 
 const SealedBlockSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -9,30 +7,36 @@ const SealedBlockSchema = defineSchema({
 	title: 'SealedBlock',
 	type: 'object',
 	properties: {
-		source_block_id: {
-			$ref: '#/$defs/uuid',
+		schema_version: {
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
+			const: SCHEMA_VERSION,
+		},
+		source_id: {
+			$ref: `${SCHEMA_ROOT}/Uuid`,
+		},
+		revision_id: {
+			$ref: `${SCHEMA_ROOT}/Uuid`,
 		},
 		name: {
-			$ref: '#/$defs/slug',
-		},
-		content: {
-			$ref: `${SCHEMA_ROOT}/Prose`,
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		fingerprint: {
 			$ref: `${SCHEMA_ROOT}/Fingerprint`,
 		},
+		//FIXME: payload should be something else ?
+		payload: {
+			$ref: `${SCHEMA_ROOT}/Block`,
+		},
 	},
 	required: [
-		'source_block_id',
+		'schema_version',
+		'source_id',
 		'revision_id',
 		'name',
 		'content',
 		'fingerprint',
 	],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default SealedBlockSchema

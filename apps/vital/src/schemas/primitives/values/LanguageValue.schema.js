@@ -1,27 +1,19 @@
 import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../Base.schema.js'
-
 const LanguageValueSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/LanguageValue`,
 	title: 'LanguageValue',
 	type: 'object',
+	description: 'Validation schema for a Language',
 	properties: {
-		description: {
-			type: 'string',
-			const: 'Validation schema for a Language',
-		},
 		value: {
-			$ref: '#/$defs/docLanguage',
+			$ref: `${SCHEMA_ROOT}/DocLanguage`,
 		},
 	},
 	required: ['value'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default LanguageValueSchema

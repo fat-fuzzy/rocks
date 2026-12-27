@@ -1,7 +1,5 @@
 import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
-//
-import BaseSchema from '../../primitives/Base.schema.js'
 
 const GrantConditionSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -15,7 +13,7 @@ const GrantConditionSchema = defineSchema({
 		condition: {
 			oneOf: [
 				{
-					$ref: '#/$defs/ipv4',
+					$ref: `${SCHEMA_ROOT}/Ipv4`,
 				},
 			],
 		},
@@ -23,9 +21,8 @@ const GrantConditionSchema = defineSchema({
 	required: ['id', 'condition'],
 	additionalProperties: false,
 	$defs: {
-		...BaseSchema,
 		conditionId: {
-			$ref: '#/$defs/uuid',
+			$ref: `${SCHEMA_ROOT}/Uuid`,
 		},
 	},
 })

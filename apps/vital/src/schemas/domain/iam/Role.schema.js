@@ -1,8 +1,6 @@
 import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-import BaseSchema from '../../primitives/Base.schema.js'
-
 const RoleSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/Role`,
@@ -13,28 +11,29 @@ const RoleSchema = defineSchema({
 			$ref: '#/$defs/roleId',
 		},
 		rolename: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		date_created: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		date_updated: {
-			$ref: '#/$defs/dateString',
+			$ref: `${SCHEMA_ROOT}/DateString`,
 		},
 		actions: {
 			type: 'array',
 			uniqueItems: true,
 			default: [],
 			items: {
-				$ref: '#/$defs/roleAction',
+				$ref: `${SCHEMA_ROOT}/RoleAction`,
 			},
 		},
 	},
 	required: ['id', 'rolename', 'date_created'],
 	additionalProperties: false,
 	$defs: {
-		...BaseSchema,
-		roleId: {$ref: '#/$defs/uuid'},
+		roleId: {
+			$ref: `${SCHEMA_ROOT}/Uuid`,
+		},
 	},
 })
 

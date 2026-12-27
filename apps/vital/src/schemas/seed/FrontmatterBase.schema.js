@@ -1,8 +1,6 @@
 import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const FrontmatterBaseSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/FrontmatterBase`,
@@ -12,14 +10,14 @@ const FrontmatterBaseSchema = defineSchema({
 		'Metadata that defines the base settings available for Docs that affect doc structure and available UI controls',
 	properties: {
 		schema_version: {
-			$ref: '#/$defs/schemaVersion',
+			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
 			const: SCHEMA_VERSION,
 		},
 		seed_type: {
-			$ref: '#/$defs/seedType',
+			$ref: `${SCHEMA_ROOT}/SeedType`,
 		},
 		name: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		path: {
 			$ref: `${SCHEMA_ROOT}/DocPath`,
@@ -28,14 +26,14 @@ const FrontmatterBaseSchema = defineSchema({
 			type: 'array',
 			uniqueItems: true,
 			items: {
-				$ref: '#/$defs/docLanguage',
+				$ref: `${SCHEMA_ROOT}/DocLanguage`,
 			},
 		},
 		formats: {
 			type: 'array',
 			uniqueItems: true,
 			items: {
-				$ref: '#/$defs/slug',
+				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
 		},
 		tags: {
@@ -57,9 +55,6 @@ const FrontmatterBaseSchema = defineSchema({
 	},
 	required: ['schema_version', 'languages', 'formats'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default FrontmatterBaseSchema

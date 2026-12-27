@@ -1,8 +1,6 @@
 import {SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
-import BaseSchema from '../primitives/Base.schema.js'
-
 const DocPathSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
 	$id: `${SCHEMA_ROOT}/DocPath`,
@@ -10,20 +8,17 @@ const DocPathSchema = defineSchema({
 	type: 'object',
 	properties: {
 		filename: {
-			$ref: '#/$defs/slug',
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 		filetype: {
-			$ref: '#/$defs/fileExt',
+			$ref: `${SCHEMA_ROOT}/FileExt`,
 		},
 		parent: {
-			$ref: '#/$defs/path',
+			$ref: `${SCHEMA_ROOT}/Path`,
 		},
 	},
 	required: ['filename', 'filetype'],
 	additionalProperties: false,
-	$defs: {
-		...BaseSchema,
-	},
 })
 
 export default DocPathSchema
