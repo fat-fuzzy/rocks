@@ -78,7 +78,6 @@ const validDoc = {
 		language: 'en',
 		content_type: 'doc-root',
 		format: 'article',
-		visibility: 'public',
 		tags: ['welcome'],
 		rank: 1,
 		group: 'docs',

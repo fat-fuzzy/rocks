@@ -60,7 +60,6 @@ const validDoc = {
 		language: 'en',
 		content_type: 'doc-root',
 		format: 'article',
-		visibility: 'public',
 		tags: ['welcome'],
 		rank: 1,
 		group: 'docs',
@@ -148,7 +147,8 @@ describe('parse-or-throw.ts - validation helpers', () => {
 		)
 
 		expect(parseLanguageValue('language', 'en')).toBe('en')
-		expect(() => parseLanguageValue('language', null)).toThrow(
+		expect(parseLanguageValue('language', null)).toBe(null)
+		expect(() => parseLanguageValue('language', undefined)).toThrow(
 			FAILED_VALIDATION_PATTERN,
 		)
 
