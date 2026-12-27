@@ -32,7 +32,7 @@ const SealSchema = defineSchema({
 		},
 		fingerprint: {
 			description:
-				'fingerprint = [algorithm function] over canonicalized ({revision_id, name, date_sealed, payload}',
+				'fingerprint = [algorithm function] over canonicalized seal object = all required properties minus fingerprint',
 			$ref: `${SCHEMA_ROOT}/Fingerprint`,
 		},
 		payload: {
