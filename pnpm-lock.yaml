@@ -309,6 +309,9 @@ importers:
       '@sqlite.org/sqlite-wasm':
         specifier: 3.53.4-build2
         version: 3.53.4-build2
+      canonicalize:
+        specifier: ^5.1.0
+        version: 5.1.0
     devDependencies:
       '@eslint/compat':
         specifier: 2.1.0
@@ -3158,6 +3161,11 @@ packages:
 
   caniuse-lite@1.0.30001834:
     resolution: {integrity: sha512-m7Jffh8Vc/0K0JdR3aX6Z7iwvq1uzJpGUCTdaiQwBCv2XY7RTB1+m4n102UYldosdAgKCDoilszszKnFxIetPA==}
+
+  canonicalize@5.1.0:
+    resolution: {integrity: sha512-bab9+WefZljqQ8jT0qRwVmTyzAUU63K97QIQD3agynIBrb6sa5M2eAy8Hv8K3p4V9+ONVYZKtGYl4Dg+/5Gumw==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -8116,6 +8124,8 @@ snapshots:
       caniuse-lite: 1.0.30001834
 
   caniuse-lite@1.0.30001834: {}
+
+  canonicalize@5.1.0: {}
 
   ccount@2.0.1: {}
 
