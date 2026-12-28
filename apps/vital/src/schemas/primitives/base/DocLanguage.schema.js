@@ -10,15 +10,8 @@ const DocLanguageSchema = defineSchema({
 	$id: `${SCHEMA_ROOT}/DocLanguage`,
 	description: 'Validates language code pattern and allowed length',
 	title: 'DocLanguage',
-	oneOf: [
-		{
-			type: 'string',
-			allOf: [{pattern: LANGUAGE_PATTERN}, {minLength: 2}, {maxLength: 2}],
-		},
-		{
-			type: 'null',
-		},
-	],
+	type: 'string',
+	allOf: [{pattern: LANGUAGE_PATTERN}, {minLength: 2}, {maxLength: 2}],
 })
 
 export default DocLanguageSchema

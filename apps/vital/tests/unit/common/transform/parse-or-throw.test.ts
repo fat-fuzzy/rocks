@@ -16,7 +16,7 @@ import {
 const UUID_A = '123e4567-e89b-12d3-a456-426614174000'
 const UUID_B = '123e4567-e89b-12d3-a456-426614174001'
 const UUID_C = '123e4567-e89b-12d3-a456-426614174002'
-const FAILED_VALIDATION_PATTERN = /validation failed/
+const FAILED_VALIDATION_PATTERN = new RegExp(/validation failed/)
 
 const validBlock = {
 	content_type: 'block',
@@ -147,7 +147,11 @@ describe('parse-or-throw.ts - validation helpers', () => {
 		)
 
 		expect(parseLanguageValue('language', 'en')).toBe('en')
-		expect(parseLanguageValue('language', null)).toBe(null)
+
+		expect(() => parseLanguageValue('language', null)).toThrow(
+			FAILED_VALIDATION_PATTERN,
+		)
+
 		expect(() => parseLanguageValue('language', undefined)).toThrow(
 			FAILED_VALIDATION_PATTERN,
 		)
