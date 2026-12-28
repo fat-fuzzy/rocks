@@ -1,19 +1,19 @@
 import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-const PathValueSchema = defineSchema({
+const SlugWrapperSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: `${SCHEMA_ROOT}/PathValue`,
-	title: 'PathValue',
+	$id: `${SCHEMA_ROOT}/SlugWrapper`,
+	title: 'SlugWrapper',
 	type: 'object',
-	description: 'Validation schema for a Path',
+	description: 'Validation schema for a Slug',
 	properties: {
 		value: {
-			$ref: `${SCHEMA_ROOT}/Path`,
+			$ref: `${SCHEMA_ROOT}/Slug`,
 		},
 	},
 	required: ['value'],
 	additionalProperties: false,
 })
 
-export default PathValueSchema
+export default SlugWrapperSchema

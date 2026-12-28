@@ -1,19 +1,19 @@
 import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
-const LanguageValueSchema = defineSchema({
+const UuidWrapperSchema = defineSchema({
 	$schema: 'https://json-schema.org/draft/2020-12/schema',
-	$id: `${SCHEMA_ROOT}/LanguageValue`,
-	title: 'LanguageValue',
+	$id: `${SCHEMA_ROOT}/UuidWrapper`,
+	title: 'UuidWrapper',
 	type: 'object',
-	description: 'Validation schema for a Language',
+	description: 'Validation schema for a Uuid',
 	properties: {
 		value: {
-			$ref: `${SCHEMA_ROOT}/DocLanguage`,
+			$ref: `${SCHEMA_ROOT}/Uuid`,
 		},
 	},
 	required: ['value'],
 	additionalProperties: false,
 })
 
-export default LanguageValueSchema
+export default UuidWrapperSchema

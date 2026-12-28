@@ -23,12 +23,12 @@ import ResourceKindSchema from './primitives/enums/ResourceKind.schema.js'
 import RoleActionSchema from './primitives/enums/RoleAction.schema.js'
 import SeedTypeSchema from './primitives/enums/SeedType.schema.js'
 
-// Primitive Values (for input validations)
-import DateStringValueSchema from './primitives/values/DateStringValue.schema.js'
-import LanguageValueSchema from './primitives/values/LanguageValue.schema.js'
-import PathValueSchema from './primitives/values/PathValue.schema.js'
-import SlugValueSchema from './primitives/values/SlugValue.schema.js'
-import UuidValueSchema from './primitives/values/UuidValue.schema.js'
+// Primitive Wrappers (for input validations)
+import DateStringWrapperSchema from './primitives/wrappers/DateStringWrapper.schema.js'
+import LanguageWrapperSchema from './primitives/wrappers/LanguageWrapper.schema.js'
+import PathWrapperSchema from './primitives/wrappers/PathWrapper.schema.js'
+import SlugWrapperSchema from './primitives/wrappers/SlugWrapper.schema.js'
+import UuidWrapperSchema from './primitives/wrappers/UuidWrapper.schema.js'
 
 // Primitive Objects
 import NamespaceSchema from './primitives/Namespace.schema.js'
@@ -178,24 +178,24 @@ export const schemas = {
 		},
 	},
 	primitives_values: {
-		DateStringValue: {
-			schema: DateStringValueSchema,
+		DateStringWrapper: {
+			schema: DateStringWrapperSchema,
 			version: getVersion(MetaSchema),
 		},
-		LanguageValue: {
-			schema: LanguageValueSchema,
+		LanguageWrapper: {
+			schema: LanguageWrapperSchema,
 			version: getVersion(MetaSchema),
 		},
-		PathValue: {
-			schema: PathValueSchema,
+		PathWrapper: {
+			schema: PathWrapperSchema,
 			version: getVersion(MetaSchema),
 		},
-		SlugValue: {
-			schema: SlugValueSchema,
+		SlugWrapper: {
+			schema: SlugWrapperSchema,
 			version: getVersion(MetaSchema),
 		},
-		UuidValue: {
-			schema: UuidValueSchema,
+		UuidWrapper: {
+			schema: UuidWrapperSchema,
 			version: getVersion(MetaSchema),
 		},
 		Namespace: {

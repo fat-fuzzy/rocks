@@ -51,16 +51,16 @@ export const FrontmatterBaseValidator =
 	)
 
 export const SlugValidator = getTypedValidatorFunction<{value: Slug}>(
-	validators.SlugValueValidationFunction,
+	validators.SlugWrapperValidationFunction,
 )
 
 export const UuidValidator = getTypedValidatorFunction<{value: Uuid}>(
-	validators.UuidValueValidationFunction,
+	validators.UuidWrapperValidationFunction,
 )
 
 export const LanguageValidator = getTypedValidatorFunction<{
 	value: DocLanguage
-}>(validators.LanguageValueValidationFunction)
+}>(validators.LanguageWrapperValidationFunction)
 
 export const FrontmatterStructureValidator =
 	getTypedValidatorFunction<FrontmatterStructure>(
@@ -68,12 +68,12 @@ export const FrontmatterStructureValidator =
 	)
 
 export const PathValidator = getTypedValidatorFunction<{value: Path}>(
-	validators.PathValueValidationFunction,
+	validators.PathWrapperValidationFunction,
 )
 
 export const DateStringValidator = getTypedValidatorFunction<{
 	value: DateString
-}>(validators.DateStringValueValidationFunction)
+}>(validators.DateStringWrapperValidationFunction)
 
 export const FormBlockValidator = getTypedValidatorFunction<Block>(
 	validators.FormBlockValidationFunction,

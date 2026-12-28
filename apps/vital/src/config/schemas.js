@@ -108,31 +108,31 @@ const SCHEMAS_PRIMITIVES_ENUMS = {
 	},
 }
 
-const SCHEMAS_PRIMITIVES_VALUES = {
-	DateStringValue: {
-		file: 'DateStringValue.schema.json',
-		exportName: 'DateStringValueValidationFunction',
-		$id: `${SCHEMA_ROOT}/DateStringValue`,
+const SCHEMAS_PRIMITIVES_WRAPPERS = {
+	DateStringWrapper: {
+		file: 'DateStringWrapper.schema.json',
+		exportName: 'DateStringWrapperValidationFunction',
+		$id: `${SCHEMA_ROOT}/DateStringWrapper`,
 	},
-	LanguageValue: {
-		file: 'LanguageValue.schema.json',
-		exportName: 'LanguageValueValidationFunction',
-		$id: `${SCHEMA_ROOT}/LanguageValue`,
+	LanguageWrapper: {
+		file: 'LanguageWrapper.schema.json',
+		exportName: 'LanguageWrapperValidationFunction',
+		$id: `${SCHEMA_ROOT}/LanguageWrapper`,
 	},
-	PathValue: {
-		file: 'PathValue.schema.json',
-		exportName: 'PathValueValidationFunction',
-		$id: `${SCHEMA_ROOT}/PathValue`,
+	PathWrapper: {
+		file: 'PathWrapper.schema.json',
+		exportName: 'PathWrapperValidationFunction',
+		$id: `${SCHEMA_ROOT}/PathWrapper`,
 	},
-	SlugValue: {
-		file: 'SlugValue.schema.json',
-		exportName: 'SlugValueValidationFunction',
-		$id: `${SCHEMA_ROOT}/SlugValue`,
+	SlugWrapper: {
+		file: 'SlugWrapper.schema.json',
+		exportName: 'SlugWrapperValidationFunction',
+		$id: `${SCHEMA_ROOT}/SlugWrapper`,
 	},
-	UuidValue: {
-		file: 'UuidValue.schema.json',
-		exportName: 'UuidValueValidationFunction',
-		$id: `${SCHEMA_ROOT}/UuidValue`,
+	UuidWrapper: {
+		file: 'UuidWrapper.schema.json',
+		exportName: 'UuidWrapperValidationFunction',
+		$id: `${SCHEMA_ROOT}/UuidWrapper`,
 	},
 	// Namespace: {
 	// 	file: 'Namespace.schema.json',
@@ -362,7 +362,7 @@ const SCHEMAS_FORM = {
 const SCHEMAS_CONFIG = {
 	...SCHEMAS_PRIMITIVES_BASE,
 	...SCHEMAS_PRIMITIVES_ENUMS,
-	...SCHEMAS_PRIMITIVES_VALUES,
+	...SCHEMAS_PRIMITIVES_WRAPPERS,
 	...SCHEMAS_DOCUMENT,
 	...SCHEMAS_SEAL,
 	...SCHEMAS_PROCESS,
