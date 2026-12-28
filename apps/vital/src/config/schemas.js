@@ -3,11 +3,6 @@ import {SCHEMA_ROOT} from './setup.js'
 // key = schema name prefix, value = { file, exportName, $id, mode }
 
 const SCHEMAS_PRIMITIVES_BASE = {
-	MetaSchema: {
-		file: 'MetaSchema.schema.json',
-		exportName: 'MetaSchemaValidationFunction',
-		$id: `${SCHEMA_ROOT}/MetaSchema`,
-	},
 	DateString: {
 		file: 'DateString.schema.json',
 		exportName: 'DateStringValidationFunction',
@@ -61,10 +56,10 @@ const SCHEMAS_PRIMITIVES_BASE = {
 }
 
 const SCHEMAS_PRIMITIVES_ENUMS = {
-	DocContentType: {
-		file: 'DocContentType.schema.json',
-		exportName: 'DocContentTypeValidationFunction',
-		$id: `${SCHEMA_ROOT}/DocContentType`,
+	ContentType: {
+		file: 'ContentType.schema.json',
+		exportName: 'ContentTypeValidationFunction',
+		$id: `${SCHEMA_ROOT}/ContentType`,
 	},
 	EventType: {
 		file: 'EventType.schema.json',

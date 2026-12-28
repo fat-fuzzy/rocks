@@ -1,4 +1,4 @@
-import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
 
 import {defineSchema} from '../../index.js'
 
@@ -11,12 +11,8 @@ const DocSchema = defineSchema({
 	properties: {
 		schema_version: {
 			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
-			const: SCHEMA_VERSION,
 		},
-		content_type: {
-			$ref: `${SCHEMA_ROOT}/DocContentType`,
-			const: 'doc-root',
-		},
+		content_type: {const: 'doc-root'},
 		id: {
 			$ref: '#/$defs/resourceId',
 		},

@@ -1,5 +1,3 @@
-import MetaSchema from './primitives/MetaSchema.schema.js'
-
 // Primitive Base
 import SchemaVersionSchema from './primitives/base/SchemaVersion.schema.js'
 import DocLanguageSchema from './primitives/base/DocLanguage.schema.js'
@@ -13,7 +11,7 @@ import QuerySchema from './primitives/base/Query.schema.js'
 import UuidSchema from './primitives/base/Uuid.schema.js'
 
 // Primitive Enums
-import DocContentTypeSchema from './primitives/enums/DocContentType.schema.js'
+import ContentTypeSchema from './primitives/enums/ContentType.schema.js'
 import EventTypeSchema from './primitives/enums/EventType.schema.js'
 import FileExtSchema from './primitives/enums/FileExt.schema.js'
 import HashAlgorithmSchema from './primitives/enums/HashAlgorithm.schema.js'
@@ -83,234 +81,230 @@ import SeedSectionSchema from './seed/SeedSection.schema.js'
 import SeedDocSchema from './seed/SeedDoc.schema.js'
 
 /**
- * @param schema {import('json-schema-to-typescript').JSONSchema | { properties: {schema_version: { const: string }}}} */
+ * @param schema {import('json-schema-to-typescript').JSONSchema | { const: string }} */
 function getVersion(schema) {
-	return schema?.properties?.schema_version?.const ?? null
+	return schema?.const ?? null
 }
 
 export const schemas = {
 	primitives_base: {
-		MetaSchema: {
-			schema: MetaSchema,
-			version: getVersion(MetaSchema),
-		},
 		DocLanguage: {
 			schema: DocLanguageSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		DateString: {
 			schema: DateStringSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Ipv4: {
 			schema: Ipv4Schema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Path: {
 			schema: PathSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Query: {
 			schema: QuerySchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Rank: {
 			schema: RankSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		SchemaVersion: {
 			schema: SchemaVersionSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Slug: {
 			schema: SlugSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Text: {
 			schema: TextSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Uuid: {
 			schema: UuidSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 	primitives_enums: {
-		DocContentType: {
-			schema: DocContentTypeSchema,
-			version: getVersion(MetaSchema),
+		ContentType: {
+			schema: ContentTypeSchema,
+			version: getVersion(SchemaVersionSchema),
 		},
 		EventType: {
 			schema: EventTypeSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		FileExt: {
 			schema: FileExtSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		HashAlgorithm: {
 			schema: HashAlgorithmSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Encoding: {
 			schema: EncodingSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		PrincipalKind: {
 			schema: PrincipalKindSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		ResourceKind: {
 			schema: ResourceKindSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		RoleAction: {
 			schema: RoleActionSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		SeedType: {
 			schema: SeedTypeSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 	primitives_values: {
 		DateStringWrapper: {
 			schema: DateStringWrapperSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		LanguageWrapper: {
 			schema: LanguageWrapperSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		PathWrapper: {
 			schema: PathWrapperSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		SlugWrapper: {
 			schema: SlugWrapperSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		UuidWrapper: {
 			schema: UuidWrapperSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Namespace: {
 			schema: NamespaceSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Prose: {
 			schema: ProseSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Tag: {
 			schema: TagSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		TagGroup: {
 			schema: TagGroupSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 	seed: {
 		FrontmatterBase: {
 			schema: FrontmatterBaseSchema,
-			version: getVersion(FrontmatterBaseSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		FrontmatterStructure: {
 			schema: FrontmatterStructureSchema,
-			version: getVersion(FrontmatterStructureSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		SeedBlock: {
 			schema: SeedBlockSchema,
-			version: getVersion(SeedDocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		SeedMeta: {
 			schema: SeedMetaSchema,
-			version: getVersion(SeedDocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		SeedSection: {
 			schema: SeedSectionSchema,
-			version: getVersion(SeedDocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		SeedDoc: {
 			schema: SeedDocSchema,
-			version: getVersion(SeedDocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 	document: {
 		Doc: {
 			schema: DocSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Section: {
 			schema: SectionSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Subsection: {
 			schema: SubsectionSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Block: {
 			schema: BlockSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		DocMeta: {
 			schema: DocMetaSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		DocPath: {
 			schema: DocPathSchema,
-			version: getVersion(DocSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Preset: {
 			schema: PresetSchema,
-			version: getVersion(PresetSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 	seal: {
 		Fingerprint: {
 			schema: FingerprintSchema,
-			version: getVersion(MetaSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Seal: {
 			schema: SealSchema,
-			version: getVersion(SealSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 	process: {
 		Timeline: {
 			schema: TimelineSchema,
-			version: getVersion(TimelineSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		InternalEvent: {
 			schema: InternalEventSchema,
-			version: getVersion(InternalEventSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		ExternalEvent: {
 			schema: ExternalEventSchema,
-			version: getVersion(ExternalEventSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 	iam: {
 		Grant: {
 			schema: GrantSchema,
-			version: getVersion(GrantSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		GrantCondition: {
 			schema: GrantConditionSchema,
-			version: getVersion(GrantSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Resource: {
 			schema: ResourceSchema,
-			version: getVersion(GrantSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Role: {
 			schema: RoleSchema,
-			version: getVersion(GrantSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Session: {
 			schema: SessionSchema,
-			version: getVersion(GrantSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		// Group: {
 		// 	schema: GroupSchema,
@@ -318,41 +312,41 @@ export const schemas = {
 		// },
 		Principal: {
 			schema: PrincipalSchema,
-			version: getVersion(PrincipalSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		Human: {
 			schema: HumanSchema,
-			version: getVersion(PrincipalSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		HumanPrincipal: {
 			schema: HumanPrincipalSchema,
-			version: getVersion(PrincipalSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 	forms: {
 		FormSection: {
 			schema: FormSectionSchema,
-			version: getVersion(FormSectionSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		FormBlock: {
 			schema: FormBlockSchema,
-			version: getVersion(FormBlockSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		FormPreset: {
 			schema: FormPresetSchema,
-			version: getVersion(FormPresetSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		FormTag: {
 			schema: FormTagSchema,
-			version: getVersion(FormTagSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		FormLanguage: {
 			schema: FormLanguageSchema,
-			version: getVersion(FormLanguageSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 		FormFormat: {
 			schema: FormFormatSchema,
-			version: getVersion(FormFormatSchema),
+			version: getVersion(SchemaVersionSchema),
 		},
 	},
 }

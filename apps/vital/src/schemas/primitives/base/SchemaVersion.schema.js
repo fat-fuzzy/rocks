@@ -1,4 +1,4 @@
-import {SCHEMA_ROOT} from '../../../config/setup.js'
+import {SCHEMA_ROOT, SCHEMA_VERSION} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
 const SchemaVersionSchema = defineSchema({
@@ -6,5 +6,6 @@ const SchemaVersionSchema = defineSchema({
 	$id: `${SCHEMA_ROOT}/SchemaVersion`,
 	title: 'SchemaVersion',
 	type: 'number',
+	const: SCHEMA_VERSION,
 })
 export default SchemaVersionSchema

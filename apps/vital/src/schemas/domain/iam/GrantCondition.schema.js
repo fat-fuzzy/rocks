@@ -6,6 +6,7 @@ const GrantConditionSchema = defineSchema({
 	$id: `${SCHEMA_ROOT}/GrantCondition`,
 	title: 'GrantCondition',
 	type: 'object',
+	description: 'WIP - Access conditions assignable to a Grant row',
 	properties: {
 		id: {
 			$ref: '#/$defs/conditionId',

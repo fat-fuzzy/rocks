@@ -32,7 +32,7 @@ const SeedMetaSchema = defineSchema({
 			$ref: `${SCHEMA_ROOT}/DocLanguage`,
 		},
 		content_type: {
-			$ref: `${SCHEMA_ROOT}/DocContentType`,
+			$ref: `${SCHEMA_ROOT}/ContentType`,
 		},
 		blocks: {
 			type: 'array',

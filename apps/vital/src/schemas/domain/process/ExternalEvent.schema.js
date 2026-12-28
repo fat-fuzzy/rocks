@@ -1,4 +1,4 @@
-import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../../config/setup.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
 const ExternalEventSchema = defineSchema({
@@ -9,7 +9,6 @@ const ExternalEventSchema = defineSchema({
 	properties: {
 		schema_version: {
 			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
-			const: SCHEMA_VERSION,
 		},
 		type: {
 			$ref: `${SCHEMA_ROOT}/EventType`,

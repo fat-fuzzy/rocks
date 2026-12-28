@@ -1,4 +1,4 @@
-import {SCHEMA_VERSION, SCHEMA_ROOT} from '../../config/setup.js'
+import {SCHEMA_ROOT} from '../../config/setup.js'
 import {defineSchema} from '../index.js'
 
 const FormLanguageSchema = defineSchema({
@@ -10,7 +10,6 @@ const FormLanguageSchema = defineSchema({
 	properties: {
 		schema_version: {
 			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
-			const: SCHEMA_VERSION,
 		},
 		name: {
 			$ref: `${SCHEMA_ROOT}/DocLanguage`,

@@ -1,4 +1,4 @@
-import {SCHEMA_ROOT, SCHEMA_VERSION} from '../../../config/setup.js'
+import {SCHEMA_ROOT} from '../../../config/setup.js'
 import {defineSchema} from '../../index.js'
 
 const SealSchema = defineSchema({
@@ -9,7 +9,6 @@ const SealSchema = defineSchema({
 	properties: {
 		schema_version: {
 			$ref: `${SCHEMA_ROOT}/SchemaVersion`,
-			const: SCHEMA_VERSION,
 		},
 		seal_id: {
 			$ref: `${SCHEMA_ROOT}/Uuid`,

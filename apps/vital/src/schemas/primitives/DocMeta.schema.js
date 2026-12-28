@@ -8,7 +8,7 @@ const DocMetaSchema = defineSchema({
 	type: 'object',
 	properties: {
 		content_type: {
-			$ref: `${SCHEMA_ROOT}/DocContentType`,
+			$ref: `${SCHEMA_ROOT}/ContentType`,
 		},
 		id: {
 			$ref: `${SCHEMA_ROOT}/Uuid`,
