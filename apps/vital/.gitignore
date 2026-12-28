@@ -29,6 +29,7 @@ vite.config.ts.timestamp-*
 .npmrc
 
 # === Test ignores
+
 # Playwright
 test-results
 html/
@@ -37,6 +38,11 @@ html/
 /blob-report/
 /playwright/.cache/
 tests/e2e/test-results
+
+# === Reports ignores
+
+depcruise
+
 
 # Generated
 src/lib/generated/diagrams
