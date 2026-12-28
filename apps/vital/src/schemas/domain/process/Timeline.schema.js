@@ -50,7 +50,7 @@ const TimelineSchema = defineSchema({
 			uniqueItems: true,
 			default: [],
 			items: {
-				$ref: `${SCHEMA_ROOT}/SealedDoc`,
+				$ref: `${SCHEMA_ROOT}/Seal`,
 			},
 		},
 	},

@@ -205,26 +205,6 @@ const SCHEMAS_SEAL = {
 		exportName: 'SealValidationFunction',
 		$id: `${SCHEMA_ROOT}/Seal`,
 	},
-	SealedDoc: {
-		file: 'SealedDoc.schema.json',
-		exportName: 'SealedDocValidationFunction',
-		$id: `${SCHEMA_ROOT}/SealedDoc`,
-	},
-	SealedSection: {
-		file: 'SealedSection.schema.json',
-		exportName: 'SealedSectionValidationFunction',
-		$id: `${SCHEMA_ROOT}/SealedSection`,
-	},
-	SealedSubsection: {
-		file: 'SealedSubsection.schema.json',
-		exportName: 'SealedSubsectionValidationFunction',
-		$id: `${SCHEMA_ROOT}/SealedSubsection`,
-	},
-	SealedBlock: {
-		file: 'SealedBlock.schema.json',
-		exportName: 'SealedBlockValidationFunction',
-		$id: `${SCHEMA_ROOT}/SealedBlock`,
-	},
 }
 
 const SCHEMAS_PROCESS = {

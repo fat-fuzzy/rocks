@@ -53,10 +53,6 @@ import ExternalEventSchema from './domain/process/ExternalEvent.schema.js'
 // Domain Seal
 import FingerprintSchema from './domain/seal/Fingerprint.schema.js'
 import SealSchema from './domain/seal/Seal.schema.js'
-import SealedDocSchema from './domain/seal/SealedDoc.schema.js'
-import SealedSectionSchema from './domain/seal/SealedSection.schema.js'
-import SealedSubsectionSchema from './domain/seal/SealedSubsection.schema.js'
-import SealedBlockSchema from './domain/seal/SealedBlock.schema.js'
 
 // Domain IAM
 import PrincipalSchema from './domain/iam/Principal.schema.js'
@@ -214,10 +210,6 @@ export const schemas = {
 			schema: TagGroupSchema,
 			version: getVersion(MetaSchema),
 		},
-		Fingerprint: {
-			schema: FingerprintSchema,
-			version: getVersion(MetaSchema),
-		},
 	},
 	seed: {
 		FrontmatterBase: {
@@ -276,25 +268,13 @@ export const schemas = {
 		},
 	},
 	seal: {
+		Fingerprint: {
+			schema: FingerprintSchema,
+			version: getVersion(MetaSchema),
+		},
 		Seal: {
 			schema: SealSchema,
 			version: getVersion(SealSchema),
-		},
-		SealedDoc: {
-			schema: SealedDocSchema,
-			version: getVersion(SealedDocSchema),
-		},
-		SealedSection: {
-			schema: SealedSectionSchema,
-			version: getVersion(SealedSectionSchema),
-		},
-		SealedSubsection: {
-			schema: SealedSubsectionSchema,
-			version: getVersion(SealedSubsectionSchema),
-		},
-		SealedBlock: {
-			schema: SealedBlockSchema,
-			version: getVersion(SealedBlockSchema),
 		},
 	},
 	process: {
