@@ -28,7 +28,7 @@ const TagGroupSchema = defineSchema({
 			},
 		},
 	},
-	required: ['name', 'title'],
+	required: ['name', 'title', 'items'],
 	additionalProperties: false,
 })
 

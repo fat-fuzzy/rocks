@@ -22,6 +22,8 @@ const SeedDocSchema = defineSchema({
 		},
 		sections: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
 				type: 'array',
 				items: {

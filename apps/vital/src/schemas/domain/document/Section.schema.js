@@ -37,12 +37,16 @@ const SectionSchema = defineSchema({
 		},
 		tags: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
 				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
 		},
 		subsections: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
 				$ref: `${SCHEMA_ROOT}/Subsection`,
 			},

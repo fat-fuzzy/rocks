@@ -31,6 +31,8 @@ const SubsectionSchema = defineSchema({
 		},
 		blocks: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
 				$ref: `${SCHEMA_ROOT}/Block`,
 			},

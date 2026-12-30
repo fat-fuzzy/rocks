@@ -24,6 +24,8 @@ const DocSchema = defineSchema({
 		},
 		sections: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
 				$ref: `${SCHEMA_ROOT}/Section`,
 			},

@@ -52,7 +52,7 @@ const FrontmatterBaseSchema = defineSchema({
 			},
 		},
 	},
-	required: ['schema_version', 'languages', 'formats'],
+	required: ['schema_version', 'languages', 'formats', 'tags', 'settings'],
 	additionalProperties: false,
 })
 

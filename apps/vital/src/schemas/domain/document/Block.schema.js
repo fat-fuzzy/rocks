@@ -31,6 +31,8 @@ const BlockSchema = defineSchema({
 		},
 		tags: {
 			type: 'array',
+			uniqueItems: true,
+			default: [],
 			items: {
 				$ref: `${SCHEMA_ROOT}/Slug`,
 			},
