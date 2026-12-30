@@ -2,7 +2,7 @@ import type {
 	DocMeta,
 	DocPath,
 	FileExt,
-	DocContentType,
+	ContentType,
 	Doc,
 	Section,
 	Block,
@@ -102,7 +102,7 @@ export function seedDocToDoc(seed: SeedDoc): Doc {
 					filetype: 'json' as FileExt,
 				},
 				meta: {
-					content_type: 'section' as DocContentType,
+					content_type: 'section' as ContentType,
 					name: sectionName,
 					title: head.meta.title,
 					language: seed.language,

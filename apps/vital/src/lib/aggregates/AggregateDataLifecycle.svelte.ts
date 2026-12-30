@@ -13,11 +13,8 @@ import {
 	getBaseData,
 	getStructureData,
 } from '#lib/workers/opfs/opfs.js'
-import {
-	DEFAULT_STRUCTURES,
-	DEFAULT_CONTENT,
-	SCHEMA_VERSION,
-} from '#data/doc/cv-config.js'
+import {DEFAULT_STRUCTURES, DEFAULT_CONTENT} from '#data/doc/cv-config.js'
+import {SCHEMA_VERSION} from '#config/setup.js'
 import WorkerBridge from '#lib/workers/worker-bridge.js'
 import {getBridge} from '#lib/aggregates/bridge.js'
 import {handleDataTransformError} from '#lib/common/errors/migration.js'

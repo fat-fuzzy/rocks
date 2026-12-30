@@ -1,6 +1,6 @@
 import type {
 	Block,
-	DocContentType,
+	ContentType,
 	DocIndex,
 	DocLanguage,
 	Section,
@@ -42,7 +42,7 @@ export function updateBlockInSection(options: {
 
 export function deleteBlockInSection(options: {
 	name: Slug
-	content_type: DocContentType
+	content_type: ContentType
 	group?: string
 	parent: Slug
 	section: Section

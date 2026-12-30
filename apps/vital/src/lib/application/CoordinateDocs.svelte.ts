@@ -7,13 +7,17 @@ import type {
 	Section,
 	Block,
 	Prose,
-	DocContentType,
-	ICoordinateDocs,
-	IAggregateDocs,
-	IAggregateMetadata,
+	ContentType,
 	NamespaceId,
 	Subsection,
 } from '#types'
+
+import type {ICoordinateDocs} from '#lib/types/application/index.js'
+
+import type {
+	IAggregateDocs,
+	IAggregateMetadata,
+} from '#lib/types/aggregates/index.js'
 
 import {updateSectionRanks} from '#lib/common/transform/operations-block.js'
 
@@ -208,7 +212,7 @@ export default class CoordinateDocs implements ICoordinateDocs {
 	 */
 	async deleteBlock(options: {
 		name: Slug
-		content_type: DocContentType
+		content_type: ContentType
 		group?: string
 		parent: Slug
 	}): Promise<{id: string} | void> {

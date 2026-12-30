@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type {DocContentType, Slug} from '#types'
+	import type {ContentType, Slug} from '#types'
 
 	let {
 		content_type,
@@ -7,7 +7,7 @@
 		tags,
 		isHidden,
 	}: {
-		content_type: DocContentType
+		content_type: ContentType
 		name: Slug
 		tags?: string[]
 		isHidden?: boolean

@@ -4,16 +4,10 @@ import type {
 	DocPath,
 	Preset,
 	NamespaceId,
+	PresetIndex,
+	PresetStore,
 	VitalError,
 } from '#types'
-
-export type PresetStore = {
-	[name: string]: Preset
-}
-
-export interface PresetIndex {
-	presets: Record<string, Preset> // keyed by name
-}
 
 export interface IAggregatePresets {
 	readonly root: NamespaceId

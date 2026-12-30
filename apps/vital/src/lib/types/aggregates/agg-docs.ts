@@ -1,7 +1,8 @@
 import type {
 	Block,
-	Doc,
-	DocContentType,
+	DocStore,
+	DocIndex,
+	ContentType,
 	DocLanguage,
 	DocMeta,
 	DocPath,
@@ -13,27 +14,6 @@ import type {
 	Uuid,
 	VitalError,
 } from '#types'
-
-export type DocStore = {
-	[language in DocLanguage]?: {
-		[format in Slug]?: Doc
-	}
-}
-
-export interface DocIndex {
-	sections: Record<string, Section> // keyed by sectionKey = [group.tag]
-	sectionsById: Record<string, Section> // keyed by id
-	subsections: Record<
-		string,
-		{
-			name: string
-			parent: string
-			rank: number
-			blocks: Block[]
-		}
-	> // keyed by name
-	blocks: Record<string, Block>
-}
 
 export interface IAggregateDocs {
 	readonly root: NamespaceId
@@ -68,7 +48,7 @@ export interface IAggregateDocs {
 
 	deleteBlock(options: {
 		name: Slug
-		content_type: DocContentType
+		content_type: ContentType
 		group?: string
 		parent?: Slug
 		languages: DocLanguage[]

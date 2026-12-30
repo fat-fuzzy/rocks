@@ -13,6 +13,9 @@ export type DbInitError = {
 	status: DbStatus
 	message: string
 	details: string
+	actions: {
+		sync?: MigrationTarget
+	}
 }
 
 export type VitalError = SchemaMismatchError | DbInitError

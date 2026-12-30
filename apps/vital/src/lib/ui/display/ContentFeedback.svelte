@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type {DocContentType, Slug} from '#types'
+	import type {ContentType, Slug} from '#types'
 	import type {UiSurface} from '@fat-fuzzy/ui'
 
 	import {Feedback} from '@fat-fuzzy/ui'
@@ -15,7 +15,7 @@
 		error,
 	}: {
 		surface?: UiSurface
-		content_type: DocContentType
+		content_type: ContentType
 		name: Slug
 		tags?: string[]
 		isHidden?: boolean

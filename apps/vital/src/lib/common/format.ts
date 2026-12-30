@@ -1,3 +1,4 @@
+import type {DocLanguage, Slug} from '#types'
 import {sanitizeSlugValue, sanitizeLanguageValue} from '#lib/common/sanitize.js'
 
 const buildBase = (language: string, format: string) => {
@@ -33,11 +34,11 @@ export const getSubsectionKey = (
 }
 
 export const getBlockKey = (
-	language: string,
-	format: string,
-	section: string,
-	name: string,
-	subsection?: string,
+	language: DocLanguage,
+	format: Slug,
+	section: Slug,
+	name: Slug,
+	subsection?: Slug,
 ) => {
 	const base = buildBase(language, format)
 

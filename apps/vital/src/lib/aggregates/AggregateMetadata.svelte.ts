@@ -143,7 +143,7 @@ export default class AggregateMetadata implements IAggregateMetadata {
 	 * Load full doc tree from storage
 	 */
 	getTagGroupByName(name: Slug): TagGroup | undefined {
-		return this.base.tags.find((tg) => tg.name === name)
+		return this.tagGroups.find((tg) => tg.name === name)
 	}
 
 	/**

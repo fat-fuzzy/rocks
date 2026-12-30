@@ -1,17 +1,17 @@
 import type {
 	Block,
-	DocContentType,
+	ContentType,
 	DocLanguage,
 	DocMeta,
 	DocPath,
-	IAggregateDocs,
-	IAggregateMetadata,
 	NamespaceId,
 	Prose,
 	Rank,
 	Section,
 	Slug,
 	Subsection,
+	IAggregateDocs,
+	IAggregateMetadata,
 } from '#types'
 
 export interface ICoordinateDocs {
@@ -52,7 +52,7 @@ export interface ICoordinateDocs {
 
 	deleteBlock(options: {
 		name: Slug
-		content_type: DocContentType
+		content_type: ContentType
 		group?: string
 		parent?: Slug
 	}): Promise<{id: string} | void>

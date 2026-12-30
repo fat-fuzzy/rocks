@@ -5,14 +5,14 @@ import type {
 	DocLanguage,
 	DocMeta,
 	DocPath,
+	DocStore,
+	DocIndex,
 	Section,
 	Block,
 	Prose,
-	DocStore,
-	DocIndex,
-	OPFSTreeDoc,
-	DocContentType,
 	IAggregateDocs,
+	OPFSTreeDoc,
+	ContentType,
 	NamespaceId,
 	VitalError,
 	Subsection,
@@ -100,8 +100,8 @@ export default class AggregateDocs implements IAggregateDocs {
 		language: DocLanguage
 		format: Slug
 		section: Slug
-		name: string
-		subsection?: string
+		name: Slug
+		subsection?: Slug
 	}): Block {
 		const {language, format, section, subsection, name} = options
 
@@ -177,7 +177,7 @@ export default class AggregateDocs implements IAggregateDocs {
 			const block = {
 				id: crypto.randomUUID(),
 				parentId: section.id,
-				content_type: 'block' as DocContentType,
+				content_type: 'block' as ContentType,
 				rank: options.rank,
 				group: group,
 				name: options.name,
@@ -269,7 +269,7 @@ export default class AggregateDocs implements IAggregateDocs {
 	 */
 	async deleteBlock(options: {
 		name: Slug
-		content_type: DocContentType
+		content_type: ContentType
 		group?: string
 		parent: Slug
 		languages: DocLanguage[]
